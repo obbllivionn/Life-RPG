@@ -1,0 +1,4069 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Затишна Life RPG — Cozy Life RPG</title>
+  <style>
+    /* =========================================================================
+       1. СКИДАННЯ ТА ТЕМИ ОФОРМЛЕННЯ (LIGHT PASTEL & DARK NIGHT MODE)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      min-width: 0;
+    }
+
+    :root {
+      --bg-cream: #FBF6EE;
+      --bg-dot: #E8DCCB;
+      --bg-card: #FFFDF9;
+      --bg-soft: #F3EAE0;
+      --bg-dialogue: #FFF8EE;
+      --dialogue-ring: #F2E4D0;
+      --ink: #3D312E;
+      --ink-muted: #786660;
+      --border: #5C4742;
+      --sage: #A8D5BA;
+      --sage-deep: #4E8A67;
+      --sage-card: #EDF8F1;
+      --rose: #F4B8C4;
+      --rose-deep: #BD5F73;
+      --lavender: #C7B8EA;
+      --lavender-deep: #685499;
+      --gold: #F7D488;
+      --amber-soft: #FFF0CC;
+      --pill-glass: rgba(255, 253, 249, 0.94);
+      --shadow-card: 0 3px 0 var(--border);
+      --shadow-btn: 0 2px 0 var(--border);
+    }
+
+    body.theme-dark {
+      --bg-cream: #1B1829;
+      --bg-dot: #2A2540;
+      --bg-card: #252138;
+      --bg-soft: #312C4A;
+      --bg-dialogue: #211D33;
+      --dialogue-ring: #383254;
+      --ink: #F3EEFF;
+      --ink-muted: #B6AED1;
+      --border: #766BA8;
+      --sage: #488568;
+      --sage-deep: #8FD4B2;
+      --sage-card: #293D3B;
+      --rose: #9E4F65;
+      --rose-deep: #F7B6C7;
+      --lavender: #665899;
+      --lavender-deep: #D3C7FA;
+      --gold: #A88136;
+      --amber-soft: #3D3326;
+      --pill-glass: rgba(37, 33, 56, 0.94);
+      --shadow-card: 0 3px 0 #110E1C;
+      --shadow-btn: 0 2px 0 #110E1C;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+      touch-action: manipulation;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    svg.icon-fixed {
+      width: 16px !important;
+      height: 16px !important;
+      min-width: 16px;
+      min-height: 16px;
+      max-width: 16px;
+      max-height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    button, input, select, textarea, label {
+      font-family: inherit;
+      max-width: 100%;
+    }
+
+    button {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* =========================================================================
+       2. ЖОРСТКИЙ FLEX-КАРКАС ЗАСТОСУНКУ (#app-shell)
+       ========================================================================= */
+    #app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 100vw;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    header#hud {
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 100%;
+      padding: calc(env(safe-area-inset-top, 10px) + 8px) 12px 9px;
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 30;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hud-center-wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-hero {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+
+    .portrait-box {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      max-width: 56px;
+      border-radius: 13px;
+      background: var(--lavender);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-btn);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-box svg,
+    .portrait-box canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .hud-stats {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .hud-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-name {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-icon-edit {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hud-exp-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-lvl {
+      flex-shrink: 0;
+      background: var(--sage);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .exp-numbers {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .exp-track {
+      width: 100%;
+      max-width: 190px;
+      height: 9px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .exp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage) 0%, var(--lavender) 100%);
+      transition: width 0.3s ease;
+    }
+
+    .coins-pill {
+      flex-shrink: 0;
+      background: var(--gold);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 10px;
+      box-shadow: var(--shadow-btn);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       3. ОСНОВНА ПРОКРУЧУВАНА ОБЛАСТЬ (#main-scroll)
+       ========================================================================= */
+    main#main-scroll {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .layout-container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 860px) {
+      main#main-scroll {
+        padding: 20px;
+      }
+      .layout-container {
+        display: grid;
+        grid-template-columns: 430px 1fr;
+        align-items: start;
+        gap: 20px;
+      }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: var(--shadow-btn);
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-sm {
+      min-height: 30px;
+      padding: 4px 9px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-xs {
+      min-height: 26px;
+      padding: 2px 8px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    .btn-sage { background: var(--sage); }
+    .btn-rose { background: var(--rose); }
+    .btn-lavender { background: var(--lavender); }
+    .btn-gold { background: var(--gold); }
+    .btn-soft { background: var(--bg-soft); }
+
+    /* =========================================================================
+       4. КІМНАТА, ЗАТИШНИЙ ВОГНИК, СЕКРЕТНА ЗАПИСКА, RPG-ДІАЛОГ ТА КОЛЕКЦІЯ
+       ========================================================================= */
+    .seg-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      min-height: 28px;
+    }
+
+    .seg-btn.active {
+      background: var(--lavender);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1.5px var(--border);
+    }
+
+    .room-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 3 / 2;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #E8D9CA;
+    }
+
+    .room-viewport svg,
+    .room-viewport canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .sky-pill {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 6;
+      background: var(--pill-glass);
+      border: 2px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 28px;
+    }
+
+    .room-caption {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 6;
+      display: flex;
+      justify-content: flex-start;
+      pointer-events: none;
+    }
+
+    .room-caption span {
+      background: var(--pill-glass);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .speech-bubble {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      max-width: calc(100% - 92px);
+      z-index: 7;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: var(--shadow-btn);
+      word-break: break-word;
+    }
+
+    /* Панель Затишного Вогника та Секретної записки дня */
+    .hearth-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--amber-soft);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 10px;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .hearth-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1 1 auto;
+    }
+
+    .hearth-flame-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .hearth-texts {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .hearth-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .hearth-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .secret-note-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 2px solid var(--border);
+      border-radius: 9px;
+      background: var(--rose);
+      color: var(--ink);
+      padding: 4px 9px;
+      min-height: 28px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: var(--shadow-btn);
+      animation: notePulse 2.2s ease-in-out infinite;
+    }
+
+    .secret-note-pill.opened {
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      animation: none;
+    }
+
+    @keyframes notePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* RPG-плашка діалогу */
+    .rpg-dialogue-card {
+      width: 100%;
+      background: var(--bg-dialogue);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 2px var(--dialogue-ring), var(--shadow-btn);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rpg-dialogue-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .speaker-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .speaker-pill {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      min-height: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .speaker-pill.active {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .rpg-dialogue-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .rpg-avatar-badge {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--lavender);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .rpg-text-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rpg-speaker-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--lavender-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .rpg-quote {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    /* Колекція */
+    .collection-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 2px dashed rgba(128, 108, 102, 0.35);
+      padding-top: 10px;
+    }
+
+    .sub-heading {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 2px 0;
+    }
+
+    .items-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 400px) {
+      .items-mini-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mini-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      box-shadow: var(--shadow-btn);
+      color: var(--ink);
+    }
+
+    .mini-card.active {
+      background: var(--sage-card);
+      border-color: var(--sage-deep);
+    }
+
+    .mini-card canvas {
+      width: 34px;
+      height: 34px;
+      image-rendering: pixelated;
+    }
+
+    .mini-card-title {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    /* =========================================================================
+       5. ПРАВА КОЛОНКА: КВЕСТИ, КРАМНИЧКА, ЩОДЕННИК ТА НАЛАШТУВАННЯ
+       ========================================================================= */
+    .right-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .desktop-switcher {
+      display: none;
+      gap: 6px;
+      width: 100%;
+    }
+
+    @media (min-width: 860px) {
+      .desktop-switcher {
+        display: flex;
+      }
+    }
+
+    .desk-tab {
+      flex: 1;
+      min-height: 40px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-card);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: var(--shadow-btn);
+      padding: 4px 6px;
+    }
+
+    .desk-tab.active {
+      background: var(--gold);
+    }
+
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      min-height: 30px;
+    }
+
+    .chip.active {
+      background: var(--lavender);
+    }
+
+    .quest-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .quest-row {
+      width: 100%;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      box-shadow: var(--shadow-btn);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quest-row.done {
+      opacity: 0.65;
+      background: var(--bg-soft);
+    }
+
+    .quest-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+
+    .check-box {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg-card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink);
+      padding: 0;
+      margin-top: 1px;
+    }
+
+    .quest-row.done .check-box {
+      background: var(--sage);
+    }
+
+    .quest-body {
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+
+    .quest-name {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .quest-row.done .quest-name {
+      text-decoration: line-through;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    .badge-gold {
+      background: var(--gold);
+    }
+
+    .btn-trash {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 15px;
+      padding: 0;
+      border-radius: 8px;
+    }
+
+    /* Крамничка */
+    .shop-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      width: 100%;
+    }
+
+    @media (min-width: 540px) {
+      .shop-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .shop-item {
+      width: 100%;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      box-shadow: var(--shadow-btn);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .shop-thumb {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shop-thumb canvas {
+      width: 36px;
+      height: 36px;
+      image-rendering: pixelated;
+    }
+
+    .shop-info {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .shop-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .shop-text {
+      margin: 0 0 4px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    /* Щоденник настрою */
+    .mood-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      width: 100%;
+    }
+
+    .mood-option {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-soft);
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: clamp(8.5px, 2.3vw, 9.5px);
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .mood-option .mood-label {
+      font-size: clamp(8.5px, 2.3vw, 9.5px);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .mood-option.active {
+      background: var(--rose);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .mood-face {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 82px;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      background: var(--bg-card);
+      padding: 9px;
+      font-size: 14px;
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    .entries-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .entry-box {
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .entry-body {
+      margin: 0;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Налаштування */
+    .settings-group {
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .settings-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .settings-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .settings-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .settings-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .choice-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      background: var(--bg-card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .choice-btn.active {
+      background: var(--lavender);
+    }
+
+    /* =========================================================================
+       6. НИЖНЯ МОБІЛЬНА НАВІГАЦІЯ (5 ВКЛАДОК СТРОГО В ОДИН РЯДОК)
+       ========================================================================= */
+    nav#bottom-nav {
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 100vw;
+      background: var(--bg-card);
+      border-top: 2px solid var(--border);
+      padding: 5px 4px calc(env(safe-area-inset-bottom, 6px) + 5px);
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 3px;
+      z-index: 40;
+      overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (min-width: 860px) {
+      nav#bottom-nav {
+        display: none;
+      }
+    }
+
+    .bottom-tab {
+      flex: 1 1 0%;
+      width: 0;
+      min-width: 0;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 4px 1px;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: clamp(8.5px, 2.35vw, 10px);
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      overflow: hidden;
+    }
+
+    .bottom-tab span:last-child {
+      display: block;
+      width: 100%;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bottom-tab.active {
+      background: var(--gold);
+      border-color: var(--border);
+      color: var(--ink);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .bottom-tab-emoji {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    /* =========================================================================
+       7. МОДАЛЬНІ ВІКНА ТА СПЛИВАЮЧІ ПОВІДОМЛЕННЯ
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 17, 36, 0.62);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg-card);
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      color: var(--ink);
+    }
+
+    .modal-heading {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 38px;
+      border: 2px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-card);
+      padding: 6px 9px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .toast-stack {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 10px) + 74px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      width: calc(100% - 32px);
+      max-width: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast-pill {
+      background: var(--gold);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: var(--shadow-btn);
+      text-align: center;
+      animation: toastAnim 1.85s ease forwards;
+    }
+
+    @keyframes toastAnim {
+      0% { opacity: 0; transform: translateY(6px); }
+      15% { opacity: 1; transform: translateY(0); }
+      82% { opacity: 1; transform: translateY(-2px); }
+      100% { opacity: 0; transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- =====================================================================
+         ВЕРХНЯ ПАНЕЛЬ ПЕРСОНАЖА (#hud)
+         ===================================================================== -->
+    <header id="hud">
+      <div class="hud-center-wrap">
+        <div class="hud-hero">
+          <div class="portrait-box" id="portrait-box" title="Портрет персонажа">
+            <svg id="portrait-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <rect width="16" height="16" fill="#C7B8EA" />
+              <rect x="3" y="2" width="10" height="11" fill="#4E251A" />
+              <rect x="4" y="4" width="8" height="8" fill="#FAD7C3" />
+              <rect x="2" y="3" width="2" height="6" fill="#F4F7FA" />
+              <rect x="12" y="3" width="2" height="6" fill="#F4F7FA" />
+              <rect x="5" y="7" width="2" height="2" fill="#3D312E" />
+              <rect x="9" y="7" width="2" height="2" fill="#3D312E" />
+              <rect x="4" y="9" width="2" height="1" fill="#F49AA8" />
+              <rect x="10" y="9" width="2" height="1" fill="#F49AA8" />
+              <rect x="4" y="12" width="8" height="4" fill="#5A3327" />
+            </svg>
+            <canvas id="portrait-canvas" width="32" height="32"></canvas>
+          </div>
+
+          <div class="hud-stats">
+            <div class="hud-name-line">
+              <span id="hud-name" class="hud-name">Мандрівник Лісу</span>
+              <button type="button" id="btn-edit-name" class="btn-icon-edit" aria-label="Змінити ім'я">
+                <svg class="icon-fixed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="hud-exp-line">
+              <span id="hud-level" class="badge-lvl">РІВ. 1</span>
+              <span id="hud-exp" class="exp-numbers">0 / 100 EXP</span>
+            </div>
+
+            <div class="exp-track">
+              <div id="hud-exp-bar" class="exp-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="coins-pill" id="coins-pill" title="Місячні монети">
+          <span>🪙</span>
+          <span id="hud-coins">80</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="toast-stack" class="toast-stack"></div>
+
+    <!-- =====================================================================
+         ПРОКРУЧУВАНА ОСНОВНА ЗОНА (#main-scroll)
+         ===================================================================== -->
+    <main id="main-scroll">
+      <div class="layout-container">
+        <!-- ЛІВА КАРТКА: ЗАТИШНА КІМНАТА, ВОГНИК, ЗАПИСКА, ДІАЛОГ ТА КОЛЕКЦІЯ -->
+        <section id="sec-room" class="card">
+          <div class="card-top">
+            <h2 class="card-title" id="title-room">🏡 Затишна Кімната</h2>
+            <div class="seg-switch">
+              <button type="button" id="tab-room-view" class="seg-btn active">Кімната</button>
+              <button type="button" id="tab-col-view" class="seg-btn">Колекція</button>
+            </div>
+          </div>
+
+          <!-- Піксельна сцена 192x128 із компактним милим чібі-героєм -->
+          <div class="room-viewport" id="room-viewport">
+            <svg id="room-svg" viewBox="0 0 120 80" shape-rendering="crispEdges" aria-hidden="true">
+              <rect width="120" height="54" fill="#F7EAEB" />
+              <rect y="40" width="120" height="14" fill="#DFC1A3" />
+              <rect y="54" width="120" height="26" fill="#BC8B67" />
+              <rect x="45" y="7" width="30" height="27" fill="#5C4742" />
+              <rect x="46" y="8" width="28" height="25" fill="#BCE6FF" />
+              <rect x="46" y="26" width="28" height="7" fill="#A8D5BA" />
+              <rect x="42" y="7" width="4" height="28" fill="#C7B8EA" />
+              <rect x="74" y="7" width="4" height="28" fill="#C7B8EA" />
+              <rect x="55" y="42" width="10" height="8" fill="#4E251A" />
+              <rect x="56" y="41" width="8" height="6" fill="#FAD7C3" />
+              <rect x="56" y="48" width="8" height="5" fill="#5A3327" />
+              <rect x="56" y="53" width="8" height="6" fill="#6F94B8" />
+            </svg>
+
+            <canvas id="room-canvas" width="192" height="128"></canvas>
+
+            <button type="button" id="btn-sky" class="sky-pill">
+              <span id="sky-emoji">☀️</span>
+              <span id="sky-text">День</span>
+            </button>
+
+            <div id="speech-bubble" class="speech-bubble hidden">Привіт! ✨</div>
+            <div class="room-caption"><span id="room-caption-text">👆 Натисни на героя, ліхтарик, записку або улюбленців</span></div>
+          </div>
+
+          <!-- ЗАТИШНИЙ ВОГНИК ТА ЩОДЕННА СЕКРЕТНА ЗАПИСКА -->
+          <div class="hearth-strip" id="hearth-strip">
+            <div class="hearth-info">
+              <span class="hearth-flame-icon" id="hearth-flame-icon">🕯️</span>
+              <div class="hearth-texts">
+                <span class="hearth-title" id="hearth-title">Затишний вогник: 1 дн.</span>
+                <span class="hearth-sub" id="hearth-sub">Палає тепло! Заходь щодня без стресу ✨</span>
+              </div>
+            </div>
+            <button type="button" id="btn-secret-note" class="secret-note-pill">
+              <span id="secret-note-emoji">💌</span>
+              <span id="secret-note-label">Записка дня!</span>
+            </button>
+          </div>
+
+          <!-- ЗАТИШНА RPG-ПЛАШКА ДІАЛОГУ -->
+          <div id="rpg-dialogue-card" class="rpg-dialogue-card">
+            <div class="rpg-dialogue-top">
+              <div class="speaker-pills" id="speaker-pills">
+                <button type="button" class="speaker-pill active" data-speaker="hero" id="sp-hero">🧑 Герой</button>
+                <button type="button" class="speaker-pill" data-speaker="cat" id="sp-cat">🐱 Котик</button>
+                <button type="button" class="speaker-pill" data-speaker="dog" id="sp-dog">🐶 Цуцик</button>
+                <button type="button" class="speaker-pill" data-speaker="dragon" id="sp-dragon">🐉 Дракон</button>
+              </div>
+              <button type="button" id="btn-next-quote" class="btn btn-xs btn-soft">💬 Інша фраза</button>
+            </div>
+
+            <div class="rpg-dialogue-body">
+              <div id="rpg-avatar-badge" class="rpg-avatar-badge">🧑</div>
+              <div class="rpg-text-wrap">
+                <div id="rpg-speaker-name" class="rpg-speaker-name">Мандрівник Лісу • Думки дня</div>
+                <p id="rpg-quote" class="rpg-quote">Сьогодні чудовий день для маленьких кроків і теплого чаю!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Панель Колекції (БЕЗ завантаження PNG-спрайтів) -->
+          <div id="collection-area" class="collection-area hidden">
+            <div class="sub-heading" id="sub-hair">Зачіски</div>
+            <div id="col-hair-grid" class="items-mini-grid"></div>
+
+            <div class="sub-heading" id="sub-hat">Головні убори та навушники</div>
+            <div id="col-hat-grid" class="items-mini-grid"></div>
+
+            <div class="sub-heading" id="sub-outfit">Одяг</div>
+            <div id="col-outfit-grid" class="items-mini-grid"></div>
+
+            <div class="sub-heading" id="sub-roomstyle">Шпалери, паркет, штори, килими та картини</div>
+            <div id="col-roomstyle-grid" class="items-mini-grid"></div>
+
+            <div class="sub-heading" id="sub-decor">Меблі, декор та улюбленці</div>
+            <div id="col-decor-grid" class="items-mini-grid"></div>
+          </div>
+        </section>
+
+        <!-- ПРАВА ЧАСТИНА: КВЕСТИ / КРАМНИЧКА / ЩОДЕННИК / НАЛАШТУВАННЯ -->
+        <div id="right-stack" class="right-stack">
+          <div class="desktop-switcher">
+            <button type="button" class="desk-tab active" data-desk-tab="quests" id="dtab-quests">📜 Квести</button>
+            <button type="button" class="desk-tab" data-desk-tab="shop" id="dtab-shop">🛍️ Крамничка</button>
+            <button type="button" class="desk-tab" data-desk-tab="journal" id="dtab-journal">📖 Щоденник</button>
+            <button type="button" class="desk-tab" data-desk-tab="settings" id="dtab-settings">⚙️ Налаштування</button>
+          </div>
+
+          <!-- КАРТКА 1: ДОШКА КВЕСТІВ -->
+          <section id="view-quests" class="card">
+            <div class="card-top">
+              <h2 class="card-title" id="title-quests">📜 Дошка Квестів</h2>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" id="btn-reset-day" class="btn btn-sm btn-soft">🌅 Новий день</button>
+                <button type="button" id="btn-add-quest" class="btn btn-sm btn-sage">+ Новий квест</button>
+              </div>
+            </div>
+
+            <div class="filter-strip" id="quest-filter-bar">
+              <button type="button" class="chip active" data-qfilter="all" id="qf-all">Усі</button>
+              <button type="button" class="chip" data-qfilter="daily" id="qf-daily">Щоденні</button>
+              <button type="button" class="chip" data-qfilter="weekly" id="qf-weekly">Щотижневі</button>
+              <button type="button" class="chip" data-qfilter="monthly" id="qf-monthly">Місячні</button>
+              <button type="button" class="chip" data-qfilter="once" id="qf-once">Разові</button>
+            </div>
+
+            <div id="quest-stack" class="quest-stack"></div>
+          </section>
+
+          <!-- КАРТКА 2: КРАМНИЧКА -->
+          <section id="view-shop" class="card hidden">
+            <div class="card-top">
+              <h2 class="card-title" id="title-shop">🛍️ Крамничка</h2>
+              <span class="badge badge-gold"><span id="lbl-balance">Баланс:</span> <span id="shop-coins">80</span> 🪙</span>
+            </div>
+
+            <div class="filter-strip" id="shop-filter-bar">
+              <button type="button" class="chip active" data-scat="all" id="sf-all">Усе</button>
+              <button type="button" class="chip" data-scat="hair" id="sf-hair">Зачіски</button>
+              <button type="button" class="chip" data-scat="hat" id="sf-hat">Аксесуари</button>
+              <button type="button" class="chip" data-scat="outfit" id="sf-outfit">Одяг</button>
+              <button type="button" class="chip" data-scat="rug" id="sf-rug">Килими</button>
+              <button type="button" class="chip" data-scat="painting" id="sf-painting">Картини</button>
+              <button type="button" class="chip" data-scat="wallpaper" id="sf-wallpaper">Шпалери</button>
+              <button type="button" class="chip" data-scat="floor" id="sf-floor">Паркет</button>
+              <button type="button" class="chip" data-scat="curtain" id="sf-curtain">Штори</button>
+              <button type="button" class="chip" data-scat="decor" id="sf-decor">Меблі й улюбленці</button>
+            </div>
+
+            <div id="shop-list" class="shop-list"></div>
+          </section>
+
+          <!-- КАРТКА 3: ЩОДЕННИК НАСТРОЮ -->
+          <section id="view-journal" class="card hidden">
+            <div class="card-top">
+              <h2 class="card-title" id="title-journal">📖 Щоденник Настрою</h2>
+              <span class="badge" style="background: var(--rose);">+15 EXP • +10 🪙</span>
+            </div>
+
+            <div class="form-label" id="lbl-mood-pick">Обери свій настрій зараз</div>
+            <div class="mood-bar" id="mood-bar">
+              <button type="button" class="mood-option active" data-mood="joyful">
+                <span class="mood-face">😊</span>
+                <span class="mood-label" id="ml-joyful">Чудово</span>
+              </button>
+              <button type="button" class="mood-option" data-mood="calm">
+                <span class="mood-face">🌿</span>
+                <span class="mood-label" id="ml-calm">Спокійно</span>
+              </button>
+              <button type="button" class="mood-option" data-mood="thoughtful">
+                <span class="mood-face">🌙</span>
+                <span class="mood-label" id="ml-thoughtful">Задумливо</span>
+              </button>
+              <button type="button" class="mood-option" data-mood="tired">
+                <span class="mood-face">😴</span>
+                <span class="mood-label" id="ml-tired">Втомлено</span>
+              </button>
+              <button type="button" class="mood-option" data-mood="sad">
+                <span class="mood-face">🌧️</span>
+                <span class="mood-label" id="ml-sad">Сумно</span>
+              </button>
+            </div>
+
+            <div class="form-label" id="lbl-notes">Нотатки та думки</div>
+            <textarea id="journal-notes" class="notes-area" placeholder="Запиши свої думки, маленькі перемоги або вдячність..."></textarea>
+
+            <button type="button" id="btn-save-entry" class="btn btn-rose" style="width:100%;">
+              Зберегти запис у щоденник
+            </button>
+
+            <div class="sub-heading" id="sub-entries" style="margin-top:4px;">Останні записи</div>
+            <div id="entries-stack" class="entries-stack"></div>
+          </section>
+
+          <!-- КАРТКА 4: НАЛАШТУВАННЯ (ТЕМА, МОВА ТА 8-БІТНІ ЗВУКИ) -->
+          <section id="view-settings" class="card hidden">
+            <div class="card-top">
+              <h2 class="card-title" id="title-settings">⚙️ Налаштування</h2>
+            </div>
+
+            <div class="settings-group">
+              <div class="settings-row-head">
+                <span class="settings-label" id="lbl-set-sound">🎵 Легкі 8-бітні звуки</span>
+              </div>
+              <p class="settings-desc" id="desc-set-sound">Ніжні ретро-звуки кліків, нагород за квести, записок та реакцій улюбленців.</p>
+              <div class="settings-choice-grid">
+                <button type="button" class="choice-btn active" id="btn-sound-on" data-sound-val="on">
+                  <span>🔊</span>
+                  <span id="txt-sound-on">Увімкнено</span>
+                </button>
+                <button type="button" class="choice-btn" id="btn-sound-off" data-sound-val="off">
+                  <span>🔇</span>
+                  <span id="txt-sound-off">Без звуку</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <div class="settings-row-head">
+                <span class="settings-label" id="lbl-set-theme">🎨 Тема застосунку</span>
+              </div>
+              <p class="settings-desc" id="desc-set-theme">Обери комфортну палітру інтерфейсу для дня або вечірнього відпочинку.</p>
+              <div class="settings-choice-grid">
+                <button type="button" class="choice-btn active" id="btn-theme-light" data-theme-val="light">
+                  <span>☀️</span>
+                  <span id="txt-theme-light">Пастельна світла</span>
+                </button>
+                <button type="button" class="choice-btn" id="btn-theme-dark" data-theme-val="dark">
+                  <span>🌙</span>
+                  <span id="txt-theme-dark">Темна нічна</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <div class="settings-row-head">
+                <span class="settings-label" id="lbl-set-lang">🌍 Мова застосунку</span>
+              </div>
+              <p class="settings-desc" id="desc-set-lang">Перемикає мову інтерфейсу, квестів, предметів у крамничці та діалогів.</p>
+              <div class="settings-choice-grid">
+                <button type="button" class="choice-btn active" id="btn-lang-uk" data-lang-val="uk">
+                  <span>🇺🇦</span>
+                  <span>Українська</span>
+                </button>
+                <button type="button" class="choice-btn" id="btn-lang-en" data-lang-val="en">
+                  <span>🇬🇧</span>
+                  <span>English</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <div class="settings-row-head">
+                <span class="settings-label" id="lbl-set-save">💾 Збереження прогресу</span>
+              </div>
+              <p class="settings-desc" id="desc-set-save">Усі твої квести, монети, речі, вогник та налаштування автоматично зберігаються у браузері.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         НИЖНЯ МОБІЛЬНА НАВІГАЦІЯ (5 ВКЛАДОК В ОДИН РІВНИЙ РЯДОК)
+         ===================================================================== -->
+    <nav id="bottom-nav" aria-label="Навігація">
+      <button type="button" class="bottom-tab active" data-mtab="room">
+        <span class="bottom-tab-emoji">🏡</span>
+        <span id="mtab-room">Кімната</span>
+      </button>
+      <button type="button" class="bottom-tab" data-mtab="quests">
+        <span class="bottom-tab-emoji">📜</span>
+        <span id="mtab-quests">Квести</span>
+      </button>
+      <button type="button" class="bottom-tab" data-mtab="shop">
+        <span class="bottom-tab-emoji">🛍️</span>
+        <span id="mtab-shop">Крамничка</span>
+      </button>
+      <button type="button" class="bottom-tab" data-mtab="journal">
+        <span class="bottom-tab-emoji">📖</span>
+        <span id="mtab-journal">Щоденник</span>
+      </button>
+      <button type="button" class="bottom-tab" data-mtab="settings">
+        <span class="bottom-tab-emoji">⚙️</span>
+        <span id="mtab-settings">Налаштув.</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =======================================================================
+       МОДАЛЬНІ ВІКНА
+       ======================================================================= -->
+  <div id="modal-name" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <h3 class="modal-heading" id="mname-title">✏️ Ім'я персонажа</h3>
+      <div class="form-row">
+        <label class="form-label" for="input-name" id="mname-label">Як звати твого героя?</label>
+        <input type="text" id="input-name" class="form-control" maxlength="24" placeholder="Мандрівник Лісу" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-soft" data-close="modal-name" id="mname-cancel">Скасувати</button>
+        <button type="button" id="btn-confirm-name" class="btn btn-sage">Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-quest" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <h3 class="modal-heading" id="mquest-title">✨ Додати новий квест</h3>
+      <div class="form-row">
+        <label class="form-label" for="input-q-title" id="mquest-name-lbl">Назва завдання</label>
+        <input type="text" id="input-q-title" class="form-control" maxlength="64" placeholder="Наприклад: Почитати книгу 20 хв" />
+      </div>
+      <div class="form-row">
+        <label class="form-label" for="select-q-freq" id="mquest-freq-lbl">Періодичність</label>
+        <select id="select-q-freq" class="form-control">
+          <option value="daily" id="opt-freq-daily">Щоденний</option>
+          <option value="weekly" id="opt-freq-weekly">Щотижневий</option>
+          <option value="monthly" id="opt-freq-monthly">Місячний</option>
+          <option value="once" id="opt-freq-once">Разовий</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label" for="select-q-diff" id="mquest-diff-lbl">Складність</label>
+        <select id="select-q-diff" class="form-control">
+          <option value="easy" id="opt-diff-easy">Легкий (+15 EXP, +10 монет)</option>
+          <option value="medium" id="opt-diff-medium" selected>Середній (+30 EXP, +20 монет)</option>
+          <option value="hard" id="opt-diff-hard">Складний (+50 EXP, +35 монет)</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-soft" data-close="modal-quest" id="mquest-cancel">Скасувати</button>
+        <button type="button" id="btn-confirm-quest" class="btn btn-sage">Створити</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-level" class="modal-backdrop hidden">
+    <div class="modal-dialog" style="text-align:center;">
+      <div style="font-size:34px;">🎉✨👑</div>
+      <h3 class="modal-heading" style="font-size:19px;" id="mlevel-title">Новий рівень!</h3>
+      <p id="level-modal-text" style="margin:0; font-size:14px; font-weight:700; color:var(--ink-muted);">
+        Вітаємо! Твій герой досяг 2 рівня!
+      </p>
+      <button type="button" class="btn btn-gold" style="width:100%;" data-close="modal-level" id="mlevel-ok">Продовжити пригоду</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНЕ ВІКНО ЩОДЕННОЇ СЕКРЕТНОЇ ЗАПИСКИ -->
+  <div id="modal-secret" class="modal-backdrop hidden">
+    <div class="modal-dialog" style="text-align:center;">
+      <div style="font-size:34px;" id="secret-modal-icon">💌✨🌿</div>
+      <h3 class="modal-heading" style="font-size:17px;" id="msecret-title">Затишна записка дня!</h3>
+      <p id="secret-modal-text" style="margin:0; font-size:14px; font-weight:700; color:var(--ink); line-height:1.45; background:var(--bg-soft); padding:11px; border-radius:11px; border:1.5px solid var(--border);">
+        Маленький світлячок приніс тобі добру звістку!
+      </p>
+      <div id="secret-modal-reward" class="badge badge-gold" style="align-self:center; font-size:12px; padding:4px 10px;">
+        +15 🪙 • +10 EXP
+      </div>
+      <button type="button" class="btn btn-rose" style="width:100%;" data-close="modal-secret" id="msecret-ok">Забрати та зберегти в серці</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       ЛОГІКА ЗАСТОСУНКУ, 8-БІТНІ ЗВУКИ, ВОГНИК, ЗАПИСКА ТА МИЛИЙ ЧІБІ-РЕНДЕРЕР
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. БЕЗПЕЧНЕ ЗБЕРЕЖЕННЯ ТА КАЛЕНДАРНА ДАТА ПРИСТРОЮ (ЗБЕРІГАЄМО ВЕСЬ ПОПЕРЕДНІЙ ПРОГРЕС)
+      const STATE_KEY = 'cozy_life_rpg_v2';
+      const LEGACY_KEYS = ['cozy_life_rpg_v4', 'cozy_life_rpg_v3'];
+      const memStore = {};
+
+      function readStorage(key) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            const v = window.localStorage.getItem(key);
+            if (v !== null) return v;
+          }
+        } catch (err) {}
+        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+      }
+
+      function writeStorage(key, val) {
+        memStore[key] = val;
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch (err) {}
+      }
+
+      function getTodayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getYesterdayKey() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getDayOfYear() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const diff = now - start;
+        return Math.floor(diff / 86400000);
+      }
+
+      // 2. СИНТЕЗАТОР ЛЕГКИХ 8-БІТНИХ ЗВУКІВ (WEB AUDIO API БЕЗ ЗОВНІШНІХ ФАЙЛІВ)
+      let audioCtx = null;
+
+      function ensureAudio() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type, volume, delay) {
+        if (!state || state.sound === false) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+
+          const vol = volume || 0.055;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      function playSfx(kind) {
+        if (!state || state.sound === false) return;
+        if (kind === 'click') {
+          playTone(540, 0.055, 'triangle', 0.04, 0);
+        } else if (kind === 'quest') {
+          playTone(523.25, 0.09, 'triangle', 0.06, 0);
+          playTone(659.25, 0.09, 'triangle', 0.06, 0.07);
+          playTone(783.99, 0.16, 'triangle', 0.065, 0.14);
+        } else if (kind === 'buy') {
+          playTone(659.25, 0.08, 'square', 0.035, 0);
+          playTone(880, 0.16, 'triangle', 0.06, 0.075);
+        } else if (kind === 'levelup') {
+          playTone(523.25, 0.1, 'triangle', 0.065, 0);
+          playTone(659.25, 0.1, 'triangle', 0.065, 0.09);
+          playTone(783.99, 0.1, 'triangle', 0.065, 0.18);
+          playTone(1046.5, 0.26, 'triangle', 0.075, 0.27);
+        } else if (kind === 'secret') {
+          playTone(587.33, 0.09, 'sine', 0.06, 0);
+          playTone(739.99, 0.09, 'sine', 0.06, 0.08);
+          playTone(880, 0.09, 'sine', 0.06, 0.16);
+          playTone(1174.66, 0.22, 'triangle', 0.065, 0.24);
+        } else if (kind === 'pet') {
+          playTone(680, 0.06, 'sine', 0.05, 0);
+          playTone(820, 0.08, 'sine', 0.05, 0.06);
+        } else if (kind === 'dragon') {
+          playTone(392, 0.08, 'triangle', 0.055, 0);
+          playTone(523.25, 0.09, 'triangle', 0.055, 0.07);
+          playTone(659.25, 0.13, 'sine', 0.055, 0.14);
+        }
+      }
+
+      // 3. ДВОМОВНІ ПЕРЕКЛАДИ ІНТЕРФЕЙСУ (UK / EN)
+      const I18N = {
+        uk: {
+          appTitle: 'Затишна Life RPG',
+          lvlPrefix: 'РІВ.',
+          coinsTitle: 'Місячні монети',
+          portraitTitle: 'Портрет персонажа',
+          editNameAria: "Змінити ім'я",
+          roomTitle: '🏡 Затишна Кімната',
+          tabRoom: 'Кімната',
+          tabCol: 'Колекція',
+          skyDay: 'День',
+          skyNight: 'Ніч',
+          roomCaption: '👆 Натисни на героя, ліхтарик, записку або улюбленців',
+          hearthTitle: (days) => `Затишний вогник: ${days} дн.`,
+          hearthSubBright: 'Палає яскраво! Сьогоднішня іскорка вже зібрана ✨',
+          hearthSubWarm: 'Тліє тепло! Виконай 1 дію сьогодні, щоб розпалити яскравіше 🕯️',
+          hearthSubGentle: 'Вогник чекає на тебе без провини — запали його знову 💛',
+          notePillNew: 'Записка дня!',
+          notePillOpened: 'Відкрито сьогодні',
+          spHero: '🧑 Герой',
+          spCat: '🐱 Котик',
+          spDog: '🐶 Цуцик',
+          spDragon: '🐉 Дракон',
+          nextQuote: '💬 Інша фраза',
+          subHair: 'Зачіски',
+          subHat: 'Головні убори та навушники',
+          subOutfit: 'Одяг',
+          subRoomstyle: 'Шпалери, паркет, штори, килими та картини',
+          subDecor: 'Меблі, декор та улюбленці',
+          dtabQuests: '📜 Квести',
+          dtabShop: '🛍️ Крамничка',
+          dtabJournal: '📖 Щоденник',
+          dtabSettings: '⚙️ Налаштування',
+          mtabRoom: 'Кімната',
+          mtabQuests: 'Квести',
+          mtabShop: 'Крамничка',
+          mtabJournal: 'Щоденник',
+          mtabSettings: 'Налаштув.',
+          questsTitle: '📜 Дошка Квестів',
+          resetDay: '🌅 Новий день',
+          addQuest: '+ Новий квест',
+          qfAll: 'Усі',
+          qfDaily: 'Щоденні',
+          qfWeekly: 'Щотижневі',
+          qfMonthly: 'Місячні',
+          qfOnce: 'Разові',
+          noQuests: 'У цій вкладці поки немає квестів ✨',
+          shopTitle: '🛍️ Крамничка',
+          balanceLabel: 'Баланс:',
+          sfAll: 'Усе',
+          sfHair: 'Зачіски',
+          sfHat: 'Аксесуари',
+          sfOutfit: 'Одяг',
+          sfRug: 'Килими',
+          sfPainting: 'Картини',
+          sfWallpaper: 'Шпалери',
+          sfFloor: 'Паркет',
+          sfCurtain: 'Штори',
+          sfDecor: 'Меблі й улюбленці',
+          btnActive: '✓ Активно',
+          btnSelect: 'Обрати',
+          btnBuy: 'Купити',
+          journalTitle: '📖 Щоденник Настрою',
+          moodPick: 'Обери свій настрій зараз',
+          notesLabel: 'Нотатки та думки',
+          notesPlaceholder: 'Запиши свої думки, маленькі перемоги або вдячність...',
+          saveEntry: 'Зберегти запис у щоденник',
+          subEntries: 'Останні записи',
+          noEntries: 'Поки немає записів ✨',
+          settingsTitle: '⚙️ Налаштування',
+          setSoundLabel: '🎵 Легкі 8-бітні звуки',
+          setSoundDesc: 'Ніжні ретро-звуки кліків, нагород за квести, записок та реакцій улюбленців.',
+          soundOn: 'Увімкнено',
+          soundOff: 'Без звуку',
+          setThemeLabel: '🎨 Тема застосунку',
+          setThemeDesc: 'Обери комфортну палітру інтерфейсу для дня або вечірнього відпочинку.',
+          themeLight: 'Пастельна світла',
+          themeDark: 'Темна нічна',
+          setLangLabel: '🌍 Мова застосунку',
+          setLangDesc: 'Перемикає мову інтерфейсу, квестів, предметів у крамничці та діалогів.',
+          setSaveLabel: '💾 Збереження прогресу',
+          setSaveDesc: 'Усі твої квести, монети, речі, вогник та налаштування автоматично зберігаються у браузері.',
+          mnameTitle: "✏️ Ім'я персонажа",
+          mnameLabel: 'Як звати твого героя?',
+          mnamePlaceholder: 'Мандрівник Лісу',
+          cancel: 'Скасувати',
+          save: 'Зберегти',
+          create: 'Створити',
+          mquestTitle: '✨ Додати новий квест',
+          mquestNameLbl: 'Назва завдання',
+          mquestPlaceholder: 'Наприклад: Почитати книгу 20 хв',
+          mquestFreqLbl: 'Періодичність',
+          mquestDiffLbl: 'Складність',
+          diffEasyOpt: 'Легкий (+15 EXP, +10 монет)',
+          diffMedOpt: 'Середній (+30 EXP, +20 монет)',
+          diffHardOpt: 'Складний (+50 EXP, +35 монет)',
+          mlevelTitle: 'Новий рівень!',
+          mlevelText: (lvl) => `Вітаємо! Твій герой досяг ${lvl} рівня!`,
+          mlevelOk: 'Продовжити пригоду',
+          msecretTitle: '💌 Секретна записка дня',
+          msecretRewardNew: 'Сьогоднішній подарунок: +15 🪙 • +10 EXP',
+          msecretRewardSaved: 'Сьогоднішній подарунок уже отримано ✨',
+          msecretOk: 'Дякую, обіймаю!',
+          freq: { daily: 'Щоденний', weekly: 'Щотижневий', monthly: 'Місячний', once: 'Разовий' },
+          diff: { easy: 'Легкий', medium: 'Середній', hard: 'Складний' },
+          moods: { joyful: 'Чудово', calm: 'Спокійно', thoughtful: 'Задумливо', tired: 'Втомлено', sad: 'Сумно' },
+          speakerTitles: {
+            cat: 'Рудий Котик • Муркотіння',
+            dog: 'Милий Цуцик • Підказка',
+            dragon: 'Крихітний Дракон • Легенда Оселі',
+            heroSuffix: 'Думки дня'
+          },
+          toasts: {
+            nameChanged: (n) => `✨ Ім'я змінено на «${n}»`,
+            enterQuest: 'Введи назву квесту ✍️',
+            questAdded: '📜 Квест додано!',
+            dayResetCnt: (c) => `🌅 Оновлено квестів: ${c}`,
+            dayResetReady: '🌅 Повторювані квести готові!',
+            moodSet: (e, l) => `${e} Настрій: ${l}`,
+            enterJournal: 'Напиши кілька слів у щоденник ✍️',
+            journalSaved: '📖 Запис збережено!',
+            questDone: '✨ Квест виконано!',
+            bought: (n) => `🛍️ Куплено: ${n}!`,
+            equipped: (n) => `✨ Оновлено: ${n}`,
+            themeChanged: (t) => `🎨 Тема: ${t}`,
+            langChanged: '🌍 Мову змінено на українську',
+            soundChanged: (s) => `🎵 Звуки: ${s}`,
+            hearthLit: '🔥 Затишний вогник розгорівся яскравіше!',
+            secretOpened: '💌 Секретна записка дня!'
+          }
+        },
+        en: {
+          appTitle: 'Cozy Life RPG',
+          lvlPrefix: 'LVL',
+          coinsTitle: 'Moon Coins',
+          portraitTitle: 'Character Portrait',
+          editNameAria: 'Edit name',
+          roomTitle: '🏡 Cozy Room',
+          tabRoom: 'Room',
+          tabCol: 'Collection',
+          skyDay: 'Day',
+          skyNight: 'Night',
+          roomCaption: '👆 Tap hero, lantern, note, or pets',
+          hearthTitle: (days) => `Cozy Hearth Flame: ${days}d`,
+          hearthSubBright: 'Glowing brightly! Today’s spark is collected ✨',
+          hearthSubWarm: 'Glowing softly! Complete 1 small action today to brighten it 🕯️',
+          hearthSubGentle: 'Waiting gently with zero guilt — spark it again anytime 💛',
+          notePillNew: 'Daily Note!',
+          notePillOpened: 'Opened today',
+          spHero: '🧑 Hero',
+          spCat: '🐱 Cat',
+          spDog: '🐶 Puppy',
+          spDragon: '🐉 Dragon',
+          nextQuote: '💬 Next quote',
+          subHair: 'Hairstyles',
+          subHat: 'Hats & Headphones',
+          subOutfit: 'Outfits',
+          subRoomstyle: 'Wallpapers, Floors, Curtains, Rugs & Paintings',
+          subDecor: 'Furniture, Decor & Pets',
+          dtabQuests: '📜 Quests',
+          dtabShop: '🛍️ Shop',
+          dtabJournal: '📖 Journal',
+          dtabSettings: '⚙️ Settings',
+          mtabRoom: 'Room',
+          mtabQuests: 'Quests',
+          mtabShop: 'Shop',
+          mtabJournal: 'Journal',
+          mtabSettings: 'Settings',
+          questsTitle: '📜 Quest Board',
+          resetDay: '🌅 New Day',
+          addQuest: '+ New Quest',
+          qfAll: 'All',
+          qfDaily: 'Daily',
+          qfWeekly: 'Weekly',
+          qfMonthly: 'Monthly',
+          qfOnce: 'One-time',
+          noQuests: 'No quests in this tab yet ✨',
+          shopTitle: '🛍️ Cozy Shop',
+          balanceLabel: 'Balance:',
+          sfAll: 'All',
+          sfHair: 'Hair',
+          sfHat: 'Accessories',
+          sfOutfit: 'Outfits',
+          sfRug: 'Rugs',
+          sfPainting: 'Paintings',
+          sfWallpaper: 'Wallpapers',
+          sfFloor: 'Floors',
+          sfCurtain: 'Curtains',
+          sfDecor: 'Furniture & Pets',
+          btnActive: '✓ Active',
+          btnSelect: 'Equip',
+          btnBuy: 'Buy',
+          journalTitle: '📖 Mood Journal',
+          moodPick: 'How are you feeling right now?',
+          notesLabel: 'Notes & reflections',
+          notesPlaceholder: 'Write down your thoughts, tiny wins, or gratitude...',
+          saveEntry: 'Save journal entry',
+          subEntries: 'Recent entries',
+          noEntries: 'No journal entries yet ✨',
+          settingsTitle: '⚙️ Settings',
+          setSoundLabel: '🎵 Gentle 8-bit Sounds',
+          setSoundDesc: 'Soft retro chimes for clicks, quest rewards, daily notes, and pet reactions.',
+          soundOn: 'Sound On',
+          soundOff: 'Muted',
+          setThemeLabel: '🎨 App Theme',
+          setThemeDesc: 'Switch between the warm pastel daylight theme and cozy dark night palette.',
+          themeLight: 'Light Pastel',
+          themeDark: 'Dark Night',
+          setLangLabel: '🌍 App Language',
+          setLangDesc: 'Switches the language for UI, quests, shop items, and character dialogues.',
+          setSaveLabel: '💾 Progress Storage',
+          setSaveDesc: 'All your quests, coins, items, hearth flame, and preferences are saved automatically in your browser.',
+          mnameTitle: '✏️ Character Name',
+          mnameLabel: 'What is your hero called?',
+          mnamePlaceholder: 'Forest Wanderer',
+          cancel: 'Cancel',
+          save: 'Save',
+          create: 'Create',
+          mquestTitle: '✨ Add New Quest',
+          mquestNameLbl: 'Quest title',
+          mquestPlaceholder: 'e.g. Read a book for 20 mins',
+          mquestFreqLbl: 'Frequency',
+          mquestDiffLbl: 'Difficulty',
+          diffEasyOpt: 'Easy (+15 EXP, +10 coins)',
+          diffMedOpt: 'Medium (+30 EXP, +20 coins)',
+          diffHardOpt: 'Hard (+50 EXP, +35 coins)',
+          mlevelTitle: 'Level Up!',
+          mlevelText: (lvl) => `Congratulations! Your hero reached Level ${lvl}!`,
+          mlevelOk: 'Continue Adventure',
+          msecretTitle: '💌 Daily Secret Note',
+          msecretRewardNew: 'Today’s gift: +15 🪙 • +10 EXP',
+          msecretRewardSaved: 'Today’s gift already claimed ✨',
+          msecretOk: 'Keep close to heart',
+          freq: { daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly', once: 'One-time' },
+          diff: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
+          moods: { joyful: 'Great', calm: 'Calm', thoughtful: 'Pensive', tired: 'Tired', sad: 'Sad' },
+          speakerTitles: {
+            cat: 'Ginger Cat • Purring',
+            dog: 'Sweet Puppy • Helpful Hint',
+            dragon: 'Tiny Dragon • Hearth Legend',
+            heroSuffix: 'Daily Thoughts'
+          },
+          toasts: {
+            nameChanged: (n) => `✨ Name changed to "${n}"`,
+            enterQuest: 'Please enter a quest title ✍️',
+            questAdded: '📜 Quest added!',
+            dayResetCnt: (c) => `🌅 Refreshed ${c} quest(s)`,
+            dayResetReady: '🌅 Recurring quests are ready!',
+            moodSet: (e, l) => `${e} Mood: ${l}`,
+            enterJournal: 'Write a few words first ✍️',
+            journalSaved: '📖 Entry saved!',
+            questDone: '✨ Quest completed!',
+            bought: (n) => `🛍️ Bought: ${n}!`,
+            equipped: (n) => `✨ Equipped: ${n}`,
+            themeChanged: (t) => `🎨 Theme: ${t}`,
+            langChanged: '🌍 Language switched to English',
+            soundChanged: (s) => `🎵 Sounds: ${s}`,
+            hearthLit: '🔥 The cozy hearth flame shines brighter!',
+            secretOpened: '💌 Daily secret note opened!'
+          }
+        }
+      };
+
+      const SECRET_NOTES_UK = [
+        '🌿 Маленький лісовий дух шепоче: «Тобі не потрібно робити все ідеально — достатньо зробити один маленький крок сьогодні».',
+        '🐱 Рудий котик залишив записку біля вікна: «Я пишаюся тобою навіть у ті дні, коли ти просто відпочиваєш і набираєшся сил».',
+        '✨ Світлячок приніс побажання: «Нехай сьогодні знайдеться хоча б 5 хвилин тиші, теплого напою й радості лише для себе».',
+        '🍄 З-під казкового грибочка виглядає листівка: «Кожна маленька перемога — це цеглинка у твоєму затишному світі».',
+        '🌙 Нічний вітерець нашіптує: «Якщо справ багато — обери одну найменшу. Слон з’їдається по шматочку, а квест — по кроку».',
+        '🐉 Крихітний дракончик залишив теплу іскорку: «Твоя енергія цінна. Бережи її, пий водичку і хвали себе за старання».'
+      ];
+
+      const SECRET_NOTES_EN = [
+        '🌿 A tiny woodland spirit whispers: "You do not have to do everything perfectly — one gentle step today is already enough."',
+        '🐱 The ginger kitty left a note by the window: "I am proud of you even on days when all you do is rest and recharge."',
+        '✨ A firefly brought a wish: "May you find at least five quiet minutes today for a warm drink and something just for you."',
+        '🍄 A postcard peeks out from under a toadstool: "Every tiny win is another cozy brick in your peaceful world."',
+        '🌙 The evening breeze murmurs: "When tasks feel overwhelming, pick just the smallest one. Tiny steps still move you forward."',
+        '🐉 A tiny dragon left a warm spark: "Your energy is precious. Sip some water and give yourself credit for showing up."'
+      ];
+
+      function tr() {
+        return I18N[state.lang === 'en' ? 'en' : 'uk'];
+      }
+
+      // 4. ПОВНИЙ КАТАЛОГ ПРЕДМЕТІВ (ЗБЕРЕЖЕНО ВСІ ПОПЕРЕДНІ ПРЕДМЕТИ, ШАПОЧКУ-ГРИБОЧОК, УЛЮБЛЕНЦІВ, КИЛИМИ Й КАРТИНИ)
+      const CATALOG = [
+        // --- ЗАЧІСКИ ---
+        { id: 'hair_chestnut_part', category: 'hair', name: 'Каштановий Проділ', nameEn: 'Chestnut Parted Hair', desc: 'Густе темне волосся з прямим проділом до плечей.', descEn: 'Thick dark chestnut hair parted neatly to the shoulders.', price: 0, starter: true },
+        { id: 'hair_golden_bob', category: 'hair', name: 'Золотисте Каре', nameEn: 'Golden Sunlit Bob', desc: 'Світло-золотисте рване каре зі сонячними відблисками.', descEn: 'Layered sunlit blonde bob with warm highlights.', price: 95, starter: false },
+        { id: 'hair_rose_waves', category: 'hair', name: 'Довгі Трояндові Хвилі', nameEn: 'Long Rose Waves', desc: 'Ніжні пастельно-рожеві локони нижче плечей.', descEn: 'Soft pastel rose curls flowing past the shoulders.', price: 130, starter: false },
+        { id: 'hair_chestnut_buns', category: 'hair', name: 'Каштанові Пучки', nameEn: 'Chestnut Space Buns', desc: 'Два милі пучки з боків та м’який чубчик.', descEn: 'Two cute side buns with soft wispy bangs.', price: 110, starter: false },
+        { id: 'hair_lavender_braid', category: 'hair', name: 'Лавандова Коса', nameEn: 'Lavender Braid', desc: 'Казкова довга коса з пастельно-бузковим відтінком.', descEn: 'Whimsical long braid in a soft lilac hue.', price: 145, starter: false },
+        { id: 'hair_mint_bob', category: 'hair', name: 'М’ятне Каре', nameEn: 'Forest Mint Bob', desc: 'Свіже лісове каре кольору молодого моху.', descEn: 'Fresh woodland bob in a soft moss-mint shade.', price: 120, starter: false },
+
+        // --- ГОЛОВНІ УБОРИ ТА АКСЕСУАРИ ---
+        { id: 'hat_headphones_white', category: 'hat', name: 'Білі Навушники', nameEn: 'White Studio Headphones', desc: 'Затишні білосніжні студійні навушники.', descEn: 'Cozy snow-white studio headphones for lofi focus.', price: 0, starter: true },
+        { id: 'hat_none', category: 'hat', name: 'Без головного убору', nameEn: 'No Headwear', desc: 'Відкрита зачіска з легким природним об’ємом.', descEn: 'Natural open hairstyle without accessories.', price: 0, starter: true },
+        { id: 'hat_cat_ears', category: 'hat', name: 'Пухнасті Котячі Вушка', nameEn: 'Fluffy Cat Ears', desc: 'М’які вушка з рожевою серединкою.', descEn: 'Soft plush cat ears with rosy inner fluff.', price: 120, starter: false },
+        { id: 'hat_wizard_lavender', category: 'hat', name: 'Капелюх Відьмочки Зірок', nameEn: 'Starlight Witch Hat', desc: 'Лавандовий гостроверхий капелюх із золотою пряжкою.', descEn: 'Pointed lavender witch hat with a golden buckle.', price: 155, starter: false },
+        { id: 'hat_flower_crown', category: 'hat', name: 'Віночок із Польових Квітів', nameEn: 'Wildflower Crown', desc: 'Ніжний вінок із ромашок та трояндочок.', descEn: 'Delicate woven crown of daisies and tiny roses.', price: 115, starter: false },
+        { id: 'hat_artist_beret', category: 'hat', name: 'Берет Художника', nameEn: 'Artist Cherry Beret', desc: 'М’який вишневий берет для творчих вечорів.', descEn: 'Soft cherry-red beret for cozy sketching evenings.', price: 125, starter: false },
+        { id: 'hat_ribbon_bow', category: 'hat', name: 'Бантик із Стрічкою', nameEn: 'Pastel Ribbon Bow', desc: 'Великий кремово-рожевий бант на маківці.', descEn: 'Oversized pastel pink ribbon bow on top.', price: 105, starter: false },
+        { id: 'hat_mushroom_cap', category: 'hat', name: 'Шапочка-Грибочок', nameEn: 'Toadstool Mushroom Hat', desc: 'Казковий коралово-червоний капелюшок мухоморчика з білими цятками.', descEn: 'Fairytale coral-red toadstool cap with cream spots.', price: 140, starter: false },
+
+        // --- ОДЯГ ---
+        { id: 'outfit_henley_flare', category: 'outfit', name: 'Шоколадний Лонгслів і Кльош', nameEn: 'Chocolate Henley & Flares', desc: 'Темно-шоколадний лонгслів та блакитні джинси-кльош.', descEn: 'Dark chocolate henley top with sky-blue flare jeans.', price: 0, starter: true },
+        { id: 'outfit_denim_overalls', category: 'outfit', name: 'Денімовий Комбінезон', nameEn: 'Denim Overalls', desc: 'Синій комбінезон поверх білої футболки.', descEn: 'Classic blue denim overalls over a crisp white tee.', price: 115, starter: false },
+        { id: 'outfit_sage_sweater', category: 'outfit', name: 'Затишний Светр Шавлії', nameEn: 'Cozy Sage Sweater', desc: 'М’ятний светр із білим комірцем та спідничкою.', descEn: 'Soft sage knit sweater with a white Peter Pan collar.', price: 105, starter: false },
+        { id: 'outfit_rose_dress', category: 'outfit', name: 'Сукня Пилової Троянди', nameEn: 'Dusty Rose Apron Dress', desc: 'Рожева сукня з білим мереживним фартушком.', descEn: 'Dusty rose cottagecore dress with a white lace apron.', price: 135, starter: false },
+        { id: 'outfit_star_mage', category: 'outfit', name: 'Мантія Зоряного Мага', nameEn: 'Starry Mage Robe', desc: 'Оксамитова мантія із золотою вишивкою.', descEn: 'Velvet twilight robe trimmed with golden embroidery.', price: 185, starter: false },
+        { id: 'outfit_peach_hoodie', category: 'outfit', name: 'Персикове Оверсайз Худі', nameEn: 'Peach Oversized Hoodie', desc: 'М’яке тепле худі з капюшоном і вільними штанами.', descEn: 'Warm peach oversized hoodie paired with relaxed pants.', price: 120, starter: false },
+        { id: 'outfit_lace_collar', category: 'outfit', name: 'Сукня з Мереживним Комірцем', nameEn: 'Vintage Lace Collar Dress', desc: 'Вінтажна темно-синя сукня з ажурним коміром.', descEn: 'Vintage midnight-blue dress with an intricate lace collar.', price: 150, starter: false },
+        { id: 'outfit_berry_cardigan', category: 'outfit', name: 'В’язаний Кардиган із Ягодами', nameEn: 'Berry Knit Cardigan', desc: 'Кремовий кардиган із ягідними ґудзиками.', descEn: 'Cream chunky cardigan with sweet berry buttons.', price: 145, starter: false },
+
+        // --- КИЛИМИ ---
+        { id: 'rug_cream', category: 'rug', name: 'Вершковий Килимок', nameEn: 'Cream Woven Rug', desc: 'Затишний кремовий килим із бузковою вишивкою.', descEn: 'Cozy cream woven rug with a subtle lilac accent.', price: 0, starter: true },
+        { id: 'rug_lavender', category: 'rug', name: 'Лавандова Хмаринка', nameEn: 'Lavender Cloud Rug', desc: 'М’який пастельно-бузковий килимок із бахромою.', descEn: 'Plush pastel lavender rug with delicate tassels.', price: 95, starter: false },
+        { id: 'rug_moss', category: 'rug', name: 'Лісовий Мох', nameEn: 'Forest Moss Rug', desc: 'Ніжний шавлієво-зелений килимок із пелюсткою.', descEn: 'Soft sage-green woodland rug with a leaf motif.', price: 105, starter: false },
+        { id: 'rug_terracotta', category: 'rug', name: 'Теракотовий Захід', nameEn: 'Sunset Terracotta Rug', desc: 'Теплий персиково-теракотовий килим із золотим візерунком.', descEn: 'Warm peach-terracotta rug with golden trim.', price: 115, starter: false },
+        { id: 'rug_starry', category: 'rug', name: 'Опівнічний Зоряний Килим', nameEn: 'Midnight Starry Rug', desc: 'Глибокий індиго-килим із золотими зірочками.', descEn: 'Deep indigo night rug sprinkled with golden stars.', price: 135, starter: false },
+
+        // --- КАРТИНИ НА ПРАВУ СТІНУ ---
+        { id: 'paint_none', category: 'painting', name: 'Без картини', nameEn: 'Empty Wall', desc: 'Чиста стіна праворуч над робочою зоною.', descEn: 'Clean wall space on the right side of the room.', price: 0, starter: true },
+        { id: 'paint_sunset_hills', category: 'painting', name: 'Картина «Пагорби на Заході»', nameEn: 'Sunset Hills Painting', desc: 'Теплий пейзаж із рожевим небом та зеленими пагорбами.', descEn: 'Warm landscape with a rosy sky and rolling hills.', price: 110, starter: false },
+        { id: 'paint_starry_night', category: 'painting', name: 'Картина «Місячна Ніч»', nameEn: 'Starry Moon Painting', desc: 'Казкове нічне небо з півмісяцем у золотій рамці.', descEn: 'Dreamy night sky with a crescent moon in a gold frame.', price: 130, starter: false },
+        { id: 'paint_botanical', category: 'painting', name: 'Етюд «Лісові Трави»', nameEn: 'Botanical Leaf Sketch', desc: 'Мінімалістична ботанічна ілюстрація на пергаменті.', descEn: 'Minimalist botanical leaf illustration on parchment.', price: 100, starter: false },
+        { id: 'paint_cat_portrait', category: 'painting', name: 'Портрет Котика-Мрійника', nameEn: 'Dreamy Cat Portrait', desc: 'Милий піксельний портрет пухнастого друга.', descEn: 'Adorable pixel portrait of a fluffy feline friend.', price: 145, starter: false },
+
+        // --- ШПАЛЕРИ ---
+        { id: 'wall_cream', category: 'wallpaper', name: 'Кремові Класичні', nameEn: 'Classic Cream Wallpaper', desc: 'Теплі пастельно-рожеві та кремові шпалери.', descEn: 'Warm pastel blush and cream paneled wallpaper.', price: 0, starter: true },
+        { id: 'wall_lavender', category: 'wallpaper', name: 'Ніжно-Лавандові', nameEn: 'Soft Lavender Wallpaper', desc: 'М’які бузкові стіни з легким візерунком.', descEn: 'Soothing lilac walls with a subtle dotted pattern.', price: 95, starter: false },
+        { id: 'wall_sage', category: 'wallpaper', name: 'Шавлієвий Ліс', nameEn: 'Sage Forest Wallpaper', desc: 'Заспокійливий відтінок ранкового лісу.', descEn: 'Calming morning forest sage-green walls.', price: 105, starter: false },
+        { id: 'wall_peach', category: 'wallpaper', name: 'Персиковий Захід', nameEn: 'Peach Sunset Wallpaper', desc: 'Тепле персикове сяйво для затишку.', descEn: 'Warm peach glow for extra cozy vibes.', price: 105, starter: false },
+        { id: 'wall_starry', category: 'wallpaper', name: 'Зоряне Небо', nameEn: 'Starry Twilight Wallpaper', desc: 'Глибокі сутінкові стіни із золотими зірочками.', descEn: 'Deep twilight walls accented with golden stars.', price: 135, starter: false },
+
+        // --- ПАРКЕТ ---
+        { id: 'floor_oak', category: 'floor', name: 'Теплий Дуб', nameEn: 'Warm Honey Oak', desc: 'Класичні дерев’яні дошки медово-дубового кольору.', descEn: 'Classic honey-oak wooden floorboards.', price: 0, starter: true },
+        { id: 'floor_birch', category: 'floor', name: 'Світла Береза', nameEn: 'Light Nordic Birch', desc: 'Світлий скандинавський паркет.', descEn: 'Bright Scandinavian birch wood flooring.', price: 90, starter: false },
+        { id: 'floor_walnut', category: 'floor', name: 'Медовий Горіх', nameEn: 'Rich Walnut Wood', desc: 'Насичений темний горіх для казкової бібліотеки.', descEn: 'Rich dark walnut planks for a storybook study.', price: 110, starter: false },
+        { id: 'floor_maple', category: 'floor', name: 'Пастельний Клен', nameEn: 'Pastel Rose Maple', desc: 'Ніжний рожево-кленовий відтінок дощок.', descEn: 'Gentle rose-tinted maple floorboards.', price: 100, starter: false },
+
+        // --- ШТОРИ ---
+        { id: 'curtain_lavender', category: 'curtain', name: 'Лавандові Штори', nameEn: 'Lavender Curtains', desc: 'Пастельно-бузкові штори із золотими підхватами.', descEn: 'Pastel lilac curtains tied with golden ribbons.', price: 0, starter: true },
+        { id: 'curtain_cream', category: 'curtain', name: 'Вершкові Мереживні', nameEn: 'Cream Lace Curtains', desc: 'Легкі напівпрозорі штори з мереживним краєм.', descEn: 'Airy cream curtains trimmed with delicate lace.', price: 90, starter: false },
+        { id: 'curtain_rose', category: 'curtain', name: 'Пудрово-Рожеві', nameEn: 'Blush Rose Drapes', desc: 'Ніжні рожеві портьєри для сонячних ранків.', descEn: 'Soft blush-pink drapes for sunny mornings.', price: 100, starter: false },
+        { id: 'curtain_emerald', category: 'curtain', name: 'Смарагдові Оксамитові', nameEn: 'Emerald Velvet Drapes', desc: 'Щільні лісові штори з вишивкою.', descEn: 'Plush woodland emerald velvet curtains.', price: 120, starter: false },
+        { id: 'curtain_sunny', category: 'curtain', name: 'Сонячно-Жовті', nameEn: 'Sunny Honey Curtains', desc: 'Теплі медово-жовті штори, що дарують настрій.', descEn: 'Warm honey-yellow curtains that brighten the room.', price: 100, starter: false },
+
+        // --- МЕБЛІ, ДЕКОР ТА УЛЮБЛЕНЦІ ---
+        { id: 'decor_cat', category: 'decor', name: 'Рудий Котик', nameEn: 'Ginger Kitty', desc: 'Пухнастий муркотик, що ворушить хвостом на килимку.', descEn: 'Fluffy ginger kitty swishing its tail on the rug.', price: 0, starter: true },
+        { id: 'decor_puppy', category: 'decor', name: 'Милий Цуцик', nameEn: 'Playful Puppy', desc: 'Веселе цуценя, що виляє хвостиком і гавкає!', descEn: 'Cheerful little puppy that wags its tail and barks!', price: 160, starter: false },
+        { id: 'decor_dragon', category: 'decor', name: 'Крихітний Дракон', nameEn: 'Tiny Emerald Dragon', desc: 'Легендарний смарагдово-золотий дракончик із крильцями та теплими іскорками.', descEn: 'Legendary emerald-and-gold dragon with fluttering wings and warm sparks.', price: 750, starter: false },
+        { id: 'decor_bookshelf', category: 'decor', name: 'Книжкова Шафа', nameEn: 'Storybook Bookshelf', desc: 'Полиці з кольоровими книгами та живою свічкою.', descEn: 'Wooden shelves filled with colorful books and a glowing candle.', price: 0, starter: true },
+        { id: 'decor_plant', category: 'decor', name: 'Вазончик Монстери', nameEn: 'Potted Monstera', desc: 'Пишна зелена рослина в теракотовому горщику.', descEn: 'Lush leafy green plant in a terracotta pot.', price: 0, starter: true },
+        { id: 'decor_desk', category: 'decor', name: 'Письмовий Стіл Творця', nameEn: 'Creator Wooden Desk', desc: 'Дерев’яний стіл із лампою та скетчбуком.', descEn: 'Wooden writing desk with a cozy lamp and sketchbook.', price: 165, starter: false },
+        { id: 'decor_garland', category: 'decor', name: 'Світлодіодна Гірлянда', nameEn: 'Pastel Fairy Lights', desc: 'Теплі різнокольорові вогники під стелею.', descEn: 'Warm pastel fairy lights strung along the ceiling.', price: 95, starter: false },
+        { id: 'decor_crystal', category: 'decor', name: 'Чарівний Кристал', nameEn: 'Amethyst Glow Crystal', desc: 'Сяючий аметистовий кристал на підставці.', descEn: 'Floating glowing amethyst crystal on a wooden stand.', price: 180, starter: false }
+      ];
+
+      const DIFF_REWARDS = {
+        easy: { exp: 15, coins: 10 },
+        medium: { exp: 30, coins: 20 },
+        hard: { exp: 50, coins: 35 }
+      };
+
+      const MOOD_EMOJIS = {
+        joyful: '😊',
+        calm: '🌿',
+        thoughtful: '🌙',
+        tired: '😴',
+        sad: '🌧️'
+      };
+
+      function getDefaultState() {
+        const today = getTodayKey();
+        return {
+          name: 'Мандрівник Лісу',
+          level: 1,
+          exp: 0,
+          coins: 80,
+          sky: 'day',
+          theme: 'light',
+          lang: 'uk',
+          sound: true,
+          mood: 'joyful',
+          speaker: 'hero',
+          quoteIdx: 0,
+          hearthDays: 1,
+          hearthLastDate: today,
+          secretOpenedDate: '',
+          owned: CATALOG.filter(i => i.starter).map(i => i.id),
+          equipped: {
+            hair: 'hair_chestnut_part',
+            hat: 'hat_headphones_white',
+            outfit: 'outfit_henley_flare',
+            rug: 'rug_cream',
+            painting: 'paint_none',
+            wallpaper: 'wall_cream',
+            floor: 'floor_oak',
+            curtain: 'curtain_lavender'
+          },
+          activeDecor: ['decor_cat', 'decor_bookshelf', 'decor_plant', 'decor_garland'],
+          quests: [
+            { id: 'q1', title: 'Випити склянку чистої води', titleEn: 'Drink a glass of fresh water', freq: 'daily', diff: 'easy', completed: false },
+            { id: 'q2', title: '15 хвилин читання або малювання', titleEn: '15 minutes of reading or sketching', freq: 'daily', diff: 'medium', completed: false },
+            { id: 'q3', title: 'Коротка прогулянка на свіжому повітрі', titleEn: 'Take a short walk outdoors', freq: 'daily', diff: 'medium', completed: false },
+            { id: 'q4', title: 'Прибрати на робочому столі', titleEn: 'Tidy up the desk', freq: 'weekly', diff: 'easy', completed: false },
+            { id: 'q5', title: 'Підбити підсумки місяця', titleEn: 'Reflect on monthly goals', freq: 'monthly', diff: 'hard', completed: false }
+          ],
+          journal: [
+            {
+              id: 'j1',
+              mood: 'joyful',
+              text: 'Перший день у моїй затишній кімнаті! Виконуй квести та прикрашай простір.',
+              date: 'Сьогодні'
+            }
+          ]
+        };
+      }
+
+      function initState() {
+        let saved = readStorage(STATE_KEY);
+        if (!saved) {
+          for (let i = 0; i < LEGACY_KEYS.length; i++) {
+            const leg = readStorage(LEGACY_KEYS[i]);
+            if (leg) {
+              saved = leg;
+              break;
+            }
+          }
+        }
+        if (!saved) return getDefaultState();
+        try {
+          const parsed = JSON.parse(saved);
+          const base = getDefaultState();
+          const validMood = MOOD_EMOJIS[parsed.mood] ? parsed.mood : 'joyful';
+          const mergedOwned = Array.isArray(parsed.owned) ? parsed.owned.slice() : base.owned.slice();
+          CATALOG.filter(i => i.starter).forEach(st => {
+            if (!mergedOwned.includes(st.id)) mergedOwned.push(st.id);
+          });
+
+          return {
+            ...base,
+            ...parsed,
+            theme: parsed.theme === 'dark' ? 'dark' : 'light',
+            lang: parsed.lang === 'en' ? 'en' : 'uk',
+            sound: parsed.sound !== false,
+            mood: validMood,
+            hearthDays: Math.max(1, Number(parsed.hearthDays) || 1),
+            hearthLastDate: typeof parsed.hearthLastDate === 'string' ? parsed.hearthLastDate : '',
+            secretOpenedDate: typeof parsed.secretOpenedDate === 'string' ? parsed.secretOpenedDate : '',
+            equipped: { ...base.equipped, ...(parsed.equipped || {}) },
+            owned: mergedOwned,
+            activeDecor: Array.isArray(parsed.activeDecor) ? parsed.activeDecor : base.activeDecor,
+            quests: Array.isArray(parsed.quests) ? parsed.quests : base.quests,
+            journal: Array.isArray(parsed.journal) ? parsed.journal : base.journal
+          };
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      let state = initState();
+      let qFilter = 'all';
+      let sCat = 'all';
+      let deskTab = 'quests';
+      let mobTab = 'room';
+      let roomMode = 'room';
+      let speechTimeout = null;
+      let petAnimTimer = 0;
+      let dragonAnimTimer = 0;
+
+      function persist() {
+        writeStorage(STATE_KEY, JSON.stringify(state));
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function itemName(item) {
+        return state.lang === 'en' && item.nameEn ? item.nameEn : item.name;
+      }
+
+      function itemDesc(item) {
+        return state.lang === 'en' && item.descEn ? item.descEn : item.desc;
+      }
+
+      function questTitle(q) {
+        return state.lang === 'en' && q.titleEn ? q.titleEn : q.title;
+      }
+
+      function notify(msg) {
+        const stack = document.getElementById('toast-stack');
+        if (!stack) return;
+        const pill = document.createElement('div');
+        pill.className = 'toast-pill';
+        pill.textContent = msg;
+        stack.appendChild(pill);
+        setTimeout(() => {
+          if (pill.parentNode) pill.parentNode.removeChild(pill);
+        }, 1900);
+      }
+
+      function sayInRoom(msg) {
+        const bubble = document.getElementById('speech-bubble');
+        if (!bubble) return;
+        bubble.textContent = msg;
+        bubble.classList.remove('hidden');
+        if (speechTimeout) clearTimeout(speechTimeout);
+        speechTimeout = setTimeout(() => bubble.classList.add('hidden'), 2600);
+      }
+
+      // 5. ЛОГІКА «ЗАТИШНОГО ВОГНИКА» (М'ЯКА ЩОДЕННА СЕРІЯ БЕЗ СТРЕСУ)
+      function getHearthStatus() {
+        const today = getTodayKey();
+        const yesterday = getYesterdayKey();
+        if (state.hearthLastDate === today) return 'bright';
+        if (state.hearthLastDate === yesterday) return 'warm';
+        return 'gentle';
+      }
+
+      function igniteDailyHearth(silent) {
+        const today = getTodayKey();
+        if (state.hearthLastDate === today) return false;
+        state.hearthDays = Math.max(1, (state.hearthDays || 1) + 1);
+        state.hearthLastDate = today;
+        persist();
+        renderHearthAndNote();
+        if (!silent) {
+          notify(tr().toasts.hearthLit);
+        }
+        return true;
+      }
+
+      function hasDailySecretNote() {
+        return state.secretOpenedDate !== getTodayKey();
+      }
+
+      function getTodaysSecretText() {
+        const pool = state.lang === 'en' ? SECRET_NOTES_EN : SECRET_NOTES_UK;
+        const idx = getDayOfYear() % pool.length;
+        return pool[idx];
+      }
+
+      function openSecretNoteModal() {
+        const t = tr();
+        const isAvailable = hasDailySecretNote();
+        document.getElementById('secret-modal-text').textContent = getTodaysSecretText();
+        document.getElementById('secret-modal-reward').textContent = isAvailable
+          ? t.msecretRewardNew
+          : t.msecretRewardSaved;
+
+        openModal('modal-secret');
+
+        if (isAvailable) {
+          state.secretOpenedDate = getTodayKey();
+          playSfx('secret');
+          igniteDailyHearth(true);
+          grantRewards(10, 15, t.toasts.secretOpened, true);
+          renderHearthAndNote();
+        } else {
+          playSfx('click');
+        }
+      }
+
+      function renderHearthAndNote() {
+        const t = tr();
+        const status = getHearthStatus();
+        const iconEl = document.getElementById('hearth-flame-icon');
+        const titleEl = document.getElementById('hearth-title');
+        const subEl = document.getElementById('hearth-sub');
+
+        if (status === 'bright') {
+          iconEl.textContent = '🔥';
+          subEl.textContent = t.hearthSubBright;
+        } else if (status === 'warm') {
+          iconEl.textContent = '🕯️';
+          subEl.textContent = t.hearthSubWarm;
+        } else {
+          iconEl.textContent = '🪔';
+          subEl.textContent = t.hearthSubGentle;
+        }
+        titleEl.textContent = t.hearthTitle(state.hearthDays || 1);
+
+        const noteBtn = document.getElementById('btn-secret-note');
+        const noteEmoji = document.getElementById('secret-note-emoji');
+        const noteLbl = document.getElementById('secret-note-label');
+        const isAvail = hasDailySecretNote();
+        noteBtn.classList.toggle('opened', !isAvail);
+        noteEmoji.textContent = isAvail ? '💌' : '📜';
+        noteLbl.textContent = isAvail ? t.notePillNew : t.notePillOpened;
+      }
+
+      // 6. ТЕМА ТА МОВА
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.body.classList.toggle('theme-dark', isDark);
+        const btnLight = document.getElementById('btn-theme-light');
+        const btnDark = document.getElementById('btn-theme-dark');
+        if (btnLight) btnLight.classList.toggle('active', !isDark);
+        if (btnDark) btnDark.classList.toggle('active', isDark);
+      }
+
+      function applySoundSetting() {
+        const on = state.sound !== false;
+        const bOn = document.getElementById('btn-sound-on');
+        const bOff = document.getElementById('btn-sound-off');
+        if (bOn) bOn.classList.toggle('active', on);
+        if (bOff) bOff.classList.toggle('active', !on);
+      }
+
+      function applyLanguage() {
+        const t = tr();
+        document.documentElement.lang = state.lang === 'en' ? 'en' : 'uk';
+        document.title = `${t.appTitle} — Cozy Life RPG`;
+
+        const setTxt = (id, text) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = text;
+        };
+
+        setTxt('title-room', t.roomTitle);
+        setTxt('tab-room-view', t.tabRoom);
+        setTxt('tab-col-view', t.tabCol);
+        setTxt('room-caption-text', t.roomCaption);
+        setTxt('sp-hero', t.spHero);
+        setTxt('sp-cat', t.spCat);
+        setTxt('sp-dog', t.spDog);
+        setTxt('sp-dragon', t.spDragon);
+        setTxt('btn-next-quote', t.nextQuote);
+
+        setTxt('sub-hair', t.subHair);
+        setTxt('sub-hat', t.subHat);
+        setTxt('sub-outfit', t.subOutfit);
+        setTxt('sub-roomstyle', t.subRoomstyle);
+        setTxt('sub-decor', t.subDecor);
+
+        setTxt('dtab-quests', t.dtabQuests);
+        setTxt('dtab-shop', t.dtabShop);
+        setTxt('dtab-journal', t.dtabJournal);
+        setTxt('dtab-settings', t.dtabSettings);
+
+        setTxt('mtab-room', t.mtabRoom);
+        setTxt('mtab-quests', t.mtabQuests);
+        setTxt('mtab-shop', t.mtabShop);
+        setTxt('mtab-journal', t.mtabJournal);
+        setTxt('mtab-settings', t.mtabSettings);
+
+        setTxt('title-quests', t.questsTitle);
+        setTxt('btn-reset-day', t.resetDay);
+        setTxt('btn-add-quest', t.addQuest);
+        setTxt('qf-all', t.qfAll);
+        setTxt('qf-daily', t.qfDaily);
+        setTxt('qf-weekly', t.qfWeekly);
+        setTxt('qf-monthly', t.qfMonthly);
+        setTxt('qf-once', t.qfOnce);
+
+        setTxt('title-shop', t.shopTitle);
+        setTxt('lbl-balance', t.balanceLabel);
+        setTxt('sf-all', t.sfAll);
+        setTxt('sf-hair', t.sfHair);
+        setTxt('sf-hat', t.sfHat);
+        setTxt('sf-outfit', t.sfOutfit);
+        setTxt('sf-rug', t.sfRug);
+        setTxt('sf-painting', t.sfPainting);
+        setTxt('sf-wallpaper', t.sfWallpaper);
+        setTxt('sf-floor', t.sfFloor);
+        setTxt('sf-curtain', t.sfCurtain);
+        setTxt('sf-decor', t.sfDecor);
+
+        setTxt('title-journal', t.journalTitle);
+        setTxt('lbl-mood-pick', t.moodPick);
+        setTxt('ml-joyful', t.moods.joyful);
+        setTxt('ml-calm', t.moods.calm);
+        setTxt('ml-thoughtful', t.moods.thoughtful);
+        setTxt('ml-tired', t.moods.tired);
+        setTxt('ml-sad', t.moods.sad);
+        setTxt('lbl-notes', t.notesLabel);
+        const notesArea = document.getElementById('journal-notes');
+        if (notesArea) notesArea.placeholder = t.notesPlaceholder;
+        setTxt('btn-save-entry', t.saveEntry);
+        setTxt('sub-entries', t.subEntries);
+
+        setTxt('title-settings', t.settingsTitle);
+        setTxt('lbl-set-sound', t.setSoundLabel);
+        setTxt('desc-set-sound', t.setSoundDesc);
+        setTxt('txt-sound-on', t.soundOn);
+        setTxt('txt-sound-off', t.soundOff);
+        setTxt('lbl-set-theme', t.setThemeLabel);
+        setTxt('desc-set-theme', t.setThemeDesc);
+        setTxt('txt-theme-light', t.themeLight);
+        setTxt('txt-theme-dark', t.themeDark);
+        setTxt('lbl-set-lang', t.setLangLabel);
+        setTxt('desc-set-lang', t.setLangDesc);
+        setTxt('lbl-set-save', t.setSaveLabel);
+        setTxt('desc-set-save', t.setSaveDesc);
+
+        setTxt('mname-title', t.mnameTitle);
+        setTxt('mname-label', t.mnameLabel);
+        const inpName = document.getElementById('input-name');
+        if (inpName) inpName.placeholder = t.mnamePlaceholder;
+        setTxt('mname-cancel', t.cancel);
+        setTxt('btn-confirm-name', t.save);
+
+        setTxt('mquest-title', t.mquestTitle);
+        setTxt('mquest-name-lbl', t.mquestNameLbl);
+        const inpQ = document.getElementById('input-q-title');
+        if (inpQ) inpQ.placeholder = t.mquestPlaceholder;
+        setTxt('mquest-freq-lbl', t.mquestFreqLbl);
+        setTxt('opt-freq-daily', t.freq.daily);
+        setTxt('opt-freq-weekly', t.freq.weekly);
+        setTxt('opt-freq-monthly', t.freq.monthly);
+        setTxt('opt-freq-once', t.freq.once);
+        setTxt('mquest-diff-lbl', t.mquestDiffLbl);
+        setTxt('opt-diff-easy', t.diffEasyOpt);
+        setTxt('opt-diff-medium', t.diffMedOpt);
+        setTxt('opt-diff-hard', t.diffHardOpt);
+        setTxt('mquest-cancel', t.cancel);
+        setTxt('btn-confirm-quest', t.create);
+
+        setTxt('mlevel-title', t.mlevelTitle);
+        setTxt('mlevel-ok', t.mlevelOk);
+
+        setTxt('msecret-title', t.msecretTitle);
+        setTxt('msecret-ok', t.msecretOk);
+
+        const btnUk = document.getElementById('btn-lang-uk');
+        const btnEn = document.getElementById('btn-lang-en');
+        if (btnUk) btnUk.classList.toggle('active', state.lang !== 'en');
+        if (btnEn) btnEn.classList.toggle('active', state.lang === 'en');
+      }
+
+      function grantRewards(exp, coins, prefix, skipSound) {
+        const t = tr();
+        state.exp += exp;
+        state.coins += coins;
+        let leveled = false;
+
+        while (state.exp >= 100) {
+          state.exp -= 100;
+          state.level += 1;
+          leveled = true;
+        }
+
+        persist();
+        renderHud();
+        renderShop();
+        renderDialogue();
+        notify(`${prefix ? prefix + ' ' : ''}+${exp} EXP • +${coins} 🪙`);
+
+        if (leveled) {
+          playSfx('levelup');
+          const txt = document.getElementById('level-modal-text');
+          if (txt) txt.textContent = t.mlevelText(state.level);
+          openModal('modal-level');
+        } else if (!skipSound) {
+          playSfx('quest');
+        }
+      }
+
+      // 7. ДИНАМІЧНІ RPG-ФРАЗИ
+      function buildDialogueLines(speaker) {
+        const isEn = state.lang === 'en';
+        const isDay = state.sky === 'day';
+        const doneCount = state.quests.filter(q => q.completed).length;
+        const totalCount = state.quests.length;
+        const openQuests = state.quests.filter(q => !q.completed);
+        const latestEntry = state.journal[0];
+        const currentMood = state.mood;
+
+        if (speaker === 'cat') {
+          const catLines = isEn
+            ? [
+                isDay
+                  ? 'Purr-meow! That sunbeam on the floor is so warm... Stretch a little and take a sip of water.'
+                  : 'Prrr... Stars are twinkling outside. Time to dim the lights and rest your paws.',
+                doneCount > 0
+                  ? `Purrrr! You already finished ${doneCount} of ${totalCount} quests. You deserve a cozy treat!`
+                  : 'Meow? Shall we finish one tiny quest together before taking a nap on the rug?',
+                currentMood === 'sad'
+                  ? 'Purr-meow... I will curl up right by your feet. Even cloudy days gently pass by.'
+                  : currentMood === 'tired'
+                    ? 'Prrr-meow, curl up like me. You do not have to finish everything in one evening.'
+                    : 'Psst, tap me in the room — I will purr even louder!'
+              ]
+            : [
+                isDay
+                  ? 'Мур-мяу! Сонячний зайчик на підлозі такий теплий... Потягнися трохи й зроби ковток води.'
+                  : 'Мрр... За вікном зірочки. Час приглушити світло й відпочити лапками.',
+                doneCount > 0
+                  ? `Мур-р-р! Ти вже закрив квестів: ${doneCount} із ${totalCount}. Заслуговуєш на смаколик!`
+                  : 'Мяу? Може, зробимо один маленький квест разом, а потім подрімаємо на килимку?',
+                currentMood === 'sad'
+                  ? 'Мур-мяу... Я притулюся до твоїх ніг і помуркочу. Навіть хмарні дні минають.'
+                  : currentMood === 'tired'
+                    ? 'Мрр-мяу, згорнися клубочком, як я. Тобі не обов’язково встигнути все за один вечір.'
+                    : 'Псс, натисни на мене в кімнаті — я замуркочу ще голосніше!'
+              ];
+          if (latestEntry && latestEntry.text) {
+            const snippet = latestEntry.text.length > 44 ? latestEntry.text.slice(0, 44) + '…' : latestEntry.text;
+            catLines.push(
+              isEn
+                ? `Purr! I peeked at your journal note: "${snippet}". Proud of you for reflecting.`
+                : `Мур! Я підгледів твій запис у щоденнику: «${snippet}». Ти молодець, що ділишся думками.`
+            );
+          }
+          return catLines;
+        }
+
+        if (speaker === 'dog') {
+          const dogLines = isEn
+            ? [
+                'Woof-woof! My tail is already spinning like a propeller! Which quest are we tackling first?',
+                isDay
+                  ? 'Yay, sunshine outside! How about stepping out for 10 minutes of fresh air?'
+                  : 'Soft woof... Evening room patrol is complete, time to get comfy!',
+                currentMood === 'sad'
+                  ? 'Ears up! I brought you an imaginary tennis ball and lots of warm hugs.'
+                  : doneCount === totalCount && totalCount > 0
+                    ? 'WOOF! Every single quest is 100% complete! What a dream team!'
+                    : 'Tap me in the room — I will do a happy hop and wag my tail!'
+              ]
+            : [
+                'Гав-гав! Хвостик уже крутиться пропелером! Який квест виконаємо першим?',
+                isDay
+                  ? 'Ура, сонечко за вікном! Може, вийдемо на 10 хвилин подихати свіжим повітрям?'
+                  : 'Гав тихесенько... Вечірній патруль кімнати завершено, можна затишно вмощуватися!',
+                currentMood === 'sad'
+                  ? 'Вушка догори! Я приніс тобі уявний м’ячик і купу обіймів, щоб стало тепліше на душі.'
+                  : doneCount === totalCount && totalCount > 0
+                    ? 'ГАВ! Усі квести виконано на 100%! Ми справжня команда супергероїв!'
+                    : 'Тицьни на мене в кімнаті — я зрадію і вильну хвостиком!'
+              ];
+          if (!state.activeDecor.includes('decor_puppy')) {
+            dogLines.unshift(
+              isEn
+                ? 'Woof! I am waiting for you in the Shop — invite me into the room so we can play!'
+                : 'Гав! Я вже чекаю тебе у Крамничці — запроси мене в кімнату, щоб ми гралися разом!'
+            );
+          }
+          return dogLines;
+        }
+
+        if (speaker === 'dragon') {
+          const dragonLines = isEn
+            ? [
+                'Frrr ✨ My tiny wings are shimmering — I am guarding your peace and golden coins!',
+                isDay
+                  ? 'Sunbeams warm my emerald scales. Which legendary deed shall we accomplish today?'
+                  : 'At twilight my little sparks glow like a cozy lantern beside your rug.',
+                doneCount > 0
+                  ? `Rrr-chirp! You have completed ${doneCount} quests already. A true champion of goals!`
+                  : 'Even the mightiest dragon started with one tiny step. Pick an easy quest!',
+                currentMood === 'sad'
+                  ? 'Puff-puff... Let me breathe a warm golden spark to cheer up your heart.'
+                  : 'Tap me in the room — I will flap my wings and puff a magical spark!'
+              ]
+            : [
+                'Фр-р-р ✨ Мої крильця трохи поблискують — я охороняю твій спокій та всі золоті монети!',
+                isDay
+                  ? 'Сонячні промені гріють мою смарагдову луску. Який легендарний подвиг звершимо сьогодні?'
+                  : 'У сутінках мої маленькі іскорки світяться, мов затишний ліхтарик біля килимка.',
+                doneCount > 0
+                  ? `Р-р-мяк! Уже виконано квестів: ${doneCount}. Ти справжній приборкувач великих цілей!`
+                  : 'Навіть наймогутніший дракон починав із маленького кроку. Обери один легкий квест!',
+                currentMood === 'sad'
+                  ? 'Пш-ш... Я дмухну теплим золотим вогником, щоб зігріти тобі долоньки та настрій.'
+                  : 'Натисни на мене в кімнаті — я змахну крильцями і пущу чарівну іскорку!'
+              ];
+          if (!state.activeDecor.includes('decor_dragon')) {
+            dragonLines.unshift(
+              isEn
+                ? '✨ I am the rare Tiny Dragon in the Shop (750 🪙)! Save up coins and I will move into your room!'
+                : '✨ Я рідкісний Крихітний Дракон із Крамнички (750 🪙)! Збирай монети — і я оселюся у твоїй кімнаті!'
+            );
+          }
+          return dragonLines;
+        }
+
+        const heroLines = isEn
+          ? [
+              isDay
+                ? 'Morning light by the window feels inspiring! Even one completed quest makes today special.'
+                : 'A quiet evening in our cozy room... Perfect time to jot down a few thoughts in the journal.',
+              openQuests.length > 0
+                ? `"${questTitle(openQuests[0])}" is waiting on the board. Shall we tackle it calmly?`
+                : 'All quests are done! Let us browse the Shop for new rugs or wall paintings.',
+              currentMood === 'sad'
+                ? 'Sad days happen, and that is okay. Be gentle with yourself — brew some warm tea and rest.'
+                : currentMood === 'tired'
+                  ? 'Feeling tired? Take a guilt-free break; your cozy room will always be right here.'
+                  : currentMood === 'thoughtful'
+                    ? 'A pensive mood pairs well with quiet reflection. Want to write in your journal?'
+                    : 'With every finished task, our little room feels even more magical!'
+            ]
+          : [
+              isDay
+                ? 'Ранкове світло у вікні надихає! Навіть один завершений квест робить день особливим.'
+                : 'Тихий вечір у нашій кімнаті... Ідеальний час записати кілька думок у щоденник.',
+              openQuests.length > 0
+                ? `На дошці чекає «${questTitle(openQuests[0])}». Почнемо з нього у спокійному темпі?`
+                : 'Усі квести на сьогодні закриті! Можна зазирнути в Крамничку за новим килимом чи картиною.',
+              currentMood === 'sad'
+                ? 'Бувають сумні дні, і це нормально. Будь до себе лагідним — завари теплий чай і перепочинь.'
+                : currentMood === 'tired'
+                  ? 'Відчувається втома? Зроби паузу без провини, кімната завжди збереже твій затишок.'
+                  : currentMood === 'thoughtful'
+                    ? 'Задумливий настрій пасує тихим роздумам. Може, занотуємо ідеї в щоденник?'
+                    : 'З кожним виконаним завданням наша кімната стає все казковішою!'
+            ];
+
+        if (latestEntry && latestEntry.text) {
+          const snippet = latestEntry.text.length > 46 ? latestEntry.text.slice(0, 46) + '…' : latestEntry.text;
+          heroLines.push(
+            isEn
+              ? `I remember your latest note: "${snippet}". Thank you for capturing these moments.`
+              : `Пам’ятаю твою останню нотатку: «${snippet}». Дякую, що фіксуєш ці моменти.`
+          );
+        }
+        return heroLines;
+      }
+
+      function renderDialogue() {
+        const t = tr();
+        const speaker = state.speaker || 'hero';
+        const lines = buildDialogueLines(speaker);
+        const idx = Math.abs(state.quoteIdx || 0) % lines.length;
+
+        document.querySelectorAll('.speaker-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.speaker === speaker);
+        });
+
+        const avatarEl = document.getElementById('rpg-avatar-badge');
+        const nameEl = document.getElementById('rpg-speaker-name');
+        const quoteEl = document.getElementById('rpg-quote');
+
+        if (speaker === 'cat') {
+          avatarEl.textContent = '🐱';
+          avatarEl.style.background = 'var(--gold)';
+          nameEl.textContent = t.speakerTitles.cat;
+        } else if (speaker === 'dog') {
+          avatarEl.textContent = '🐶';
+          avatarEl.style.background = 'var(--sage)';
+          nameEl.textContent = t.speakerTitles.dog;
+        } else if (speaker === 'dragon') {
+          avatarEl.textContent = '🐉';
+          avatarEl.style.background = 'var(--rose)';
+          nameEl.textContent = t.speakerTitles.dragon;
+        } else {
+          avatarEl.textContent = '🧑';
+          avatarEl.style.background = 'var(--lavender)';
+          nameEl.textContent = `${state.name} • ${t.speakerTitles.heroSuffix}`;
+        }
+
+        quoteEl.textContent = lines[idx];
+      }
+
+      // 8. НАВІГАЦІЯ ТА МОДАЛЬНІ ВІКНА
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      function syncResponsiveLayout() {
+        const wide = window.innerWidth >= 860;
+        const secRoom = document.getElementById('sec-room');
+        const rightStack = document.getElementById('right-stack');
+        const vQuests = document.getElementById('view-quests');
+        const vShop = document.getElementById('view-shop');
+        const vJournal = document.getElementById('view-journal');
+        const vSettings = document.getElementById('view-settings');
+
+        if (wide) {
+          secRoom.classList.remove('hidden');
+          rightStack.classList.remove('hidden');
+          vQuests.classList.toggle('hidden', deskTab !== 'quests');
+          vShop.classList.toggle('hidden', deskTab !== 'shop');
+          vJournal.classList.toggle('hidden', deskTab !== 'journal');
+          vSettings.classList.toggle('hidden', deskTab !== 'settings');
+        } else {
+          if (mobTab === 'room') {
+            secRoom.classList.remove('hidden');
+            rightStack.classList.add('hidden');
+          } else {
+            secRoom.classList.add('hidden');
+            rightStack.classList.remove('hidden');
+            vQuests.classList.toggle('hidden', mobTab !== 'quests');
+            vShop.classList.toggle('hidden', mobTab !== 'shop');
+            vJournal.classList.toggle('hidden', mobTab !== 'journal');
+            vSettings.classList.toggle('hidden', mobTab !== 'settings');
+          }
+        }
+
+        document.querySelectorAll('.desk-tab').forEach(b => {
+          b.classList.toggle('active', b.dataset.deskTab === deskTab);
+        });
+        document.querySelectorAll('.bottom-tab').forEach(b => {
+          b.classList.toggle('active', b.dataset.mtab === mobTab);
+        });
+      }
+
+      function switchRoomMode(mode) {
+        roomMode = mode;
+        document.getElementById('tab-room-view').classList.toggle('active', mode === 'room');
+        document.getElementById('tab-col-view').classList.toggle('active', mode === 'collection');
+        document.getElementById('collection-area').classList.toggle('hidden', mode !== 'collection');
+        if (mode === 'collection') renderCollection();
+      }
+
+      // 9. РЕНДЕР ІНТЕРФЕЙСУ
+      function renderHud() {
+        const t = tr();
+        document.getElementById('hud-name').textContent = state.name;
+        document.getElementById('hud-level').textContent = `${t.lvlPrefix} ${state.level}`;
+        document.getElementById('hud-exp').textContent = `${state.exp} / 100 EXP`;
+        document.getElementById('hud-exp-bar').style.width = `${Math.min(100, state.exp)}%`;
+        document.getElementById('hud-coins').textContent = state.coins;
+        document.getElementById('shop-coins').textContent = state.coins;
+
+        const isDay = state.sky === 'day';
+        document.getElementById('sky-emoji').textContent = isDay ? '☀️' : '🌙';
+        document.getElementById('sky-text').textContent = isDay ? t.skyDay : t.skyNight;
+
+        renderPortrait();
+      }
+
+      function renderQuests() {
+        const t = tr();
+        const box = document.getElementById('quest-stack');
+        const list = state.quests
+          .filter(q => qFilter === 'all' || q.freq === qFilter)
+          .sort((a, b) => Number(a.completed) - Number(b.completed));
+
+        if (!list.length) {
+          box.innerHTML = `<div style="text-align:center; padding:18px; color:var(--ink-muted); font-weight:700;">${t.noQuests}</div>`;
+          return;
+        }
+
+        box.innerHTML = list.map(q => {
+          const rw = DIFF_REWARDS[q.diff] || DIFF_REWARDS.medium;
+          const fq = t.freq[q.freq] || t.freq.daily;
+          const dl = t.diff[q.diff] || t.diff.medium;
+          return `
+            <div class="quest-row ${q.completed ? 'done' : ''}">
+              <div class="quest-left">
+                <button type="button" class="check-box" data-act="toggle-quest" data-id="${q.id}">
+                  ${q.completed ? '✓' : ''}
+                </button>
+                <div class="quest-body">
+                  <p class="quest-name">${escapeHtml(questTitle(q))}</p>
+                  <div class="badges-row">
+                    <span class="badge">${fq}</span>
+                    <span class="badge">${dl}</span>
+                    <span class="badge badge-gold">+${rw.exp} EXP • +${rw.coins} 🪙</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn-trash" data-act="del-quest" data-id="${q.id}">✕</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function isEquipped(item) {
+        if (item.category === 'decor') return state.activeDecor.includes(item.id);
+        return state.equipped[item.category] === item.id;
+      }
+
+      function renderShop() {
+        const t = tr();
+        const list = document.getElementById('shop-list');
+        const items = CATALOG.filter(i => sCat === 'all' || i.category === sCat);
+
+        list.innerHTML = items.map(item => {
+          const owned = state.owned.includes(item.id);
+          const eq = isEquipped(item);
+          const afford = state.coins >= item.price;
+
+          let actionHtml = '';
+          if (eq) {
+            actionHtml = `<button type="button" class="btn btn-sm btn-sage" data-act="equip" data-id="${item.id}">${t.btnActive}</button>`;
+          } else if (owned) {
+            actionHtml = `<button type="button" class="btn btn-sm btn-lavender" data-act="equip" data-id="${item.id}">${t.btnSelect}</button>`;
+          } else {
+            actionHtml = `<button type="button" class="btn btn-sm btn-gold" data-act="buy" data-id="${item.id}" ${afford ? '' : 'disabled'}>${t.btnBuy} • ${item.price} 🪙</button>`;
+          }
+
+          return `
+            <div class="shop-item">
+              <div class="shop-thumb">
+                <canvas data-thumb="${item.id}" width="32" height="32"></canvas>
+              </div>
+              <div class="shop-info">
+                <h3 class="shop-title">${escapeHtml(itemName(item))}</h3>
+                <p class="shop-text">${escapeHtml(itemDesc(item))}</p>
+                <div>${actionHtml}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        drawItemThumbnails();
+      }
+
+      function renderCollection() {
+        const t = tr();
+        const makeCard = (item) => {
+          const eq = isEquipped(item);
+          return `
+            <button type="button" class="mini-card ${eq ? 'active' : ''}" data-act="equip" data-id="${item.id}">
+              <canvas data-thumb="${item.id}" width="32" height="32"></canvas>
+              <span class="mini-card-title">${escapeHtml(itemName(item))}</span>
+              <span class="badge" style="font-size:10px; background:${eq ? 'var(--sage)' : 'var(--bg-soft)'};">
+                ${eq ? t.btnActive : t.btnSelect}
+              </span>
+            </button>
+          `;
+        };
+
+        const ownedItems = CATALOG.filter(i => state.owned.includes(i.id));
+        document.getElementById('col-hair-grid').innerHTML = ownedItems.filter(i => i.category === 'hair').map(makeCard).join('');
+        document.getElementById('col-hat-grid').innerHTML = ownedItems.filter(i => i.category === 'hat').map(makeCard).join('');
+        document.getElementById('col-outfit-grid').innerHTML = ownedItems.filter(i => i.category === 'outfit').map(makeCard).join('');
+        document.getElementById('col-roomstyle-grid').innerHTML = ownedItems
+          .filter(i => ['wallpaper', 'floor', 'curtain', 'rug', 'painting'].includes(i.category))
+          .map(makeCard)
+          .join('');
+        document.getElementById('col-decor-grid').innerHTML = ownedItems.filter(i => i.category === 'decor').map(makeCard).join('');
+
+        drawItemThumbnails();
+      }
+
+      function renderJournal() {
+        const t = tr();
+        document.querySelectorAll('.mood-option').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mood === state.mood);
+        });
+
+        const stack = document.getElementById('entries-stack');
+        if (!state.journal.length) {
+          stack.innerHTML = `<div style="text-align:center; padding:14px; color:var(--ink-muted); font-weight:700;">${t.noEntries}</div>`;
+          return;
+        }
+
+        stack.innerHTML = state.journal.map(entry => {
+          const emoji = MOOD_EMOJIS[entry.mood] || MOOD_EMOJIS.joyful;
+          const label = t.moods[entry.mood] || t.moods.joyful;
+          return `
+            <div class="entry-box">
+              <div class="entry-top">
+                <span>${emoji} ${label}</span>
+                <span>${escapeHtml(entry.date)}</span>
+              </div>
+              <p class="entry-body">${escapeHtml(entry.text)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 10. МИЛИЙ КОМПАКТНИЙ ЧІБІ-РЕНДЕРИНГ ГЕРОЯ (192x128 КІМНАТА, 24x34 ГЕРОЙ, 32x32 ПОРТРЕТ)
+      function rect(ctx, x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      function hairColors(id) {
+        const map = {
+          hair_chestnut_part: { base: '#4E251A', shadow: '#33160F', shine: '#7A4232' },
+          hair_golden_bob: { base: '#E8B858', shadow: '#C28E32', shine: '#FFE59E' },
+          hair_rose_waves: { base: '#E394A7', shadow: '#B8697C', shine: '#FFC7D5' },
+          hair_chestnut_buns: { base: '#6E473B', shadow: '#4B2E26', shine: '#9A6B5C' },
+          hair_lavender_braid: { base: '#9B84CF', shadow: '#725CA6', shine: '#CBB9F2' },
+          hair_mint_bob: { base: '#66A684', shadow: '#45785D', shine: '#9CD6B7' }
+        };
+        return map[id] || map.hair_chestnut_part;
+      }
+
+      function wallpaperPalette(id) {
+        const map = {
+          wall_cream: { wall: '#F7EAEB', dot: '#E8D2D5', wainscot: '#DFC1A3', trim: '#8C6249', stars: false },
+          wall_lavender: { wall: '#EFE9FA', dot: '#DDD2F2', wainscot: '#D6C8EB', trim: '#685499', stars: false },
+          wall_sage: { wall: '#E7F3EC', dot: '#D1E6D9', wainscot: '#C5DEC9', trim: '#4E8A67', stars: false },
+          wall_peach: { wall: '#FCECE3', dot: '#F2D6C7', wainscot: '#EBC8B2', trim: '#A66B4E', stars: false },
+          wall_starry: { wall: '#322D54', dot: '#474073', wainscot: '#494270', trim: '#F7D488', stars: true }
+        };
+        return map[id] || map.wall_cream;
+      }
+
+      function floorPalette(id) {
+        const map = {
+          floor_oak: { base: '#BC8B67', line: '#8F6344', shine: '#CFA07C' },
+          floor_birch: { base: '#E6CFAF', line: '#BFA482', shine: '#F5E3C8' },
+          floor_walnut: { base: '#7A523B', line: '#543524', shine: '#94674D' },
+          floor_maple: { base: '#D9A796', line: '#AD7B6B', shine: '#EBC0B2' }
+        };
+        return map[id] || map.floor_oak;
+      }
+
+      function curtainPalette(id) {
+        const map = {
+          curtain_lavender: { main: '#C7B8EA', shade: '#A492CF', tie: '#F7D488', lace: false },
+          curtain_cream: { main: '#FFF8EE', shade: '#E6D8C5', tie: '#D99B84', lace: true },
+          curtain_rose: { main: '#F4B8C4', shade: '#D68E9D', tie: '#FFF8EE', lace: false },
+          curtain_emerald: { main: '#5B9674', shade: '#3E6E52', tie: '#F7D488', lace: false },
+          curtain_sunny: { main: '#F7D488', shade: '#D9B15F', tie: '#FFFDF9', lace: false }
+        };
+        return map[id] || map.curtain_lavender;
+      }
+
+      function rugPalette(id) {
+        const map = {
+          rug_cream: { outer: '#EFE0D1', border: '#D9C2AD', inner: '#FFF8F0', motif: '#C7B8EA' },
+          rug_lavender: { outer: '#DFD4F7', border: '#A492CF', inner: '#F3EEFF', motif: '#F7D488' },
+          rug_moss: { outer: '#CFE8D8', border: '#66A684', inner: '#EAF7EF', motif: '#F4B8C4' },
+          rug_terracotta: { outer: '#F5D0C0', border: '#C97254', inner: '#FFF0E8', motif: '#F7D488' },
+          rug_starry: { outer: '#474073', border: '#766BA8', inner: '#2B2647', motif: '#FFE07D' }
+        };
+        return map[id] || map.rug_cream;
+      }
+
+      function drawPaintingOnWall(ctx, id, px, py) {
+        if (!id || id === 'paint_none') return;
+        rect(ctx, px - 1, py - 1, 24, 20, '#5C4742');
+        rect(ctx, px, py, 22, 18, '#E8C266');
+        rect(ctx, px + 2, py + 2, 18, 14, '#FFFDF9');
+
+        if (id === 'paint_sunset_hills') {
+          rect(ctx, px + 2, py + 2, 18, 6, '#F7B6C7');
+          rect(ctx, px + 2, py + 7, 18, 3, '#FFE59E');
+          rect(ctx, px + 13, py + 4, 3, 3, '#FFFDF9');
+          rect(ctx, px + 2, py + 10, 11, 6, '#8BC49E');
+          rect(ctx, px + 9, py + 9, 11, 7, '#5E9C76');
+        } else if (id === 'paint_starry_night') {
+          rect(ctx, px + 2, py + 2, 18, 14, '#27234A');
+          rect(ctx, px + 5, py + 4, 3, 3, '#FFE07D');
+          rect(ctx, px + 6, py + 4, 2, 2, '#27234A');
+          rect(ctx, px + 12, py + 5, 1, 1, '#FFFDF9');
+          rect(ctx, px + 16, py + 7, 1, 1, '#FFE07D');
+          rect(ctx, px + 9, py + 9, 1, 1, '#FFFDF9');
+          rect(ctx, px + 2, py + 13, 18, 3, '#3B4275');
+        } else if (id === 'paint_botanical') {
+          rect(ctx, px + 2, py + 2, 18, 14, '#F6EFE2');
+          rect(ctx, px + 10, py + 4, 2, 10, '#5E9C76');
+          rect(ctx, px + 7, py + 6, 3, 2, '#7AB88F');
+          rect(ctx, px + 12, py + 7, 3, 2, '#7AB88F');
+          rect(ctx, px + 7, py + 10, 3, 2, '#4E8A67');
+          rect(ctx, px + 12, py + 11, 3, 2, '#F4B8C4');
+        } else if (id === 'paint_cat_portrait') {
+          rect(ctx, px + 2, py + 2, 18, 14, '#DCEBF7');
+          rect(ctx, px + 6, py + 4, 2, 2, '#E89554');
+          rect(ctx, px + 14, py + 4, 2, 2, '#E89554');
+          rect(ctx, px + 6, py + 6, 10, 7, '#F2A663');
+          rect(ctx, px + 8, py + 8, 1, 2, '#3D312E');
+          rect(ctx, px + 13, py + 8, 1, 2, '#3D312E');
+          rect(ctx, px + 10, py + 10, 2, 1, '#F49AA8');
+        }
+      }
+
+      function drawChibiCharacter(ctx, ox, oy, bob, blink) {
+        const hc = hairColors(state.equipped.hair);
+        const hat = state.equipped.hat;
+        const outfit = state.equipped.outfit;
+        const y = oy + bob;
+
+        const out = '#3D312E';
+        const skin = '#FAD7C3';
+        const skinShade = '#E8B69E';
+        const blush = '#F49AA8';
+
+        // Тінь під ногами
+        rect(ctx, ox + 6, y + 32, 12, 2, 'rgba(61,49,46,0.22)');
+
+        // Довге волосся позаду голови та з боків
+        const isLongHair = state.equipped.hair === 'hair_rose_waves' || state.equipped.hair === 'hair_lavender_braid';
+        rect(ctx, ox + 4, y + 3, 16, isLongHair ? 19 : 15, hc.base);
+        rect(ctx, ox + 5, y + 14, 2, isLongHair ? 8 : 4, hc.shadow);
+        rect(ctx, ox + 17, y + 14, 2, isLongHair ? 8 : 4, hc.shadow);
+
+        // Пучки з боків
+        if (state.equipped.hair === 'hair_chestnut_buns') {
+          rect(ctx, ox + 2, y + 2, 4, 4, hc.base);
+          rect(ctx, ox + 18, y + 2, 4, 4, hc.base);
+          rect(ctx, ox + 3, y + 3, 2, 1, hc.shine);
+          rect(ctx, ox + 19, y + 3, 2, 1, hc.shine);
+        }
+
+        // Обличчя чібі
+        rect(ctx, ox + 6, y + 5, 12, 11, skin);
+        rect(ctx, ox + 7, y + 15, 10, 1, skinShade);
+
+        // Верхня зачіска, чубчик та проділ
+        rect(ctx, ox + 5, y + 2, 14, 4, hc.base);
+        rect(ctx, ox + 6, y + 5, 3, 2, hc.base);
+        rect(ctx, ox + 15, y + 5, 3, 2, hc.base);
+        rect(ctx, ox + 11, y + 3, 2, 2, hc.shine);
+        rect(ctx, ox + 7, y + 3, 3, 1, hc.shine);
+        rect(ctx, ox + 14, y + 3, 3, 1, hc.shine);
+
+        // Бокові пасма вздовж щічок
+        rect(ctx, ox + 5, y + 6, 2, 9, hc.base);
+        rect(ctx, ox + 17, y + 6, 2, 9, hc.base);
+
+        // Великі милі очі з білими відблисками або кліпанням
+        if (blink) {
+          rect(ctx, ox + 7, y + 10, 3, 1, out);
+          rect(ctx, ox + 14, y + 10, 3, 1, out);
+        } else {
+          rect(ctx, ox + 7, y + 8, 3, 4, out);
+          rect(ctx, ox + 14, y + 8, 3, 4, out);
+          rect(ctx, ox + 7, y + 8, 1, 2, '#FFFFFF');
+          rect(ctx, ox + 14, y + 8, 1, 2, '#FFFFFF');
+          rect(ctx, ox + 9, y + 11, 1, 1, '#C7B8EA');
+          rect(ctx, ox + 16, y + 11, 1, 1, '#C7B8EA');
+        }
+
+        // Ніжний рум'янець та ротик
+        rect(ctx, ox + 6, y + 12, 2, 1, blush);
+        rect(ctx, ox + 16, y + 12, 2, 1, blush);
+        rect(ctx, ox + 11, y + 13, 2, 1, '#C97B76');
+
+        // Головні убори та навушники
+        if (hat === 'hat_headphones_white') {
+          rect(ctx, ox + 6, y + 1, 12, 2, '#FFFFFF');
+          rect(ctx, ox + 5, y + 2, 1, 6, '#DCE3EC');
+          rect(ctx, ox + 18, y + 2, 1, 6, '#DCE3EC');
+          rect(ctx, ox + 3, y + 7, 3, 6, '#FFFFFF');
+          rect(ctx, ox + 4, y + 8, 1, 4, '#C7B8EA');
+          rect(ctx, ox + 18, y + 7, 3, 6, '#FFFFFF');
+          rect(ctx, ox + 19, y + 8, 1, 4, '#C7B8EA');
+        } else if (hat === 'hat_cat_ears') {
+          rect(ctx, ox + 5, y + 0, 3, 3, out);
+          rect(ctx, ox + 6, y + 1, 1, 1, '#F4B8C4');
+          rect(ctx, ox + 16, y + 0, 3, 3, out);
+          rect(ctx, ox + 17, y + 1, 1, 1, '#F4B8C4');
+        } else if (hat === 'hat_wizard_lavender') {
+          rect(ctx, ox + 3, y + 2, 18, 2, '#7E69B5');
+          rect(ctx, ox + 6, y - 1, 12, 3, '#9E89D4');
+          rect(ctx, ox + 9, y - 4, 6, 3, '#9E89D4');
+          rect(ctx, ox + 10, y + 0, 4, 2, '#F7D488');
+        } else if (hat === 'hat_flower_crown') {
+          rect(ctx, ox + 5, y + 3, 14, 2, '#78B58D');
+          rect(ctx, ox + 6, y + 2, 2, 2, '#FFFDF9');
+          rect(ctx, ox + 11, y + 2, 2, 2, '#F4B8C4');
+          rect(ctx, ox + 16, y + 2, 2, 2, '#F7D488');
+        } else if (hat === 'hat_artist_beret') {
+          rect(ctx, ox + 5, y + 0, 14, 3, '#C94B5C');
+          rect(ctx, ox + 8, y - 1, 9, 2, '#E06777');
+        } else if (hat === 'hat_ribbon_bow') {
+          rect(ctx, ox + 6, y - 1, 5, 4, '#F4B8C4');
+          rect(ctx, ox + 13, y - 1, 5, 4, '#F4B8C4');
+          rect(ctx, ox + 10, y + 0, 4, 3, '#FFF8EE');
+        } else if (hat === 'hat_mushroom_cap') {
+          rect(ctx, ox + 4, y + 1, 16, 2, '#FFF6E8');
+          rect(ctx, ox + 2, y - 1, 20, 3, '#E0534B');
+          rect(ctx, ox + 5, y - 3, 14, 2, '#E0534B');
+          rect(ctx, ox + 5, y - 1, 2, 2, '#FFFDF9');
+          rect(ctx, ox + 11, y - 2, 2, 2, '#FFFDF9');
+          rect(ctx, ox + 16, y - 1, 2, 2, '#FFFDF9');
+        }
+
+        // Одяг
+        let topCol = '#5A3327';
+        let topHi = '#784839';
+        let botCol = '#6F94B8';
+        let botHi = '#8EB2D4';
+        let shoeCol = '#6E4A35';
+        let isSkirt = false;
+
+        if (outfit === 'outfit_denim_overalls') {
+          topCol = '#FFFDF9'; topHi = '#EAE3DA'; botCol = '#5882B0'; botHi = '#739ECC'; shoeCol = '#C96A5B';
+        } else if (outfit === 'outfit_sage_sweater') {
+          topCol = '#8BC49E'; topHi = '#A8D5BA'; botCol = '#6E5A52'; botHi = '#8A736A'; shoeCol = '#4E3B35'; isSkirt = true;
+        } else if (outfit === 'outfit_rose_dress') {
+          topCol = '#E89EB0'; topHi = '#F4B8C4'; botCol = '#E89EB0'; botHi = '#FFFDF9'; shoeCol = '#6E4A35'; isSkirt = true;
+        } else if (outfit === 'outfit_star_mage') {
+          topCol = '#5C4B8A'; topHi = '#F7D488'; botCol = '#473870'; botHi = '#F7D488'; shoeCol = '#3B2E5E'; isSkirt = true;
+        } else if (outfit === 'outfit_peach_hoodie') {
+          topCol = '#F2AE8E'; topHi = '#FAD0BC'; botCol = '#6E6875'; botHi = '#8C8594'; shoeCol = '#6E4A35';
+        } else if (outfit === 'outfit_lace_collar') {
+          topCol = '#3A4A6B'; topHi = '#FFFDF9'; botCol = '#3A4A6B'; botHi = '#52658C'; shoeCol = '#2B2422'; isSkirt = true;
+        } else if (outfit === 'outfit_berry_cardigan') {
+          topCol = '#F5E7D3'; topHi = '#C95D73'; botCol = '#6B534B'; botHi = '#8A6D63'; shoeCol = '#8C4352';
+        }
+
+        // Тулуб та рукавчики
+        rect(ctx, ox + 6, y + 16, 12, 8, topCol);
+        rect(ctx, ox + 4, y + 17, 2, 5, topCol);
+        rect(ctx, ox + 18, y + 17, 2, 5, topCol);
+        rect(ctx, ox + 4, y + 22, 2, 2, skin);
+        rect(ctx, ox + 18, y + 22, 2, 2, skin);
+
+        if (outfit === 'outfit_rose_dress') {
+          rect(ctx, ox + 8, y + 17, 8, 10, '#FFFDF9');
+          rect(ctx, ox + 11, y + 19, 2, 1, '#D68E9D');
+          rect(ctx, ox + 6, y + 24, 2, 3, topCol);
+          rect(ctx, ox + 16, y + 24, 2, 3, topCol);
+        } else if (outfit === 'outfit_denim_overalls') {
+          rect(ctx, ox + 7, y + 16, 2, 8, botCol);
+          rect(ctx, ox + 15, y + 16, 2, 8, botCol);
+          rect(ctx, ox + 8, y + 20, 8, 4, botCol);
+          rect(ctx, ox + 7, y + 19, 1, 1, '#F7D488');
+          rect(ctx, ox + 16, y + 19, 1, 1, '#F7D488');
+        } else if (outfit === 'outfit_henley_flare') {
+          rect(ctx, ox + 11, y + 16, 2, 3, '#3D312E');
+          rect(ctx, ox + 11, y + 17, 1, 1, '#E8D8C8');
+        } else if (outfit === 'outfit_lace_collar' || outfit === 'outfit_sage_sweater') {
+          rect(ctx, ox + 8, y + 16, 8, 2, '#FFFDF9');
+        } else if (outfit === 'outfit_berry_cardigan') {
+          rect(ctx, ox + 11, y + 17, 2, 6, '#C95D73');
+        }
+
+        // Низ вбрання + шкарпетки й черевички
+        if (isSkirt) {
+          if (outfit !== 'outfit_rose_dress') {
+            rect(ctx, ox + 6, y + 24, 12, 4, botCol);
+            if (outfit === 'outfit_star_mage') {
+              rect(ctx, ox + 6, y + 27, 12, 1, '#F7D488');
+            }
+          }
+          rect(ctx, ox + 7, y + 28, 3, 2, skin);
+          rect(ctx, ox + 14, y + 28, 3, 2, skin);
+          rect(ctx, ox + 7, y + 30, 3, 1, '#FFFDF9');
+          rect(ctx, ox + 14, y + 30, 3, 1, '#FFFDF9');
+          rect(ctx, ox + 6, y + 31, 4, 2, shoeCol);
+          rect(ctx, ox + 14, y + 31, 4, 2, shoeCol);
+        } else {
+          rect(ctx, ox + 6, y + 24, 5, 7, botCol);
+          rect(ctx, ox + 13, y + 24, 5, 7, botCol);
+          rect(ctx, ox + 7, y + 25, 2, 5, botHi);
+          rect(ctx, ox + 14, y + 25, 2, 5, botHi);
+          rect(ctx, ox + 6, y + 31, 5, 2, shoeCol);
+          rect(ctx, ox + 13, y + 31, 5, 2, shoeCol);
+        }
+      }
+
+      function renderPortrait() {
+        const canvas = document.getElementById('portrait-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, 32, 32);
+
+        const off = document.createElement('canvas');
+        off.width = 24;
+        off.height = 34;
+        const octx = off.getContext('2d');
+        octx.imageSmoothingEnabled = false;
+        drawChibiCharacter(octx, 0, 0, 0, false);
+
+        ctx.drawImage(off, 2, 0, 20, 20, 0, 0, 32, 32);
+      }
+
+      // 11. РЕНДЕР ЗАТИШНОЇ КІМНАТИ (192x128)
+      function renderRoom(ts) {
+        const canvas = document.getElementById('room-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        const t = ts || 0;
+
+        const wp = wallpaperPalette(state.equipped.wallpaper);
+        const fl = floorPalette(state.equipped.floor);
+        const cu = curtainPalette(state.equipped.curtain);
+        const rg = rugPalette(state.equipped.rug);
+
+        // 1. Шпалери
+        rect(ctx, 0, 0, 192, 86, wp.wall);
+        for (let wy = 8; wy < 62; wy += 12) {
+          for (let wx = 8; wx < 188; wx += 16) {
+            rect(ctx, wx, wy, 2, 2, wp.dot);
+            if (wp.stars && (wx + wy) % 32 === 0) {
+              rect(ctx, wx + 5, wy + 3, 2, 2, '#F7D488');
+            }
+          }
+        }
+        rect(ctx, 0, 64, 192, 22, wp.wainscot);
+        rect(ctx, 0, 63, 192, 2, wp.trim);
+
+        // 2. Паркет
+        rect(ctx, 0, 86, 192, 42, fl.base);
+        rect(ctx, 0, 85, 192, 2, '#5C4742');
+        for (let y = 94; y < 128; y += 8) {
+          rect(ctx, 0, y, 192, 1, fl.line);
+          rect(ctx, 0, y + 1, 192, 1, fl.shine);
+          const shift = ((y / 8) % 2) * 16;
+          for (let x = shift; x < 192; x += 32) {
+            rect(ctx, x, y, 1, 8, fl.line);
+          }
+        }
+
+        // 3. Вікно
+        const winX = 72;
+        const isDay = state.sky === 'day';
+        rect(ctx, winX, 11, 48, 42, '#5C4742');
+        rect(ctx, winX + 2, 13, 44, 38, isDay ? '#BCE6FF' : '#26294A');
+        if (isDay) {
+          rect(ctx, winX + 33, 17, 6, 6, '#FFE58F');
+          rect(ctx, winX + 7, 19, 10, 3, '#FFFFFF');
+          rect(ctx, winX + 9, 17, 6, 2, '#FFFFFF');
+          rect(ctx, winX + 2, 40, 44, 11, '#A8D5BA');
+          rect(ctx, winX + 12, 38, 22, 13, '#8BC49E');
+        } else {
+          rect(ctx, winX + 33, 17, 6, 6, '#FFF3B0');
+          rect(ctx, winX + 35, 17, 4, 4, '#26294A');
+          const blink = Math.floor(t / 700) % 2 === 0;
+          rect(ctx, winX + 8, 18, 2, 2, '#FFFFFF');
+          rect(ctx, winX + 19, 23, 2, 2, blink ? '#FFE58F' : '#8A94B8');
+          rect(ctx, winX + 27, 17, 2, 2, '#FFFFFF');
+          rect(ctx, winX + 2, 41, 44, 10, '#3B486B');
+        }
+        rect(ctx, winX + 23, 13, 2, 38, '#5C4742');
+        rect(ctx, winX + 2, 31, 44, 2, '#5C4742');
+        rect(ctx, winX - 2, 53, 52, 3, '#8C6249');
+
+        // 4. Штори
+        rect(ctx, winX - 6, 9, 60, 2, '#5C4742');
+        rect(ctx, winX - 5, 11, 9, 44, cu.main);
+        rect(ctx, winX - 2, 11, 2, 44, cu.shade);
+        rect(ctx, winX - 6, 35, 11, 2, cu.tie);
+        rect(ctx, winX + 44, 11, 9, 44, cu.main);
+        rect(ctx, winX + 48, 11, 2, 44, cu.shade);
+        rect(ctx, winX + 43, 35, 11, 2, cu.tie);
+        if (cu.lace) {
+          for (let ly = 13; ly < 54; ly += 4) {
+            rect(ctx, winX + 3, ly, 1, 2, '#D9C2AD');
+            rect(ctx, winX + 44, ly, 1, 2, '#D9C2AD');
+          }
+        }
+
+        // 5. Гірлянда
+        if (state.activeDecor.includes('decor_garland')) {
+          rect(ctx, 4, 5, 184, 1, '#5C4742');
+          const cols = ['#F4B8C4', '#F7D488', '#A8D5BA', '#C7B8EA'];
+          const step = Math.floor(t / 550);
+          for (let i = 0; i < 12; i++) {
+            const gx = 8 + i * 15;
+            const gy = 6 + (i % 2) * 2;
+            const c = cols[(i + step) % cols.length];
+            rect(ctx, gx, gy, 3, 2, c);
+          }
+        }
+
+        // 6. Настінна картина праворуч
+        drawPaintingOnWall(ctx, state.equipped.painting, 134, 18);
+
+        // 7. Книжкова шафа
+        if (state.activeDecor.includes('decor_bookshelf')) {
+          rect(ctx, 10, 27, 36, 59, '#8C6249');
+          rect(ctx, 12, 29, 32, 55, '#B08063');
+          rect(ctx, 12, 46, 32, 2, '#6E4A35');
+          rect(ctx, 12, 65, 32, 2, '#6E4A35');
+          const bCols = ['#F4B8C4', '#A8D5BA', '#C7B8EA', '#F7D488', '#8EB2D4'];
+          for (let i = 0; i < 6; i++) {
+            rect(ctx, 14 + i * 4, 34, 3, 12, bCols[i % bCols.length]);
+            rect(ctx, 15 + i * 4, 53, 3, 12, bCols[(i + 2) % bCols.length]);
+          }
+          rect(ctx, 37, 41, 3, 5, '#FFFDF9');
+          const flk = Math.floor(t / 240) % 2;
+          rect(ctx, 38, 38 - flk, 2, 3, '#FFB84D');
+        }
+
+        // 8. Килим
+        rect(ctx, 50, 94, 92, 24, rg.outer);
+        rect(ctx, 52, 96, 88, 20, rg.border);
+        rect(ctx, 55, 98, 82, 16, rg.inner);
+        rect(ctx, 92, 105, 8, 3, rg.motif);
+        for (let rx = 54; rx <= 136; rx += 5) {
+          rect(ctx, rx, 92, 2, 2, rg.border);
+          rect(ctx, rx, 118, 2, 2, rg.border);
+        }
+
+        // 9. Стіл (x: 132..176, y: 60..86)
+        if (state.activeDecor.includes('decor_desk')) {
+          rect(ctx, 132, 60, 44, 4, '#8C6249');
+          rect(ctx, 134, 64, 40, 2, '#6E4A35');
+          rect(ctx, 136, 66, 3, 20, '#6E4A35');
+          rect(ctx, 169, 66, 3, 20, '#6E4A35');
+          rect(ctx, 163, 50, 2, 10, '#5C4742');
+          rect(ctx, 160, 45, 8, 5, '#F7D488');
+          rect(ctx, 161, 58, 6, 2, '#5C4742');
+          rect(ctx, 140, 57, 11, 3, '#FFFDF9');
+        }
+
+        // 9.5 ЗАТИШНИЙ ЛІХТАРИК ВОГНИКА
+        const hearthState = getHearthStatus();
+        const lx = state.activeDecor.includes('decor_desk') ? 152 : 49;
+        const ly = state.activeDecor.includes('decor_desk') ? 51 : 77;
+        rect(ctx, lx, ly + 7, 7, 2, '#5C4742');
+        rect(ctx, lx + 1, ly + 2, 5, 5, '#766BA8');
+        rect(ctx, lx + 2, ly + 3, 3, 4, hearthState === 'bright' ? '#FFE07D' : hearthState === 'warm' ? '#F7B267' : '#8C7A6B');
+        rect(ctx, lx + 2, ly, 3, 2, '#5C4742');
+        if (hearthState !== 'gentle') {
+          const glowPulse = Math.floor(t / 340) % 2;
+          rect(ctx, lx + 3, ly + 4 - glowPulse, 1, 2, '#FFFDF9');
+          if (hearthState === 'bright') {
+            rect(ctx, lx, ly + 3, 1, 2, 'rgba(255,224,125,0.65)');
+            rect(ctx, lx + 6, ly + 3, 1, 2, 'rgba(255,224,125,0.65)');
+          }
+        }
+
+        // 9.6 ЩОДЕННА СЕКРЕТНА ЗАПИСКА В КІМНАТІ
+        if (hasDailySecretNote()) {
+          const nx = state.activeDecor.includes('decor_desk') ? 141 : 124;
+          const ny = state.activeDecor.includes('decor_desk') ? 53 : 89;
+          const floatY = Math.floor(t / 450) % 2;
+          rect(ctx, nx, ny - floatY, 8, 6, '#5C4742');
+          rect(ctx, nx + 1, ny + 1 - floatY, 6, 4, '#FFF8EE');
+          rect(ctx, nx + 3, ny + 2 - floatY, 2, 2, '#E0534B');
+          if (floatY === 0) {
+            rect(ctx, nx + 3, ny - 3, 2, 2, '#FFE07D');
+          }
+        }
+
+        // 10. Вазончик монстери
+        if (state.activeDecor.includes('decor_plant')) {
+          rect(ctx, 165, 78, 13, 10, '#C97254');
+          rect(ctx, 163, 76, 17, 3, '#DF8B6D');
+          rect(ctx, 165, 68, 6, 8, '#68A87E');
+          rect(ctx, 171, 66, 7, 10, '#82C298');
+          rect(ctx, 169, 63, 5, 7, '#518C66');
+        }
+
+        // 11. Чарівний кристал
+        if (state.activeDecor.includes('decor_crystal')) {
+          const floatY = Math.round(Math.sin(t / 350));
+          rect(ctx, 51, 82, 10, 3, '#6E4A35');
+          rect(ctx, 54, 73 + floatY, 4, 8, '#C7B8EA');
+          rect(ctx, 55, 75 + floatY, 2, 4, '#FFFDF9');
+        }
+
+        // 12. Крихітний Дракон
+        if (state.activeDecor.includes('decor_dragon')) {
+          const dx = 148;
+          const dy = 91;
+          const flap = dragonAnimTimer > 0
+            ? (Math.floor(t / 95) % 2 === 0 ? -2 : 1)
+            : (Math.floor(t / 460) % 2 === 0 ? -1 : 0);
+
+          rect(ctx, dx + 2, dy + 14, 13, 2, 'rgba(61,49,46,0.22)');
+          rect(ctx, dx + 12, dy + 10, 4, 3, '#3B8A63');
+          rect(ctx, dx + 15, dy + 9 + (flap < 0 ? -1 : 0), 3, 2, '#57B887');
+          rect(ctx, dx + 9, dy + 3 + flap, 5, 4, '#72D1A0');
+          rect(ctx, dx + 10, dy + 4 + flap, 3, 2, '#F7D488');
+          rect(ctx, dx + 4, dy + 6, 9, 8, '#3B8A63');
+          rect(ctx, dx + 5, dy + 8, 4, 5, '#F7D488');
+          rect(ctx, dx + 2, dy + 1, 8, 7, '#469E73');
+          rect(ctx, dx + 3, dy - 1, 2, 2, '#FFE07D');
+          rect(ctx, dx + 7, dy - 1, 2, 2, '#FFE07D');
+          rect(ctx, dx + 4, dy + 4, 2, 2, '#3D312E');
+          rect(ctx, dx + 4, dy + 4, 1, 1, '#FFFDF9');
+          rect(ctx, dx + 1, dy + 5, 2, 2, '#57B887');
+          rect(ctx, dx + 5, dy + 13, 2, 2, '#2B694B');
+          rect(ctx, dx + 9, dy + 13, 2, 2, '#2B694B');
+
+          const sparkPhase = Math.floor(t / 260) % 3;
+          if (dragonAnimTimer > 0 || sparkPhase === 0) {
+            rect(ctx, dx - 1, dy + 4, 2, 2, '#FFB84D');
+            rect(ctx, dx - 3, dy + 2 - sparkPhase, 2, 2, '#FFE07D');
+          }
+        }
+
+        // 13. Рудий Котик
+        if (state.activeDecor.includes('decor_cat')) {
+          const cx = 62;
+          const cy = 100;
+          const wag = petAnimTimer > 0 ? Math.floor(t / 110) % 2 : Math.floor(t / 520) % 2;
+          rect(ctx, cx + 2, cy + 3, 10, 7, '#E89554');
+          rect(ctx, cx + 2, cy + 0, 9, 6, '#F2A663');
+          rect(ctx, cx + 2, cy - 2, 2, 2, '#E89554');
+          rect(ctx, cx + 9, cy - 2, 2, 2, '#E89554');
+          rect(ctx, cx + 4, cy + 2, 1, 2, '#3D312E');
+          rect(ctx, cx + 8, cy + 2, 1, 2, '#3D312E');
+          rect(ctx, cx + 6, cy + 3, 1, 1, '#F49AA8');
+          rect(ctx, cx + 12, cy + 6 - wag * 2, 3, 2, '#E89554');
+        }
+
+        // 14. Милий Цуцик
+        if (state.activeDecor.includes('decor_puppy')) {
+          const px = 118;
+          const py = 99;
+          const hop = petAnimTimer > 0 ? (Math.floor(t / 120) % 2) : 0;
+          const tail = Math.floor(t / 180) % 2;
+          rect(ctx, px + 2, py + 4 - hop, 9, 7, '#D8A26E');
+          rect(ctx, px + 5, py + 6 - hop, 4, 5, '#FFF6E8');
+          rect(ctx, px + 2, py + 0 - hop, 9, 6, '#E6B380');
+          rect(ctx, px + 1, py + 2 - hop, 2, 4, '#8C5832');
+          rect(ctx, px + 11, py + 2 - hop, 2, 4, '#8C5832');
+          rect(ctx, px + 5, py + 2 - hop, 1, 2, '#3D312E');
+          rect(ctx, px + 8, py + 2 - hop, 1, 2, '#3D312E');
+          rect(ctx, px + 6, py + 4 - hop, 2, 1, '#3D312E');
+          rect(ctx, px + 11, py + 7 - tail * 2 - hop, 3, 2, '#8C5832');
+        }
+
+        // 15. Персонаж (по центру килимка)
+        const bob = Math.floor(t / 580) % 2;
+        const blink = (t % 3600) < 130;
+        drawChibiCharacter(ctx, 84, 71, bob, blink);
+
+        if (petAnimTimer > 0) petAnimTimer--;
+        if (dragonAnimTimer > 0) dragonAnimTimer--;
+      }
+
+      // Мініатюри для Крамнички і Колекції
+      function drawItemThumbnails() {
+        document.querySelectorAll('canvas[data-thumb]').forEach(cv => {
+          const id = cv.dataset.thumb;
+          const ctx = cv.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+          ctx.clearRect(0, 0, 32, 32);
+
+          if (id.startsWith('hair_')) {
+            const hc = hairColors(id);
+            rect(ctx, 8, 6, 16, 18, hc.base);
+            rect(ctx, 10, 9, 12, 12, '#FAD7C3');
+            rect(ctx, 9, 6, 14, 5, hc.base);
+            rect(ctx, 11, 7, 4, 1, hc.shine);
+          } else if (id.startsWith('hat_')) {
+            if (id === 'hat_headphones_white') {
+              rect(ctx, 9, 7, 14, 3, '#FFFFFF');
+              rect(ctx, 6, 11, 5, 11, '#FFFFFF');
+              rect(ctx, 21, 11, 5, 11, '#FFFFFF');
+              rect(ctx, 7, 13, 2, 7, '#C7B8EA');
+              rect(ctx, 23, 13, 2, 7, '#C7B8EA');
+            } else if (id === 'hat_cat_ears') {
+              rect(ctx, 6, 9, 7, 11, '#3D312E');
+              rect(ctx, 8, 11, 3, 6, '#F4B8C4');
+              rect(ctx, 19, 9, 7, 11, '#3D312E');
+              rect(ctx, 21, 11, 3, 6, '#F4B8C4');
+            } else if (id === 'hat_wizard_lavender') {
+              rect(ctx, 4, 21, 24, 3, '#7E69B5');
+              rect(ctx, 9, 11, 14, 10, '#9E89D4');
+              rect(ctx, 13, 5, 6, 6, '#9E89D4');
+              rect(ctx, 13, 17, 6, 3, '#F7D488');
+            } else if (id === 'hat_flower_crown') {
+              rect(ctx, 6, 14, 20, 4, '#78B58D');
+              rect(ctx, 8, 12, 4, 4, '#FFFDF9');
+              rect(ctx, 14, 12, 4, 4, '#F4B8C4');
+              rect(ctx, 20, 12, 4, 4, '#F7D488');
+            } else if (id === 'hat_artist_beret') {
+              rect(ctx, 6, 12, 20, 7, '#C94B5C');
+              rect(ctx, 10, 9, 12, 3, '#E06777');
+            } else if (id === 'hat_ribbon_bow') {
+              rect(ctx, 6, 10, 8, 10, '#F4B8C4');
+              rect(ctx, 18, 10, 8, 10, '#F4B8C4');
+              rect(ctx, 13, 12, 6, 6, '#FFF8EE');
+            } else if (id === 'hat_mushroom_cap') {
+              rect(ctx, 6, 18, 20, 5, '#FFF6E8');
+              rect(ctx, 4, 12, 24, 6, '#E0534B');
+              rect(ctx, 7, 8, 18, 4, '#E0534B');
+              rect(ctx, 8, 12, 3, 3, '#FFFDF9');
+              rect(ctx, 15, 10, 3, 3, '#FFFDF9');
+              rect(ctx, 21, 13, 3, 3, '#FFFDF9');
+            } else {
+              rect(ctx, 11, 11, 10, 10, '#DFD3C8');
+            }
+          } else if (id.startsWith('outfit_')) {
+            const cols = {
+              outfit_henley_flare: ['#5A3327', '#6F94B8'],
+              outfit_denim_overalls: ['#FFFDF9', '#5882B0'],
+              outfit_sage_sweater: ['#8BC49E', '#6E5A52'],
+              outfit_rose_dress: ['#E89EB0', '#FFFDF9'],
+              outfit_star_mage: ['#5C4B8A', '#F7D488'],
+              outfit_peach_hoodie: ['#F2AE8E', '#6E6875'],
+              outfit_lace_collar: ['#3A4A6B', '#FFFDF9'],
+              outfit_berry_cardigan: ['#F5E7D3', '#C95D73']
+            };
+            const [c1, c2] = cols[id] || ['#8BC49E', '#6E5A52'];
+            rect(ctx, 8, 7, 16, 10, c1);
+            rect(ctx, 9, 17, 14, 9, c2);
+          } else if (id.startsWith('rug_')) {
+            const rp = rugPalette(id);
+            rect(ctx, 4, 9, 24, 14, rp.outer);
+            rect(ctx, 6, 11, 20, 10, rp.border);
+            rect(ctx, 8, 13, 16, 6, rp.inner);
+            rect(ctx, 14, 15, 4, 2, rp.motif);
+          } else if (id.startsWith('paint_')) {
+            if (id === 'paint_none') {
+              rect(ctx, 7, 7, 18, 18, '#E6D8C5');
+              rect(ctx, 10, 10, 12, 12, '#FFFDF9');
+            } else {
+              drawPaintingOnWall(ctx, id, 5, 7);
+            }
+          } else if (id.startsWith('wall_')) {
+            const wp = wallpaperPalette(id);
+            rect(ctx, 4, 4, 24, 16, wp.wall);
+            rect(ctx, 4, 20, 24, 8, wp.wainscot);
+            rect(ctx, 4, 19, 24, 2, wp.trim);
+          } else if (id.startsWith('floor_')) {
+            const fp = floorPalette(id);
+            rect(ctx, 4, 6, 24, 20, fp.base);
+            rect(ctx, 4, 12, 24, 2, fp.line);
+            rect(ctx, 4, 19, 24, 2, fp.line);
+          } else if (id.startsWith('curtain_')) {
+            const cp = curtainPalette(id);
+            rect(ctx, 4, 5, 24, 2, '#5C4742');
+            rect(ctx, 5, 7, 8, 20, cp.main);
+            rect(ctx, 19, 7, 8, 20, cp.main);
+            rect(ctx, 5, 16, 8, 2, cp.tie);
+            rect(ctx, 19, 16, 8, 2, cp.tie);
+          } else if (id === 'decor_cat') {
+            rect(ctx, 9, 13, 14, 11, '#E89554');
+            rect(ctx, 10, 7, 12, 8, '#F2A663');
+            rect(ctx, 10, 4, 3, 3, '#E89554');
+            rect(ctx, 19, 4, 3, 3, '#E89554');
+          } else if (id === 'decor_puppy') {
+            rect(ctx, 9, 13, 14, 11, '#D8A26E');
+            rect(ctx, 10, 7, 12, 8, '#E6B380');
+            rect(ctx, 7, 9, 3, 6, '#8C5832');
+            rect(ctx, 22, 9, 3, 6, '#8C5832');
+          } else if (id === 'decor_dragon') {
+            rect(ctx, 18, 6, 8, 7, '#72D1A0');
+            rect(ctx, 19, 7, 5, 4, '#F7D488');
+            rect(ctx, 10, 13, 13, 11, '#3B8A63');
+            rect(ctx, 11, 15, 6, 8, '#F7D488');
+            rect(ctx, 7, 7, 11, 9, '#469E73');
+            rect(ctx, 9, 4, 2, 3, '#FFE07D');
+            rect(ctx, 14, 4, 2, 3, '#FFE07D');
+            rect(ctx, 4, 11, 3, 3, '#FFB84D');
+          } else if (id === 'decor_bookshelf') {
+            rect(ctx, 7, 4, 18, 24, '#8C6249');
+            rect(ctx, 9, 6, 14, 20, '#B08063');
+            rect(ctx, 10, 8, 4, 7, '#F4B8C4');
+            rect(ctx, 15, 8, 4, 7, '#A8D5BA');
+            rect(ctx, 10, 17, 4, 7, '#C7B8EA');
+          } else if (id === 'decor_plant') {
+            rect(ctx, 10, 18, 12, 9, '#C97254');
+            rect(ctx, 9, 8, 7, 10, '#68A87E');
+            rect(ctx, 16, 7, 7, 11, '#82C298');
+          } else if (id === 'decor_desk') {
+            rect(ctx, 5, 13, 22, 4, '#8C6249');
+            rect(ctx, 7, 17, 3, 10, '#6E4A35');
+            rect(ctx, 22, 17, 3, 10, '#6E4A35');
+            rect(ctx, 19, 7, 5, 4, '#F7D488');
+          } else if (id === 'decor_garland') {
+            rect(ctx, 4, 12, 24, 2, '#5C4742');
+            rect(ctx, 6, 14, 4, 4, '#F4B8C4');
+            rect(ctx, 12, 14, 4, 4, '#F7D488');
+            rect(ctx, 18, 14, 4, 4, '#A8D5BA');
+            rect(ctx, 24, 14, 4, 4, '#C7B8EA');
+          } else if (id === 'decor_crystal') {
+            rect(ctx, 11, 22, 10, 4, '#6E4A35');
+            rect(ctx, 13, 8, 6, 12, '#C7B8EA');
+            rect(ctx, 15, 10, 2, 8, '#FFFDF9');
+          }
+        });
+      }
+
+      // 12. ОБРОБНИКИ ПОДІЙ
+      function bindEvents() {
+        document.getElementById('btn-edit-name').addEventListener('click', () => {
+          playSfx('click');
+          document.getElementById('input-name').value = state.name;
+          openModal('modal-name');
+        });
+
+        document.getElementById('btn-confirm-name').addEventListener('click', () => {
+          const val = document.getElementById('input-name').value.trim();
+          if (val) {
+            state.name = val;
+            persist();
+            renderHud();
+            renderDialogue();
+            playSfx('buy');
+            notify(tr().toasts.nameChanged(val));
+          }
+          closeModal('modal-name');
+        });
+
+        document.getElementById('btn-sky').addEventListener('click', () => {
+          playSfx('click');
+          state.sky = state.sky === 'day' ? 'night' : 'day';
+          persist();
+          renderHud();
+          renderDialogue();
+        });
+
+        document.getElementById('tab-room-view').addEventListener('click', () => {
+          playSfx('click');
+          switchRoomMode('room');
+        });
+        document.getElementById('tab-col-view').addEventListener('click', () => {
+          playSfx('click');
+          switchRoomMode('collection');
+        });
+
+        document.getElementById('btn-secret-note').addEventListener('click', () => {
+          openSecretNoteModal();
+        });
+
+        document.getElementById('hearth-strip').addEventListener('click', (e) => {
+          if (e.target.closest('#btn-secret-note')) return;
+          playSfx('click');
+          if (getHearthStatus() !== 'bright') {
+            igniteDailyHearth(false);
+          } else {
+            sayInRoom(state.lang === 'en' ? '🔥 Our hearth is burning bright today!' : '🔥 Наш вогник сьогодні горить яскраво!');
+          }
+        });
+
+        document.getElementById('speaker-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.speaker-pill');
+          if (!btn) return;
+          playSfx('click');
+          state.speaker = btn.dataset.speaker || 'hero';
+          state.quoteIdx = 0;
+          persist();
+          renderDialogue();
+        });
+
+        document.getElementById('btn-next-quote').addEventListener('click', () => {
+          playSfx('click');
+          state.quoteIdx = (state.quoteIdx || 0) + 1;
+          persist();
+          renderDialogue();
+        });
+
+        document.getElementById('room-viewport').addEventListener('click', (e) => {
+          if (e.target.closest('#btn-sky')) return;
+          const rectBox = e.currentTarget.getBoundingClientRect();
+          const rx = ((e.clientX - rectBox.left) / rectBox.width) * 192;
+          const ry = ((e.clientY - rectBox.top) / rectBox.height) * 128;
+          const isEn = state.lang === 'en';
+
+          if (hasDailySecretNote() && rx >= 120 && rx <= 156 && ry >= 48 && ry <= 102) {
+            openSecretNoteModal();
+            return;
+          }
+
+          if (state.activeDecor.includes('decor_dragon') && rx >= 142 && rx <= 174 && ry >= 84 && ry <= 112) {
+            dragonAnimTimer = 45;
+            state.speaker = 'dragon';
+            state.quoteIdx = (state.quoteIdx || 0) + 1;
+            persist();
+            renderDialogue();
+            playSfx('dragon');
+            sayInRoom(isEn ? '🐉 Frrr ✨ Tiny warm spark!' : '🐉 Фр-р-р ✨ Чарівна іскорка!');
+          } else if (state.activeDecor.includes('decor_cat') && rx >= 54 && rx <= 80 && ry >= 92 && ry <= 118) {
+            petAnimTimer = 40;
+            state.speaker = 'cat';
+            state.quoteIdx = (state.quoteIdx || 0) + 1;
+            persist();
+            renderDialogue();
+            playSfx('pet');
+            sayInRoom(isEn ? '🐱 Purr-meow! Cozy vibes~' : '🐱 Мур-мяу! Затишок~');
+          } else if (state.activeDecor.includes('decor_puppy') && rx >= 112 && rx <= 140 && ry >= 92 && ry <= 118) {
+            petAnimTimer = 40;
+            state.speaker = 'dog';
+            state.quoteIdx = (state.quoteIdx || 0) + 1;
+            persist();
+            renderDialogue();
+            playSfx('pet');
+            sayInRoom(isEn ? '🐶 Woof-woof! Let’s play!' : '🐶 Гав-гав! Пограймося!');
+          } else {
+            state.speaker = 'hero';
+            state.quoteIdx = (state.quoteIdx || 0) + 1;
+            persist();
+            renderDialogue();
+            playSfx('click');
+            const lines = buildDialogueLines('hero');
+            sayInRoom(lines[state.quoteIdx % lines.length]);
+          }
+        });
+
+        document.querySelectorAll('.desk-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            playSfx('click');
+            deskTab = btn.dataset.deskTab;
+            syncResponsiveLayout();
+          });
+        });
+
+        document.querySelectorAll('.bottom-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            playSfx('click');
+            mobTab = btn.dataset.mtab;
+            syncResponsiveLayout();
+          });
+        });
+
+        document.getElementById('btn-add-quest').addEventListener('click', () => {
+          playSfx('click');
+          document.getElementById('input-q-title').value = '';
+          openModal('modal-quest');
+        });
+
+        document.getElementById('btn-confirm-quest').addEventListener('click', () => {
+          const t = tr();
+          const title = document.getElementById('input-q-title').value.trim();
+          if (!title) {
+            notify(t.toasts.enterQuest);
+            return;
+          }
+          const freq = document.getElementById('select-q-freq').value;
+          const diff = document.getElementById('select-q-diff').value;
+          state.quests.unshift({
+            id: 'q_' + Date.now(),
+            title,
+            freq,
+            diff,
+            completed: false
+          });
+          persist();
+          renderQuests();
+          renderDialogue();
+          closeModal('modal-quest');
+          playSfx('quest');
+          notify(t.toasts.questAdded);
+        });
+
+        document.getElementById('btn-reset-day').addEventListener('click', () => {
+          playSfx('click');
+          const t = tr();
+          let count = 0;
+          state.quests.forEach(q => {
+            if (q.completed && q.freq !== 'once') {
+              q.completed = false;
+              count++;
+            }
+          });
+          persist();
+          renderQuests();
+          renderDialogue();
+          notify(count ? t.toasts.dayResetCnt(count) : t.toasts.dayResetReady);
+        });
+
+        document.getElementById('quest-filter-bar').addEventListener('click', (e) => {
+          const chip = e.target.closest('.chip');
+          if (!chip) return;
+          playSfx('click');
+          qFilter = chip.dataset.qfilter;
+          document.querySelectorAll('#quest-filter-bar .chip').forEach(c => c.classList.toggle('active', c === chip));
+          renderQuests();
+        });
+
+        document.getElementById('quest-stack').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-act]');
+          if (!btn) return;
+          const id = btn.dataset.id;
+          const act = btn.dataset.act;
+          const idx = state.quests.findIndex(q => q.id === id);
+          if (idx === -1) return;
+
+          if (act === 'del-quest') {
+            playSfx('click');
+            state.quests.splice(idx, 1);
+            persist();
+            renderQuests();
+            renderDialogue();
+          } else if (act === 'toggle-quest') {
+            const q = state.quests[idx];
+            if (q.completed) {
+              playSfx('click');
+              q.completed = false;
+              persist();
+              renderQuests();
+              renderDialogue();
+            } else {
+              q.completed = true;
+              const rw = DIFF_REWARDS[q.diff] || DIFF_REWARDS.medium;
+              igniteDailyHearth(true);
+              renderQuests();
+              grantRewards(rw.exp, rw.coins, tr().toasts.questDone);
+            }
+          }
+        });
+
+        document.getElementById('shop-filter-bar').addEventListener('click', (e) => {
+          const chip = e.target.closest('.chip');
+          if (!chip) return;
+          playSfx('click');
+          sCat = chip.dataset.scat;
+          document.querySelectorAll('#shop-filter-bar .chip').forEach(c => c.classList.toggle('active', c === chip));
+          renderShop();
+        });
+
+        function handleItemAction(e) {
+          const btn = e.target.closest('[data-act]');
+          if (!btn) return;
+          const act = btn.dataset.act;
+          const id = btn.dataset.id;
+          const item = CATALOG.find(i => i.id === id);
+          if (!item) return;
+          const t = tr();
+
+          if (act === 'buy') {
+            if (state.owned.includes(id) || state.coins < item.price) return;
+            state.coins -= item.price;
+            state.owned.push(id);
+            equipItem(item);
+            persist();
+            renderHud();
+            renderShop();
+            renderDialogue();
+            if (roomMode === 'collection') renderCollection();
+            playSfx('buy');
+            notify(t.toasts.bought(itemName(item)));
+          } else if (act === 'equip') {
+            if (!state.owned.includes(id)) return;
+            equipItem(item);
+            persist();
+            renderHud();
+            renderShop();
+            renderDialogue();
+            if (roomMode === 'collection') renderCollection();
+            playSfx('click');
+            notify(t.toasts.equipped(itemName(item)));
+          }
+        }
+
+        document.getElementById('shop-list').addEventListener('click', handleItemAction);
+        document.getElementById('collection-area').addEventListener('click', handleItemAction);
+
+        document.getElementById('mood-bar').addEventListener('click', (e) => {
+          const opt = e.target.closest('.mood-option');
+          if (!opt) return;
+          playSfx('click');
+          const m = opt.dataset.mood;
+          if (!MOOD_EMOJIS[m]) return;
+          state.mood = m;
+          persist();
+          renderJournal();
+          renderDialogue();
+          notify(tr().toasts.moodSet(MOOD_EMOJIS[m], tr().moods[m]));
+        });
+
+        document.getElementById('btn-save-entry').addEventListener('click', () => {
+          const t = tr();
+          const area = document.getElementById('journal-notes');
+          const text = area.value.trim();
+          if (!text) {
+            notify(t.toasts.enterJournal);
+            return;
+          }
+          const now = new Date();
+          const locale = state.lang === 'en' ? 'en-US' : 'uk-UA';
+          const stamp = now.toLocaleDateString(locale, { day: '2-digit', month: 'short' }) +
+            ', ' + now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+
+          state.journal.unshift({
+            id: 'j_' + Date.now(),
+            mood: state.mood,
+            text,
+            date: stamp
+          });
+          area.value = '';
+          igniteDailyHearth(true);
+          renderJournal();
+          grantRewards(15, 10, t.toasts.journalSaved);
+        });
+
+        // Налаштування: 8-бітні звуки
+        document.querySelectorAll('[data-sound-val]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.soundVal === 'on';
+            state.sound = val;
+            persist();
+            applySoundSetting();
+            if (val) playSfx('buy');
+            notify(tr().toasts.soundChanged(val ? tr().soundOn : tr().soundOff));
+          });
+        });
+
+        // Налаштування: Тема
+        document.querySelectorAll('[data-theme-val]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            playSfx('click');
+            const val = btn.dataset.themeVal === 'dark' ? 'dark' : 'light';
+            state.theme = val;
+            persist();
+            applyTheme();
+            const label = val === 'dark' ? tr().themeDark : tr().themeLight;
+            notify(tr().toasts.themeChanged(label));
+          });
+        });
+
+        // Налаштування: Мова
+        document.querySelectorAll('[data-lang-val]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            playSfx('click');
+            const val = btn.dataset.langVal === 'en' ? 'en' : 'uk';
+            if (state.lang === val) return;
+            state.lang = val;
+            persist();
+            refreshAllUI();
+            notify(tr().toasts.langChanged);
+          });
+        });
+
+        document.querySelectorAll('[data-close]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            playSfx('click');
+            closeModal(btn.dataset.close);
+          });
+        });
+        document.querySelectorAll('.modal-backdrop').forEach(bd => {
+          bd.addEventListener('click', (e) => {
+            if (e.target === bd) closeModal(bd.id);
+          });
+        });
+
+        window.addEventListener('resize', syncResponsiveLayout);
+      }
+
+      function equipItem(item) {
+        if (item.category === 'decor') {
+          const i = state.activeDecor.indexOf(item.id);
+          if (i >= 0) state.activeDecor.splice(i, 1);
+          else state.activeDecor.push(item.id);
+        } else {
+          state.equipped[item.category] = item.id;
+        }
+      }
+
+      function refreshAllUI() {
+        applyTheme();
+        applySoundSetting();
+        applyLanguage();
+        renderHud();
+        renderHearthAndNote();
+        renderDialogue();
+        renderQuests();
+        renderShop();
+        renderJournal();
+        if (roomMode === 'collection') renderCollection();
+        syncResponsiveLayout();
+      }
+
+      // 13. ІНІЦІАЛІЗАЦІЯ ТА АНІМАЦІЯ
+      function startLoop() {
+        function frame(ts) {
+          renderRoom(ts);
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      bindEvents();
+      refreshAllUI();
+      startLoop();
+    })();
+  </script>
+</body>
+</html>
