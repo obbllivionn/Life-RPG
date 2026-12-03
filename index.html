@@ -53,7 +53,6 @@
       display: none !important;
     }
 
-    /* Фіксовані розміри для іконок */
     svg.icon-fixed {
       width: 16px !important;
       height: 16px !important;
@@ -93,7 +92,7 @@
       flex-shrink: 0;
       width: 100%;
       max-width: 100%;
-      padding: calc(env(safe-area-inset-top, 12px) + 10px) 12px 10px;
+      padding: calc(env(safe-area-inset-top, 10px) + 8px) 12px 9px;
       background: #FFFDF9;
       border-bottom: 2px solid #5C4742;
       display: flex;
@@ -122,11 +121,11 @@
 
     .portrait-box {
       position: relative;
-      width: 52px;
-      height: 52px;
-      min-width: 52px;
-      max-width: 52px;
-      border-radius: 12px;
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      max-width: 56px;
+      border-radius: 13px;
       background: var(--lavender);
       border: 2px solid #5C4742;
       box-shadow: var(--shadow-btn);
@@ -253,7 +252,7 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .layout-container {
@@ -262,7 +261,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     @media (min-width: 860px) {
@@ -271,13 +270,12 @@
       }
       .layout-container {
         display: grid;
-        grid-template-columns: 420px 1fr;
+        grid-template-columns: 430px 1fr;
         align-items: start;
         gap: 20px;
       }
     }
 
-    /* Картки */
     .card {
       width: 100%;
       max-width: 100%;
@@ -310,7 +308,6 @@
       gap: 6px;
     }
 
-    /* Кнопки */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -346,6 +343,13 @@
       border-radius: 8px;
     }
 
+    .btn-xs {
+      min-height: 26px;
+      padding: 2px 8px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
     .btn-sage { background: var(--sage); }
     .btn-rose { background: var(--rose); }
     .btn-lavender { background: var(--lavender); }
@@ -353,7 +357,7 @@
     .btn-soft { background: var(--bg-soft); }
 
     /* =========================================================================
-       4. КІМНАТА, ПЕРСОНАЖ ТА КОЛЕКЦІЯ
+       4. КІМНАТА, RPG-ДІАЛОГ ТА КОЛЕКЦІЯ
        ========================================================================= */
     .seg-switch {
       display: inline-flex;
@@ -460,6 +464,99 @@
       font-weight: 800;
       color: var(--ink);
       box-shadow: var(--shadow-btn);
+      word-break: break-word;
+    }
+
+    /* RPG-плашка діалогу («Думки та підказки дня») */
+    .rpg-dialogue-card {
+      width: 100%;
+      background: #FFF8EE;
+      border: 2px solid #5C4742;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 2px #F2E4D0, var(--shadow-btn);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rpg-dialogue-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .speaker-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .speaker-pill {
+      border: 1.5px solid #5C4742;
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      min-height: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .speaker-pill.active {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .rpg-dialogue-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #FFFDF9;
+      border: 1.5px solid #5C4742;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .rpg-avatar-badge {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid #5C4742;
+      background: var(--lavender);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .rpg-text-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rpg-speaker-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--lavender-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .rpg-quote {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.38;
       word-break: break-word;
     }
 
@@ -586,7 +683,6 @@
       background: var(--gold);
     }
 
-    /* Горизонтальні фільтри */
     .filter-strip {
       display: flex;
       flex-wrap: wrap;
@@ -609,7 +705,6 @@
       background: var(--lavender);
     }
 
-    /* Список квестів */
     .quest-stack {
       display: flex;
       flex-direction: column;
@@ -787,14 +882,25 @@
       border: 2px solid #5C4742;
       border-radius: 10px;
       background: var(--bg-soft);
-      padding: 7px 2px;
+      padding: 6px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      font-size: 10px;
+      justify-content: center;
+      gap: 3px;
+      font-size: clamp(8.5px, 2.3vw, 9.5px);
+      letter-spacing: -0.02em;
       font-weight: 800;
       color: var(--ink);
+      overflow: hidden;
+    }
+
+    .mood-option .mood-label {
+      font-size: clamp(8.5px, 2.3vw, 9.5px);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      white-space: nowrap;
+      max-width: 100%;
     }
 
     .mood-option.active {
@@ -968,7 +1074,7 @@
 
     .toast-stack {
       position: fixed;
-      top: calc(env(safe-area-inset-top, 12px) + 76px);
+      top: calc(env(safe-area-inset-top, 10px) + 74px);
       left: 50%;
       transform: translateX(-50%);
       z-index: 95;
@@ -1011,22 +1117,19 @@
       <div class="hud-center-wrap">
         <div class="hud-hero">
           <div class="portrait-box" title="Портрет персонажа">
-            <!-- Миттєвий піксельний SVG-портрет (видно навіть якщо JS заблоковано) -->
             <svg id="portrait-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
               <rect width="16" height="16" fill="#C7B8EA" />
-              <rect x="3" y="2" width="10" height="11" fill="#6E473B" />
+              <rect x="3" y="2" width="10" height="11" fill="#4E251A" />
               <rect x="4" y="4" width="8" height="8" fill="#FAD7C3" />
-              <rect x="4" y="3" width="8" height="2" fill="#6E473B" />
+              <rect x="2" y="3" width="2" height="6" fill="#F4F7FA" />
+              <rect x="12" y="3" width="2" height="6" fill="#F4F7FA" />
               <rect x="5" y="7" width="2" height="2" fill="#3D312E" />
               <rect x="9" y="7" width="2" height="2" fill="#3D312E" />
-              <rect x="5" y="7" width="1" height="1" fill="#FFFFFF" />
-              <rect x="9" y="7" width="1" height="1" fill="#FFFFFF" />
               <rect x="4" y="9" width="2" height="1" fill="#F49AA8" />
               <rect x="10" y="9" width="2" height="1" fill="#F49AA8" />
-              <rect x="7" y="10" width="2" height="1" fill="#C97A7E" />
-              <rect x="4" y="12" width="8" height="4" fill="#7EA87E" />
+              <rect x="4" y="12" width="8" height="4" fill="#5A3327" />
             </svg>
-            <canvas id="portrait-canvas" width="48" height="48"></canvas>
+            <canvas id="portrait-canvas" width="56" height="56"></canvas>
           </div>
 
           <div class="hud-stats">
@@ -1051,14 +1154,13 @@
           </div>
         </div>
 
-        <div class="coins-pill" title="Монети">
+        <div class="coins-pill" title="Місячні монети">
           <span>🪙</span>
-          <span id="hud-coins">60</span>
+          <span id="hud-coins">80</span>
         </div>
       </div>
     </header>
 
-    <!-- Спливаючі сповіщення -->
     <div id="toast-stack" class="toast-stack"></div>
 
     <!-- =====================================================================
@@ -1066,7 +1168,7 @@
          ===================================================================== -->
     <main id="main-scroll">
       <div class="layout-container">
-        <!-- ЛІВА КАРТКА: ЗАТИШНА КІМНАТА ТА КОЛЕКЦІЯ -->
+        <!-- ЛІВА КАРТКА: ЗАТИШНА КІМНАТА, ДІАЛОГ ТА КОЛЕКЦІЯ -->
         <section id="sec-room" class="card">
           <div class="card-top">
             <h2 class="card-title">🏡 Затишна Кімната</h2>
@@ -1078,61 +1180,19 @@
 
           <!-- Піксельна сцена 240x160 -->
           <div class="room-viewport" id="room-viewport">
-            <!-- Деталізований миттєвий SVG-резерв для iOS Quick Look -->
             <svg id="room-svg" viewBox="0 0 120 80" shape-rendering="crispEdges" aria-hidden="true">
-              <!-- Стіна та дерев'яна панель -->
               <rect width="120" height="54" fill="#F7EAEB" />
               <rect y="40" width="120" height="14" fill="#DFC1A3" />
               <rect y="54" width="120" height="26" fill="#BC8B67" />
-              <!-- Гірлянда -->
-              <rect x="6" y="4" width="108" height="1" fill="#5C4742" />
-              <rect x="16" y="5" width="2" height="2" fill="#FFE07D" />
-              <rect x="34" y="6" width="2" height="2" fill="#F4B8C4" />
-              <rect x="86" y="6" width="2" height="2" fill="#A8D5BA" />
-              <rect x="104" y="5" width="2" height="2" fill="#FFE07D" />
-              <!-- Вікно -->
               <rect x="45" y="7" width="30" height="27" fill="#5C4742" />
               <rect x="46" y="8" width="28" height="25" fill="#BCE6FF" />
-              <rect x="50" y="12" width="7" height="2" fill="#FFFFFF" />
               <rect x="46" y="26" width="28" height="7" fill="#A8D5BA" />
-              <rect x="59" y="8" width="2" height="25" fill="#8C6249" />
-              <rect x="46" y="20" width="28" height="2" fill="#8C6249" />
               <rect x="42" y="7" width="4" height="28" fill="#C7B8EA" />
               <rect x="74" y="7" width="4" height="28" fill="#C7B8EA" />
-              <!-- Книжкова шафа -->
-              <rect x="8" y="20" width="18" height="34" fill="#8C6249" />
-              <rect x="9" y="21" width="16" height="32" fill="#5E3D2B" />
-              <rect x="9" y="31" width="16" height="1" fill="#9E6F52" />
-              <rect x="9" y="42" width="16" height="1" fill="#9E6F52" />
-              <rect x="11" y="24" width="2" height="7" fill="#F4B8C4" />
-              <rect x="14" y="24" width="2" height="7" fill="#A8D5BA" />
-              <rect x="17" y="24" width="2" height="7" fill="#F7D488" />
-              <!-- Рослина -->
-              <rect x="31" y="50" width="7" height="6" fill="#C97254" />
-              <rect x="30" y="45" width="4" height="4" fill="#5F9663" />
-              <rect x="35" y="44" width="4" height="5" fill="#73AD77" />
-              <!-- Килимок -->
-              <rect x="38" y="60" width="44" height="13" fill="#EFE0D1" />
-              <rect x="41" y="62" width="38" height="9" fill="#FFF8F0" />
-              <rect x="56" y="65" width="8" height="3" fill="#C7B8EA" />
-              <!-- Чібі-персонаж -->
-              <rect x="55" y="42" width="10" height="8" fill="#6E473B" />
+              <rect x="55" y="42" width="10" height="8" fill="#4E251A" />
               <rect x="56" y="41" width="8" height="6" fill="#FAD7C3" />
-              <rect x="56" y="40" width="8" height="2" fill="#6E473B" />
-              <rect x="57" y="44" width="2" height="2" fill="#3D312E" />
-              <rect x="61" y="44" width="2" height="2" fill="#3D312E" />
-              <rect x="57" y="44" width="1" height="1" fill="#FFFFFF" />
-              <rect x="61" y="44" width="1" height="1" fill="#FFFFFF" />
-              <rect x="56" y="46" width="1" height="1" fill="#F49AA8" />
-              <rect x="63" y="46" width="1" height="1" fill="#F49AA8" />
-              <rect x="56" y="48" width="8" height="5" fill="#7EA87E" />
-              <rect x="56" y="53" width="8" height="3" fill="#7A5644" />
-              <rect x="57" y="56" width="2" height="3" fill="#FAD7C3" />
-              <rect x="61" y="56" width="2" height="3" fill="#FAD7C3" />
-              <!-- Рудий котик -->
-              <rect x="74" y="62" width="6" height="4" fill="#E8984E" />
-              <rect x="71" y="61" width="4" height="4" fill="#F2AA63" />
-              <rect x="80" y="63" width="3" height="1" fill="#E8984E" />
+              <rect x="56" y="48" width="8" height="5" fill="#5A3327" />
+              <rect x="56" y="53" width="8" height="6" fill="#6F94B8" />
             </svg>
 
             <canvas id="room-canvas" width="240" height="160"></canvas>
@@ -1143,10 +1203,31 @@
             </button>
 
             <div id="speech-bubble" class="speech-bubble hidden">Привіт! ✨</div>
-            <div class="room-caption"><span>👆 Натисни на героя, вікно або котика</span></div>
+            <div class="room-caption"><span>👆 Натисни на героя, вікно або улюбленців</span></div>
           </div>
 
-          <!-- Панель Колекції (Гардероб + Інтер'єр + Завантаження PNG) -->
+          <!-- ЗАТИШНА RPG-ПЛАШКА ДІАЛОГУ («Думки та підказки дня») -->
+          <div id="rpg-dialogue-card" class="rpg-dialogue-card">
+            <div class="rpg-dialogue-top">
+              <div class="speaker-pills" id="speaker-pills">
+                <button type="button" class="speaker-pill active" data-speaker="hero">🧑 Герой</button>
+                <button type="button" class="speaker-pill" data-speaker="cat">🐱 Котик</button>
+                <button type="button" class="speaker-pill" data-speaker="dog">🐶 Цуцик</button>
+                <button type="button" class="speaker-pill" data-speaker="dragon">🐉 Дракон</button>
+              </div>
+              <button type="button" id="btn-next-quote" class="btn btn-xs btn-soft">💬 Інша фраза</button>
+            </div>
+
+            <div class="rpg-dialogue-body">
+              <div id="rpg-avatar-badge" class="rpg-avatar-badge">🧑</div>
+              <div class="rpg-text-wrap">
+                <div id="rpg-speaker-name" class="rpg-speaker-name">Мандрівник Лісу • Думки дня</div>
+                <p id="rpg-quote" class="rpg-quote">Сьогодні чудовий день для маленьких кроків і теплого чаю!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Панель Колекції (Гардероб + Кастомізація кімнати + PNG) -->
           <div id="collection-area" class="collection-area hidden">
             <div class="sprite-upload-card">
               <div class="sprite-upload-meta">
@@ -1162,10 +1243,19 @@
               </div>
             </div>
 
-            <div class="sub-heading">Одяг, зачіски та аксесуари</div>
-            <div id="col-clothes-grid" class="items-mini-grid"></div>
+            <div class="sub-heading">Зачіски</div>
+            <div id="col-hair-grid" class="items-mini-grid"></div>
 
-            <div class="sub-heading">Предмети інтер'єру та улюбленці</div>
+            <div class="sub-heading">Головні убори та навушники</div>
+            <div id="col-hat-grid" class="items-mini-grid"></div>
+
+            <div class="sub-heading">Одяг</div>
+            <div id="col-outfit-grid" class="items-mini-grid"></div>
+
+            <div class="sub-heading">Шпалери, паркет та штори</div>
+            <div id="col-roomstyle-grid" class="items-mini-grid"></div>
+
+            <div class="sub-heading">Меблі, декор та улюбленці</div>
             <div id="col-decor-grid" class="items-mini-grid"></div>
           </div>
         </section>
@@ -1203,15 +1293,18 @@
           <section id="view-shop" class="card hidden">
             <div class="card-top">
               <h2 class="card-title">🛍️ Крамничка</h2>
-              <span class="badge badge-gold">Баланс: <span id="shop-coins">60</span> 🪙</span>
+              <span class="badge badge-gold">Баланс: <span id="shop-coins">80</span> 🪙</span>
             </div>
 
             <div class="filter-strip" id="shop-filter-bar">
               <button type="button" class="chip active" data-scat="all">Усе</button>
               <button type="button" class="chip" data-scat="hair">Зачіски</button>
-              <button type="button" class="chip" data-scat="hat">Головні убори</button>
+              <button type="button" class="chip" data-scat="hat">Аксесуари</button>
               <button type="button" class="chip" data-scat="outfit">Одяг</button>
-              <button type="button" class="chip" data-scat="decor">Інтер'єр</button>
+              <button type="button" class="chip" data-scat="wallpaper">Шпалери</button>
+              <button type="button" class="chip" data-scat="floor">Паркет</button>
+              <button type="button" class="chip" data-scat="curtain">Штори</button>
+              <button type="button" class="chip" data-scat="decor">Меблі й улюбленці</button>
             </div>
 
             <div id="shop-list" class="shop-list"></div>
@@ -1228,23 +1321,23 @@
             <div class="mood-bar" id="mood-bar">
               <button type="button" class="mood-option active" data-mood="joyful">
                 <span class="mood-face">😊</span>
-                <span>Чудово</span>
+                <span class="mood-label">Чудово</span>
               </button>
               <button type="button" class="mood-option" data-mood="calm">
                 <span class="mood-face">🌿</span>
-                <span>Спокійно</span>
+                <span class="mood-label">Спокійно</span>
               </button>
               <button type="button" class="mood-option" data-mood="thoughtful">
                 <span class="mood-face">🌙</span>
-                <span>Задумливо</span>
+                <span class="mood-label">Задумливо</span>
               </button>
               <button type="button" class="mood-option" data-mood="tired">
                 <span class="mood-face">😴</span>
-                <span>Втомлено</span>
+                <span class="mood-label">Втомлено</span>
               </button>
-              <button type="button" class="mood-option" data-mood="inspired">
-                <span class="mood-face">✨</span>
-                <span>Натхненно</span>
+              <button type="button" class="mood-option" data-mood="sad">
+                <span class="mood-face">🌧️</span>
+                <span class="mood-label">Сумно</span>
               </button>
             </div>
 
@@ -1286,7 +1379,7 @@
   </div>
 
   <!-- =======================================================================
-       МОДАЛЬНІ ВІКНА (СТАРТУЮТЬ ПРИХОВАНИМИ)
+       МОДАЛЬНІ ВІКНА
        ======================================================================= -->
   <div id="modal-name" class="modal-backdrop hidden">
     <div class="modal-dialog">
@@ -1352,8 +1445,8 @@
       'use strict';
 
       // 1. БЕЗПЕЧНЕ ЗБЕРЕЖЕННЯ (localStorage + IN-MEMORY FALLBACK)
-      const STATE_KEY = 'cozy_life_rpg_mobile_v3';
-      const SPRITE_KEY = 'cozy_life_rpg_mobile_sprite_v3';
+      const STATE_KEY = 'cozy_life_rpg_v4';
+      const SPRITE_KEY = 'cozy_life_rpg_sprite_v4';
       const memStore = {};
 
       function readStorage(key) {
@@ -1375,29 +1468,65 @@
         } catch (err) {}
       }
 
-      // 2. КАТАЛОГ ПРЕДМЕТІВ ТА КОНСТАНТИ
+      // 2. РОЗШИРЕНИЙ КАТАЛОГ ПРЕДМЕТІВ ТА КАСТОМІЗАЦІЇ
       const CATALOG = [
-        { id: 'hair_chestnut', category: 'hair', name: 'Каштанове Каре', desc: 'Тепле каштанове волосся з чубчиком.', price: 0, starter: true },
-        { id: 'hair_honey', category: 'hair', name: 'Медові Локони', desc: 'Довге золотисто-сонячне волосся.', price: 45, starter: false },
-        { id: 'hair_berry', category: 'hair', name: 'Ягідні Пучки', desc: 'Ніжно-рожеві пучки з боків.', price: 55, starter: false },
-        { id: 'hair_mint', category: 'hair', name: 'Лісовий Мох', desc: 'Казкове м’ятне каре.', price: 60, starter: false },
+        // --- ЗАЧІСКИ (slot: 'hair') ---
+        { id: 'hair_chestnut_part', category: 'hair', name: 'Каштановий Проділ', desc: 'Густе темне волосся з прямим проділом до плечей.', price: 0, starter: true },
+        { id: 'hair_golden_bob', category: 'hair', name: 'Золотисте Каре', desc: 'Світло-золотисте рване каре зі сонячними відблисками.', price: 45, starter: false },
+        { id: 'hair_rose_waves', category: 'hair', name: 'Довгі Трояндові Хвилі', desc: 'Ніжні пастельно-рожеві локони нижче плечей.', price: 65, starter: false },
+        { id: 'hair_chestnut_buns', category: 'hair', name: 'Каштанові Пучки', desc: 'Два милі пучки з боків та м’який чубчик.', price: 55, starter: false },
+        { id: 'hair_lavender_braid', category: 'hair', name: 'Лавандова Коса', desc: 'Казкова довга коса з пастельно-бузковим відтінком.', price: 70, starter: false },
+        { id: 'hair_mint_bob', category: 'hair', name: 'М’ятне Каре', desc: 'Свіже лісове каре кольору молодого моху.', price: 60, starter: false },
 
-        { id: 'hat_pin', category: 'hat', name: 'Золота Шпилька', desc: 'Акуратна шпилька у волоссі.', price: 0, starter: true },
-        { id: 'hat_headphones', category: 'hat', name: 'Білі Навушники', desc: 'Студійні навушники для затишної музики.', price: 50, starter: false },
-        { id: 'hat_cat_ears', category: 'hat', name: 'Котячі Вушка', desc: 'М’які вушка з рожевою серединкою.', price: 55, starter: false },
-        { id: 'hat_mushroom', category: 'hat', name: 'Капелюшок Мухомора', desc: 'Червоно-кремовий лісовий капелюшок.', price: 65, starter: false },
-        { id: 'hat_flowers', category: 'hat', name: 'Квітковий Вінок', desc: 'Віночок із ромашок та трояндочок.', price: 55, starter: false },
+        // --- ГОЛОВНІ УБОРИ ТА АКСЕСУАРИ (slot: 'hat') ---
+        { id: 'hat_headphones_white', category: 'hat', name: 'Білі Навушники', desc: 'Затишні білосніжні студійні навушники.', price: 0, starter: true },
+        { id: 'hat_none', category: 'hat', name: 'Без головного убору', desc: 'Відкрита зачіска з легким природним об’ємом.', price: 0, starter: true },
+        { id: 'hat_cat_ears', category: 'hat', name: 'Пухнасті Котячі Вушка', desc: 'М’які вушка з рожевою серединкою.', price: 60, starter: false },
+        { id: 'hat_wizard_lavender', category: 'hat', name: 'Капелюх Відьмочки Зірок', desc: 'Лавандовий гостроверхий капелюх із золотою пряжкою.', price: 75, starter: false },
+        { id: 'hat_flower_crown', category: 'hat', name: 'Віночок із Польових Квітів', desc: 'Ніжний вінок із ромашок та трояндочок.', price: 55, starter: false },
+        { id: 'hat_artist_beret', category: 'hat', name: 'Берет Художника', desc: 'М’який вишневий берет для творчих вечорів.', price: 60, starter: false },
+        { id: 'hat_ribbon_bow', category: 'hat', name: 'Бантик із Стрічкою', desc: 'Великий кремово-рожевий бант на маківці.', price: 50, starter: false },
+        { id: 'hat_mushroom_cap', category: 'hat', name: 'Шапочка-Грибочок', desc: 'Казковий коралово-червоний капелюшок мухоморчика з білими цятками.', price: 65, starter: false },
 
-        { id: 'outfit_sage', category: 'outfit', name: 'Светр Шавлії', desc: 'М’ятний светрик із білим комірцем.', price: 0, starter: true },
-        { id: 'outfit_rose', category: 'outfit', name: 'Сукня Троянди', desc: 'Рожева сукня з мереживним фартушком.', price: 60, starter: false },
-        { id: 'outfit_overalls', category: 'outfit', name: 'Комбінезон Садівника', desc: 'Синій денім із білою футболкою.', price: 70, starter: false },
-        { id: 'outfit_star_cloak', category: 'outfit', name: 'Мантія Сутінків', desc: 'Оксамитова мантія із золотою вишивкою.', price: 90, starter: false },
+        // --- ОДЯГ (slot: 'outfit') ---
+        { id: 'outfit_henley_flare', category: 'outfit', name: 'Шоколадний Лонгслів і Кльош', desc: 'Темно-шоколадний лонгслів та блакитні джинси-кльош.', price: 0, starter: true },
+        { id: 'outfit_denim_overalls', category: 'outfit', name: 'Денімовий Комбінезон', desc: 'Синій комбінезон поверх білої футболки.', price: 55, starter: false },
+        { id: 'outfit_sage_sweater', category: 'outfit', name: 'Затишний Светр Шавлії', desc: 'М’ятний светр із білим комірцем та спідничкою.', price: 50, starter: false },
+        { id: 'outfit_rose_dress', category: 'outfit', name: 'Сукня Пилової Троянди', desc: 'Рожева сукня з білим мереживним фартушком.', price: 65, starter: false },
+        { id: 'outfit_star_mage', category: 'outfit', name: 'Мантія Зоряного Мага', desc: 'Оксамитова мантія із золотою вишивкою.', price: 90, starter: false },
+        { id: 'outfit_peach_hoodie', category: 'outfit', name: 'Персикове Оверсайз Худі', desc: 'М’яке тепле худі з капюшоном і вільними штанами.', price: 60, starter: false },
+        { id: 'outfit_lace_collar', category: 'outfit', name: 'Сукня з Мереживним Комірцем', desc: 'Вінтажна темно-синя сукня з ажурним коміром.', price: 75, starter: false },
+        { id: 'outfit_berry_cardigan', category: 'outfit', name: 'В’язаний Кардиган із Ягодами', desc: 'Кремовий кардиган із ягідними ґудзиками.', price: 70, starter: false },
 
-        { id: 'decor_rug', category: 'decor', name: 'В’язаний Килимок', desc: 'Кремовий килимок із лавандовим узором.', price: 0, starter: true },
-        { id: 'decor_plant', category: 'decor', name: 'Кімнатна Монстера', desc: 'Пишна рослина в теракотовому горщику.', price: 0, starter: true },
-        { id: 'decor_cat', category: 'decor', name: 'Рудий Котик', desc: 'Муркотик, що спить і ворушить хвостом.', price: 75, starter: false },
-        { id: 'decor_bookshelf', category: 'decor', name: 'Книжкова Шафа', desc: 'Полиці з казками та живою свічкою.', price: 70, starter: false },
-        { id: 'decor_desk', category: 'decor', name: 'Письмовий Стіл', desc: 'Стіл творця з лампою та скетчбуком.', price: 85, starter: false }
+        // --- ШПАЛЕРИ (slot: 'wallpaper') ---
+        { id: 'wall_cream', category: 'wallpaper', name: 'Кремові Класичні', desc: 'Теплі пастельно-рожеві та кремові шпалери.', price: 0, starter: true },
+        { id: 'wall_lavender', category: 'wallpaper', name: 'Ніжно-Лавандові', desc: 'М’які бузкові стіни з легким візерунком.', price: 45, starter: false },
+        { id: 'wall_sage', category: 'wallpaper', name: 'Шавлієвий Ліс', desc: 'Заспокійливий відтінок ранкового лісу.', price: 50, starter: false },
+        { id: 'wall_peach', category: 'wallpaper', name: 'Персиковий Захід', desc: 'Тепле персикове сяйво для затишку.', price: 50, starter: false },
+        { id: 'wall_starry', category: 'wallpaper', name: 'Зоряне Небо', desc: 'Глибокі сутінкові стіни із золотими зірочками.', price: 65, starter: false },
+
+        // --- ПАРКЕТ (slot: 'floor') ---
+        { id: 'floor_oak', category: 'floor', name: 'Теплий Дуб', desc: 'Класичні дерев’яні дошки медово-дубового кольору.', price: 0, starter: true },
+        { id: 'floor_birch', category: 'floor', name: 'Світла Береза', desc: 'Світлий скандинавський паркет.', price: 40, starter: false },
+        { id: 'floor_walnut', category: 'floor', name: 'Медовий Горіх', desc: 'Насичений темний горіх для казкової бібліотеки.', price: 50, starter: false },
+        { id: 'floor_maple', category: 'floor', name: 'Пастельний Клен', desc: 'Ніжний рожево-кленовий відтінок дощок.', price: 45, starter: false },
+
+        // --- ШТОРИ (slot: 'curtain') ---
+        { id: 'curtain_lavender', category: 'curtain', name: 'Лавандові Штори', desc: 'Пастельно-бузкові штори із золотими підхватами.', price: 0, starter: true },
+        { id: 'curtain_cream', category: 'curtain', name: 'Вершкові Мереживні', desc: 'Легкі напівпрозорі штори з мереживним краєм.', price: 40, starter: false },
+        { id: 'curtain_rose', category: 'curtain', name: 'Пудрово-Рожеві', desc: 'Ніжні рожеві портьєри для сонячних ранків.', price: 45, starter: false },
+        { id: 'curtain_emerald', category: 'curtain', name: 'Смарагдові Оксамитові', desc: 'Щільні лісові штори з вишивкою.', price: 55, starter: false },
+        { id: 'curtain_sunny', category: 'curtain', name: 'Сонячно-Жовті', desc: 'Теплі медово-жовті штори, що дарують настрій.', price: 45, starter: false },
+
+        // --- МЕБЛІ, ДЕКОР ТА УЛЮБЛЕНЦІ (category: 'decor') ---
+        { id: 'decor_cat', category: 'decor', name: 'Рудий Котик', desc: 'Пухнастий муркотик, що ворушить хвостом на килимку.', price: 0, starter: true },
+        { id: 'decor_puppy', category: 'decor', name: 'Милий Цуцик', desc: 'Веселе цуценя, що виляє хвостиком і гавкає!', price: 75, starter: false },
+        { id: 'decor_dragon', category: 'decor', name: 'Крихітний Дракон', desc: 'Легендарний смарагдово-золотий дракончик із крильцями та теплими іскорками.', price: 380, starter: false },
+        { id: 'decor_bookshelf', category: 'decor', name: 'Книжкова Шафа', desc: 'Полиці з кольоровими книгами та живою свічкою.', price: 0, starter: true },
+        { id: 'decor_plant', category: 'decor', name: 'Вазончик Монстери', desc: 'Пишна зелена рослина в теракотовому горщику.', price: 0, starter: true },
+        { id: 'decor_desk', category: 'decor', name: 'Письмовий Стіл Творця', desc: 'Дерев’яний стіл із лампою та скетчбуком.', price: 75, starter: false },
+        { id: 'decor_garland', category: 'decor', name: 'Світлодіодна Гірлянда', desc: 'Теплі різнокольорові вогники під стелею.', price: 45, starter: false },
+        { id: 'decor_crystal', category: 'decor', name: 'Чарівний Кристал', desc: 'Сяючий аметистовий кристал на підставці.', price: 80, starter: false }
       ];
 
       const DIFF_REWARDS = {
@@ -1418,7 +1547,7 @@
         calm: { emoji: '🌿', label: 'Спокійно' },
         thoughtful: { emoji: '🌙', label: 'Задумливо' },
         tired: { emoji: '😴', label: 'Втомлено' },
-        inspired: { emoji: '✨', label: 'Натхненно' }
+        sad: { emoji: '🌧️', label: 'Сумно' }
       };
 
       function getDefaultState() {
@@ -1426,16 +1555,21 @@
           name: 'Мандрівник Лісу',
           level: 1,
           exp: 0,
-          coins: 60,
+          coins: 80,
           sky: 'day',
           mood: 'joyful',
+          speaker: 'hero',
+          quoteIdx: 0,
           owned: CATALOG.filter(i => i.starter).map(i => i.id),
           equipped: {
-            hair: 'hair_chestnut',
-            hat: 'hat_pin',
-            outfit: 'outfit_sage'
+            hair: 'hair_chestnut_part',
+            hat: 'hat_headphones_white',
+            outfit: 'outfit_henley_flare',
+            wallpaper: 'wall_cream',
+            floor: 'floor_oak',
+            curtain: 'curtain_lavender'
           },
-          activeDecor: ['decor_rug', 'decor_plant', 'decor_bookshelf', 'decor_cat'],
+          activeDecor: ['decor_cat', 'decor_bookshelf', 'decor_plant', 'decor_garland'],
           quests: [
             { id: 'q1', title: 'Випити склянку чистої води', freq: 'daily', diff: 'easy', completed: false },
             { id: 'q2', title: '15 хвилин читання або малювання', freq: 'daily', diff: 'medium', completed: false },
@@ -1460,9 +1594,12 @@
         try {
           const parsed = JSON.parse(saved);
           const base = getDefaultState();
+          // Міграція старого настрою 'inspired' у 'sad' або 'joyful' за потреби
+          const validMood = MOODS[parsed.mood] ? parsed.mood : 'joyful';
           return {
             ...base,
             ...parsed,
+            mood: validMood,
             equipped: { ...base.equipped, ...(parsed.equipped || {}) },
             owned: Array.isArray(parsed.owned) ? parsed.owned : base.owned,
             activeDecor: Array.isArray(parsed.activeDecor) ? parsed.activeDecor : base.activeDecor,
@@ -1483,6 +1620,8 @@
       let userSpriteImg = null;
       let userSpriteName = '';
       let speechTimeout = null;
+      let petAnimTimer = 0;
+      let dragonAnimTimer = 0;
 
       function persist() {
         writeStorage(STATE_KEY, JSON.stringify(state));
@@ -1514,7 +1653,7 @@
         bubble.textContent = msg;
         bubble.classList.remove('hidden');
         if (speechTimeout) clearTimeout(speechTimeout);
-        speechTimeout = setTimeout(() => bubble.classList.add('hidden'), 2500);
+        speechTimeout = setTimeout(() => bubble.classList.add('hidden'), 2600);
       }
 
       function grantRewards(exp, coins, prefix) {
@@ -1531,6 +1670,7 @@
         persist();
         renderHud();
         renderShop();
+        renderDialogue();
         notify(`${prefix ? prefix + ' ' : ''}+${exp} EXP • +${coins} 🪙`);
 
         if (leveled) {
@@ -1540,7 +1680,132 @@
         }
       }
 
-      // 3. НАВІГАЦІЯ ТА МОДАЛЬНІ ВІКНА
+      // 3. ДИНАМІЧНІ RPG-ФРАЗИ ПЕРСОНАЖА, КОТИКА ТА ЦУЦИКА
+      function buildDialogueLines(speaker) {
+        const isDay = state.sky === 'day';
+        const doneCount = state.quests.filter(q => q.completed).length;
+        const totalCount = state.quests.length;
+        const openQuests = state.quests.filter(q => !q.completed);
+        const latestEntry = state.journal[0];
+        const currentMood = state.mood;
+
+        if (speaker === 'cat') {
+          const catLines = [
+            isDay
+              ? 'Мур-мяу! Сонячний зайчик на підлозі такий теплий... Потягнися трохи й зроби ковток води.'
+              : 'Мрр... За вікном зірочки. Час приглушити світло й відпочити лапками.',
+            doneCount > 0
+              ? `Мур-р-р! Ти вже закрив квестів: ${doneCount} із ${totalCount}. Заслуговуєш на смаколик!`
+              : 'Мяу? Може, зробимо один маленький квест разом, а потім подрімаємо на килимку?',
+            currentMood === 'sad'
+              ? 'Мур-мяу... Я притулюся до твоїх ніг і помуркочу. Навіть хмарні дні минають.'
+              : currentMood === 'tired'
+                ? 'Мрр-мяу, згорнися клубочком, як я. Тобі не обов’язково встигнути все за один вечір.'
+                : 'Псс, натисни на мене в кімнаті — я замуркочу ще голосніше!'
+          ];
+          if (latestEntry && latestEntry.text) {
+            const snippet = latestEntry.text.length > 44 ? latestEntry.text.slice(0, 44) + '…' : latestEntry.text;
+            catLines.push(`Мур! Я підгледів твій запис у щоденнику: «${snippet}». Ти молодець, що ділишся думками.`);
+          }
+          return catLines;
+        }
+
+        if (speaker === 'dog') {
+          const dogLines = [
+            'Гав-гав! Хвостик уже крутиться пропелером! Який квест виконаємо першим?',
+            isDay
+              ? 'Ура, сонечко за вікном! Може, вийдемо на 10 хвилин подихати свіжим повітрям?'
+              : 'Гав тихесенько... Вечірній патруль кімнати завершено, можна затишно вмощуватися!',
+            currentMood === 'sad'
+              ? 'Вушка догори! Я приніс тобі уявний м’ячик і купу обіймів, щоб стало тепліше на душі.'
+              : doneCount === totalCount && totalCount > 0
+                ? 'ГАВ! Усі квести виконано на 100%! Ми справжня команда супергероїв!'
+                : 'Тицьни на мене в кімнаті — я зрадію і вильну хвостиком!'
+          ];
+          if (!state.activeDecor.includes('decor_puppy')) {
+            dogLines.unshift('Гав! Я вже чекаю тебе у Крамничці — запроси мене в кімнату, щоб ми гралися разом!');
+          }
+          return dogLines;
+        }
+
+        if (speaker === 'dragon') {
+          const dragonLines = [
+            'Фр-р-р ✨ Мої крильця трохи поблискують — я охороняю твій спокій та всі золоті монети!',
+            isDay
+              ? 'Сонячні промені гріють мою смарагдову луску. Який легендарний подвиг звершимо сьогодні?'
+              : 'У сутінках мої маленькі іскорки світяться, мов затишний ліхтарик біля ліжка.',
+            doneCount > 0
+              ? `Р-р-мяк! Уже виконано квестів: ${doneCount}. Ти справжній приборкувач великих цілей!`
+              : 'Навіть наймогутніший дракон починав із маленького кроку. Обери один легкий квест!',
+            currentMood === 'sad'
+              ? 'Пш-ш... Я дмухну теплим золотим вогником, щоб зігріти тобі долоньки та настрій.'
+              : 'Натисни на мене в кімнаті — я змахну крильцями і пущу чарівну іскорку!'
+          ];
+          if (!state.activeDecor.includes('decor_dragon')) {
+            dragonLines.unshift('✨ Я рідкісний Крихітний Дракон із Крамнички (380 🪙)! Збирай монети — і я оселюся у твоїй кімнаті!');
+          }
+          return dragonLines;
+        }
+
+        // Мовець: 'hero'
+        const heroLines = [
+          isDay
+            ? 'Ранкове світло у вікні надихає! Навіть один завершений квест робить день особливим.'
+            : 'Тихий вечір у нашій кімнаті... Ідеальний час записати кілька думок у щоденник.',
+          openQuests.length > 0
+            ? `На дошці чекає «${openQuests[0].title}». Почнемо з нього у спокійному темпі?`
+            : 'Усі квести на сьогодні закриті! Можна зазирнути в Крамничку за новим декором.',
+          currentMood === 'sad'
+            ? 'Бувають сумні дні, і це нормально. Будь до себе лагідним — завари теплий чай і перепочинь.'
+            : currentMood === 'tired'
+              ? 'Відчувається втома? Зроби паузу без провини, кімната завжди збереже твій затишок.'
+              : currentMood === 'thoughtful'
+                ? 'Задумливий настрій пасує тихим роздумам. Може, занотуємо ідеї в щоденник?'
+                : 'З кожним виконаним завданням наша кімната стає все казковішою!'
+        ];
+
+        if (latestEntry && latestEntry.text) {
+          const snippet = latestEntry.text.length > 46 ? latestEntry.text.slice(0, 46) + '…' : latestEntry.text;
+          heroLines.push(`Пам’ятаю твою останню нотатку: «${snippet}». Дякую, що фіксуєш ці моменти.`);
+        }
+        return heroLines;
+      }
+
+      function renderDialogue() {
+        const speaker = state.speaker || 'hero';
+        const lines = buildDialogueLines(speaker);
+        const idx = Math.abs(state.quoteIdx || 0) % lines.length;
+
+        document.querySelectorAll('.speaker-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.speaker === speaker);
+        });
+
+        const avatarEl = document.getElementById('rpg-avatar-badge');
+        const nameEl = document.getElementById('rpg-speaker-name');
+        const quoteEl = document.getElementById('rpg-quote');
+
+        if (speaker === 'cat') {
+          avatarEl.textContent = '🐱';
+          avatarEl.style.background = '#F7D488';
+          nameEl.textContent = 'Рудий Котик • Муркотіння';
+        } else if (speaker === 'dog') {
+          avatarEl.textContent = '🐶';
+          avatarEl.style.background = '#A8D5BA';
+          nameEl.textContent = 'Милий Цуцик • Підказка';
+        } else if (speaker === 'dragon') {
+          avatarEl.textContent = '🐉';
+          avatarEl.style.background = '#F4B8C4';
+          nameEl.textContent = 'Крихітний Дракон • Легенда Оселі';
+        } else {
+          avatarEl.textContent = '🧑';
+          avatarEl.style.background = '#C7B8EA';
+          nameEl.textContent = `${state.name} • Думки дня`;
+        }
+
+        quoteEl.textContent = lines[idx];
+      }
+
+      // 4. НАВІГАЦІЯ ТА МОДАЛЬНІ ВІКНА
       function openModal(id) {
         const el = document.getElementById(id);
         if (el) el.classList.remove('hidden');
@@ -1594,7 +1859,7 @@
         if (mode === 'collection') renderCollection();
       }
 
-      // 4. РЕНДЕР ІНТЕРФЕЙСУ
+      // 5. РЕНДЕР ІНТЕРФЕЙСУ
       function renderHud() {
         document.getElementById('hud-name').textContent = state.name;
         document.getElementById('hud-level').textContent = `РІВ. ${state.level}`;
@@ -1686,12 +1951,6 @@
       }
 
       function renderCollection() {
-        const clothesBox = document.getElementById('col-clothes-grid');
-        const decorBox = document.getElementById('col-decor-grid');
-
-        const clothes = CATALOG.filter(i => i.category !== 'decor' && state.owned.includes(i.id));
-        const decor = CATALOG.filter(i => i.category === 'decor' && state.owned.includes(i.id));
-
         const makeCard = (item) => {
           const eq = isEquipped(item);
           return `
@@ -1705,8 +1964,12 @@
           `;
         };
 
-        clothesBox.innerHTML = clothes.map(makeCard).join('');
-        decorBox.innerHTML = decor.map(makeCard).join('');
+        const ownedItems = CATALOG.filter(i => state.owned.includes(i.id));
+        document.getElementById('col-hair-grid').innerHTML = ownedItems.filter(i => i.category === 'hair').map(makeCard).join('');
+        document.getElementById('col-hat-grid').innerHTML = ownedItems.filter(i => i.category === 'hat').map(makeCard).join('');
+        document.getElementById('col-outfit-grid').innerHTML = ownedItems.filter(i => i.category === 'outfit').map(makeCard).join('');
+        document.getElementById('col-roomstyle-grid').innerHTML = ownedItems.filter(i => ['wallpaper', 'floor', 'curtain'].includes(i.category)).map(makeCard).join('');
+        document.getElementById('col-decor-grid').innerHTML = ownedItems.filter(i => i.category === 'decor').map(makeCard).join('');
 
         const statusEl = document.getElementById('sprite-status');
         const clearBtn = document.getElementById('btn-clear-sprite');
@@ -1746,7 +2009,7 @@
         }).join('');
       }
 
-      // 5. ЗАВАНТАЖЕННЯ ВЛАСНОГО PNG-СПРАЙТА
+      // 6. ЗАВАНТАЖЕННЯ ВЛАСНОГО PNG-СПРАЙТА
       function restoreCustomSprite() {
         const raw = readStorage(SPRITE_KEY);
         if (!raw) return;
@@ -1785,7 +2048,7 @@
         reader.readAsDataURL(file);
       }
 
-      // 6. ПІКСЕЛЬНИЙ CANVAS-РЕНДЕРИНГ (240x160 КІМНАТА, 32x48 ПЕРСОНАЖ)
+      // 7. ПІКСЕЛЬНИЙ CANVAS-РЕНДЕРИНГ (240x160 КІМНАТА, 32x48 ПЕРСОНАЖ)
       function rect(ctx, x, y, w, h, color) {
         ctx.fillStyle = color;
         ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
@@ -1793,12 +2056,46 @@
 
       function hairColors(id) {
         const map = {
-          hair_chestnut: { base: '#6E473B', shadow: '#4B2E26', shine: '#9A6B5C' },
-          hair_honey: { base: '#E3B354', shadow: '#BA8930', shine: '#FFE29C' },
-          hair_berry: { base: '#DE8FA2', shadow: '#B36679', shine: '#FACAD6' },
-          hair_mint: { base: '#68A685', shadow: '#467A5F', shine: '#9CD4B6' }
+          hair_chestnut_part: { base: '#4E251A', shadow: '#33160F', shine: '#7A4232' },
+          hair_golden_bob: { base: '#E8B858', shadow: '#C28E32', shine: '#FFE59E' },
+          hair_rose_waves: { base: '#E394A7', shadow: '#B8697C', shine: '#FFC7D5' },
+          hair_chestnut_buns: { base: '#6E473B', shadow: '#4B2E26', shine: '#9A6B5C' },
+          hair_lavender_braid: { base: '#9B84CF', shadow: '#725CA6', shine: '#CBB9F2' },
+          hair_mint_bob: { base: '#66A684', shadow: '#45785D', shine: '#9CD6B7' }
         };
-        return map[id] || map.hair_chestnut;
+        return map[id] || map.hair_chestnut_part;
+      }
+
+      function wallpaperPalette(id) {
+        const map = {
+          wall_cream: { wall: '#F7EAEB', dot: '#E8D2D5', wainscot: '#DFC1A3', trim: '#8C6249', stars: false },
+          wall_lavender: { wall: '#EFE9FA', dot: '#DDD2F2', wainscot: '#D6C8EB', trim: '#685499', stars: false },
+          wall_sage: { wall: '#E7F3EC', dot: '#D1E6D9', wainscot: '#C5DEC9', trim: '#4E8A67', stars: false },
+          wall_peach: { wall: '#FCECE3', dot: '#F2D6C7', wainscot: '#EBC8B2', trim: '#A66B4E', stars: false },
+          wall_starry: { wall: '#322D54', dot: '#474073', wainscot: '#494270', trim: '#F7D488', stars: true }
+        };
+        return map[id] || map.wall_cream;
+      }
+
+      function floorPalette(id) {
+        const map = {
+          floor_oak: { base: '#BC8B67', line: '#8F6344', shine: '#CFA07C' },
+          floor_birch: { base: '#E6CFAF', line: '#BFA482', shine: '#F5E3C8' },
+          floor_walnut: { base: '#7A523B', line: '#543524', shine: '#94674D' },
+          floor_maple: { base: '#D9A796', line: '#AD7B6B', shine: '#EBC0B2' }
+        };
+        return map[id] || map.floor_oak;
+      }
+
+      function curtainPalette(id) {
+        const map = {
+          curtain_lavender: { main: '#C7B8EA', shade: '#A492CF', tie: '#F7D488', lace: false },
+          curtain_cream: { main: '#FFF8EE', shade: '#E6D8C5', tie: '#D99B84', lace: true },
+          curtain_rose: { main: '#F4B8C4', shade: '#D68E9D', tie: '#FFF8EE', lace: false },
+          curtain_emerald: { main: '#5B9674', shade: '#3E6E52', tie: '#F7D488', lace: false },
+          curtain_sunny: { main: '#F7D488', shade: '#D9B15F', tie: '#FFFDF9', lace: false }
+        };
+        return map[id] || map.curtain_lavender;
       }
 
       function drawCharacter(ctx, x, y, tick, breathY) {
@@ -1808,7 +2105,8 @@
           return;
         }
 
-        const hc = hairColors(state.equipped.hair);
+        const hair = state.equipped.hair;
+        const hc = hairColors(hair);
         const hat = state.equipped.hat;
         const outfit = state.equipped.outfit;
         const by = y + breathY;
@@ -1819,17 +2117,22 @@
         // Задній шар волосся
         rect(ctx, x + 6, by + 10, 20, 17, hc.shadow);
         rect(ctx, x + 7, by + 11, 18, 15, hc.base);
-        if (state.equipped.hair === 'hair_honey') {
-          rect(ctx, x + 5, by + 14, 3, 13, hc.base);
-          rect(ctx, x + 24, by + 14, 3, 13, hc.base);
-        } else if (state.equipped.hair === 'hair_berry') {
+
+        if (hair === 'hair_rose_waves' || hair === 'hair_lavender_braid') {
+          rect(ctx, x + 5, by + 14, 3, 14, hc.base);
+          rect(ctx, x + 24, by + 14, 3, 14, hc.base);
+          if (hair === 'hair_lavender_braid') {
+            rect(ctx, x + 23, by + 26, 3, 6, hc.base);
+            rect(ctx, x + 23, by + 29, 3, 1, '#F7D488');
+          }
+        } else if (hair === 'hair_chestnut_buns') {
           rect(ctx, x + 3, by + 5, 6, 6, hc.shadow);
           rect(ctx, x + 4, by + 6, 4, 4, hc.base);
           rect(ctx, x + 23, by + 5, 6, 6, hc.shadow);
           rect(ctx, x + 24, by + 6, 4, 4, hc.base);
         }
 
-        // Ніжки, шкарпетки та черевики
+        // Ніжки, шкарпетки та взуття
         rect(ctx, x + 10, y + 36, 4, 5, '#FAD7C3');
         rect(ctx, x + 18, y + 36, 4, 5, '#FAD7C3');
         rect(ctx, x + 10, y + 40, 4, 2, '#FFFDF9');
@@ -1837,8 +2140,38 @@
         rect(ctx, x + 9, y + 42, 5, 3, '#5C3D2E');
         rect(ctx, x + 18, y + 42, 5, 3, '#5C3D2E');
 
-        // Одяг
-        if (outfit === 'outfit_sage') {
+        // Одяг (8 деталізованих варіантів)
+        if (outfit === 'outfit_henley_flare') {
+          // Шоколадний лонгслів і джинси-кльош
+          rect(ctx, x + 9, by + 22, 14, 9, '#5A3327');
+          rect(ctx, x + 15, by + 22, 2, 5, '#3B1F17');
+          rect(ctx, x + 15, by + 24, 1, 1, '#FAD7C3');
+          rect(ctx, x + 6, by + 23, 3, 8, '#5A3327');
+          rect(ctx, x + 23, by + 23, 3, 8, '#5A3327');
+          rect(ctx, x + 6, by + 31, 3, 2, '#FAD7C3');
+          rect(ctx, x + 23, by + 31, 3, 2, '#FAD7C3');
+          // Джинси кльош
+          rect(ctx, x + 9, by + 31, 14, 4, '#6F94B8');
+          rect(ctx, x + 8, by + 35, 6, 8, '#6F94B8');
+          rect(ctx, x + 18, by + 35, 6, 8, '#6F94B8');
+          rect(ctx, x + 7, by + 40, 7, 3, '#587B9E');
+          rect(ctx, x + 18, by + 40, 7, 3, '#587B9E');
+          rect(ctx, x + 8, by + 43, 6, 2, '#F4F7FA');
+          rect(ctx, x + 18, by + 43, 6, 2, '#F4F7FA');
+        } else if (outfit === 'outfit_denim_overalls') {
+          rect(ctx, x + 9, by + 22, 14, 8, '#FFF8EE');
+          rect(ctx, x + 10, by + 26, 12, 11, '#587EA8');
+          rect(ctx, x + 10, by + 36, 5, 5, '#47698F');
+          rect(ctx, x + 17, by + 36, 5, 5, '#47698F');
+          rect(ctx, x + 11, by + 22, 2, 5, '#587EA8');
+          rect(ctx, x + 19, by + 22, 2, 5, '#587EA8');
+          rect(ctx, x + 11, by + 26, 1, 1, '#F7D488');
+          rect(ctx, x + 20, by + 26, 1, 1, '#F7D488');
+          rect(ctx, x + 6, by + 23, 3, 6, '#FFF8EE');
+          rect(ctx, x + 23, by + 23, 3, 6, '#FFF8EE');
+          rect(ctx, x + 6, by + 29, 3, 2, '#FAD7C3');
+          rect(ctx, x + 23, by + 29, 3, 2, '#FAD7C3');
+        } else if (outfit === 'outfit_sage_sweater') {
           rect(ctx, x + 8, by + 31, 16, 6, '#7A5644');
           rect(ctx, x + 9, by + 22, 14, 9, '#7EA87E');
           rect(ctx, x + 11, by + 22, 4, 2, '#FFFDF9');
@@ -1847,7 +2180,7 @@
           rect(ctx, x + 23, by + 23, 3, 7, '#6B946B');
           rect(ctx, x + 6, by + 30, 3, 2, '#FAD7C3');
           rect(ctx, x + 23, by + 30, 3, 2, '#FAD7C3');
-        } else if (outfit === 'outfit_rose') {
+        } else if (outfit === 'outfit_rose_dress') {
           rect(ctx, x + 7, by + 29, 18, 8, '#D98695');
           rect(ctx, x + 7, by + 36, 18, 1, '#FFF5F7');
           rect(ctx, x + 9, by + 22, 14, 8, '#E396A4');
@@ -1855,26 +2188,38 @@
           rect(ctx, x + 14, by + 27, 4, 2, '#BD5F73');
           rect(ctx, x + 6, by + 23, 3, 6, '#FAD7C3');
           rect(ctx, x + 23, by + 23, 3, 6, '#FAD7C3');
-        } else if (outfit === 'outfit_overalls') {
-          rect(ctx, x + 9, by + 22, 14, 8, '#FFF8EE');
-          rect(ctx, x + 10, by + 26, 12, 10, '#6E8EB8');
-          rect(ctx, x + 10, by + 35, 5, 2, '#58769E');
-          rect(ctx, x + 17, by + 35, 5, 2, '#58769E');
-          rect(ctx, x + 11, by + 22, 2, 5, '#6E8EB8');
-          rect(ctx, x + 19, by + 22, 2, 5, '#6E8EB8');
-          rect(ctx, x + 11, by + 26, 1, 1, '#F7D488');
-          rect(ctx, x + 20, by + 26, 1, 1, '#F7D488');
-          rect(ctx, x + 6, by + 23, 3, 6, '#FFF8EE');
-          rect(ctx, x + 23, by + 23, 3, 6, '#FFF8EE');
-          rect(ctx, x + 6, by + 29, 3, 2, '#FAD7C3');
-          rect(ctx, x + 23, by + 29, 3, 2, '#FAD7C3');
-        } else if (outfit === 'outfit_star_cloak') {
+        } else if (outfit === 'outfit_star_mage') {
           rect(ctx, x + 7, by + 22, 18, 15, '#4B4478');
           rect(ctx, x + 7, by + 36, 18, 1, '#F7D488');
           rect(ctx, x + 12, by + 23, 8, 13, '#766BA8');
           rect(ctx, x + 15, by + 24, 2, 2, '#FFE07D');
           rect(ctx, x + 5, by + 23, 3, 8, '#4B4478');
           rect(ctx, x + 24, by + 23, 3, 8, '#4B4478');
+        } else if (outfit === 'outfit_peach_hoodie') {
+          rect(ctx, x + 8, by + 22, 16, 10, '#F2A98A');
+          rect(ctx, x + 12, by + 27, 8, 4, '#DF8F6E');
+          rect(ctx, x + 9, by + 32, 14, 7, '#6E675F');
+          rect(ctx, x + 5, by + 23, 3, 8, '#F2A98A');
+          rect(ctx, x + 24, by + 23, 3, 8, '#F2A98A');
+          rect(ctx, x + 6, by + 31, 2, 2, '#FAD7C3');
+          rect(ctx, x + 24, by + 31, 2, 2, '#FAD7C3');
+        } else if (outfit === 'outfit_lace_collar') {
+          rect(ctx, x + 7, by + 29, 18, 8, '#3B486B');
+          rect(ctx, x + 9, by + 22, 14, 8, '#4A5982');
+          rect(ctx, x + 10, by + 22, 12, 3, '#FFFDF9');
+          rect(ctx, x + 15, by + 24, 2, 2, '#F49AA8');
+          rect(ctx, x + 6, by + 23, 3, 7, '#4A5982');
+          rect(ctx, x + 23, by + 23, 3, 7, '#4A5982');
+          rect(ctx, x + 6, by + 30, 3, 2, '#FAD7C3');
+          rect(ctx, x + 23, by + 30, 3, 2, '#FAD7C3');
+        } else if (outfit === 'outfit_berry_cardigan') {
+          rect(ctx, x + 8, by + 31, 16, 6, '#9E5868');
+          rect(ctx, x + 8, by + 22, 16, 10, '#F7EFE1');
+          rect(ctx, x + 13, by + 22, 6, 9, '#F4B8C4');
+          rect(ctx, x + 15, by + 24, 2, 1, '#BD5F73');
+          rect(ctx, x + 15, by + 27, 2, 1, '#BD5F73');
+          rect(ctx, x + 5, by + 23, 3, 8, '#F7EFE1');
+          rect(ctx, x + 24, by + 23, 3, 8, '#F7EFE1');
         }
 
         // Шия та обличчя
@@ -1902,10 +2247,12 @@
         rect(ctx, x + 21, by + 16, 2, 2, '#F49AA8');
 
         // Усмішка під настрій
-        if (state.mood === 'tired' || state.mood === 'thoughtful') {
+        if (state.mood === 'sad') {
+          rect(ctx, x + 15, by + 17, 2, 1, '#C97A7E');
+          rect(ctx, x + 14, by + 18, 1, 1, '#C97A7E');
+          rect(ctx, x + 17, by + 18, 1, 1, '#C97A7E');
+        } else if (state.mood === 'tired' || state.mood === 'thoughtful') {
           rect(ctx, x + 15, by + 18, 2, 1, '#C97A7E');
-        } else if (state.mood === 'inspired') {
-          rect(ctx, x + 14, by + 17, 4, 2, '#D97B84');
         } else {
           rect(ctx, x + 14, by + 17, 1, 1, '#C97A7E');
           rect(ctx, x + 15, by + 18, 2, 1, '#C97A7E');
@@ -1918,14 +2265,19 @@
         rect(ctx, x + 10, by + 7, 12, 1, hc.shine);
         rect(ctx, x + 8, by + 9, 2, 9, hc.base);
         rect(ctx, x + 22, by + 9, 2, 9, hc.base);
-        rect(ctx, x + 10, by + 9, 3, 2, hc.base);
-        rect(ctx, x + 14, by + 9, 4, 1, hc.base);
-        rect(ctx, x + 19, by + 9, 3, 2, hc.base);
+        if (hair === 'hair_chestnut_part') {
+          // Центральний проділ
+          rect(ctx, x + 15, by + 6, 2, 2, '#FAD7C3');
+          rect(ctx, x + 10, by + 9, 3, 2, hc.base);
+          rect(ctx, x + 19, by + 9, 3, 2, hc.base);
+        } else {
+          rect(ctx, x + 10, by + 9, 3, 2, hc.base);
+          rect(ctx, x + 14, by + 9, 4, 1, hc.base);
+          rect(ctx, x + 19, by + 9, 3, 2, hc.base);
+        }
 
-        // Головні убори / навушники
-        if (hat === 'hat_pin') {
-          rect(ctx, x + 20, by + 9, 2, 1, '#F7D488');
-        } else if (hat === 'hat_headphones') {
+        // Головні убори та аксесуари (7 варіантів)
+        if (hat === 'hat_headphones_white') {
           rect(ctx, x + 7, by + 4, 18, 2, '#F4F7FA');
           rect(ctx, x + 6, by + 6, 2, 6, '#DCE3EC');
           rect(ctx, x + 24, by + 6, 2, 6, '#DCE3EC');
@@ -1936,18 +2288,35 @@
           rect(ctx, x + 9, by + 3, 3, 3, '#F49AA8');
           rect(ctx, x + 19, by + 2, 5, 5, '#5C4438');
           rect(ctx, x + 20, by + 3, 3, 3, '#F49AA8');
-        } else if (hat === 'hat_mushroom') {
-          rect(ctx, x + 7, by + 6, 18, 2, '#FFF8EE');
-          rect(ctx, x + 5, by + 4, 22, 3, '#D96B6B');
-          rect(ctx, x + 8, by + 1, 16, 3, '#D96B6B');
-          rect(ctx, x + 8, by + 3, 3, 2, '#FFFDF9');
-          rect(ctx, x + 15, by + 1, 3, 2, '#FFFDF9');
-          rect(ctx, x + 21, by + 4, 3, 2, '#FFFDF9');
-        } else if (hat === 'hat_flowers') {
+        } else if (hat === 'hat_wizard_lavender') {
+          rect(ctx, x + 5, by + 6, 22, 2, '#7E65B0');
+          rect(ctx, x + 9, by + 3, 14, 3, '#8E74B8');
+          rect(ctx, x + 12, by + 0, 8, 3, '#8E74B8');
+          rect(ctx, x + 14, by + 5, 4, 1, '#F7D488');
+        } else if (hat === 'hat_flower_crown') {
           rect(ctx, x + 8, by + 5, 16, 2, '#6BA36E');
           rect(ctx, x + 9, by + 4, 3, 2, '#FFFFFF');
           rect(ctx, x + 15, by + 4, 3, 2, '#F49AA8');
           rect(ctx, x + 20, by + 4, 3, 2, '#FFE07D');
+        } else if (hat === 'hat_artist_beret') {
+          rect(ctx, x + 8, by + 3, 17, 4, '#B84A5E');
+          rect(ctx, x + 10, by + 2, 13, 2, '#CC5A6F');
+          rect(ctx, x + 15, by + 1, 2, 1, '#7A2E3C');
+        } else if (hat === 'hat_ribbon_bow') {
+          rect(ctx, x + 10, by + 3, 5, 4, '#F49AA8');
+          rect(ctx, x + 17, by + 3, 5, 4, '#F49AA8');
+          rect(ctx, x + 15, by + 4, 2, 2, '#FFFDF9');
+        } else if (hat === 'hat_mushroom_cap') {
+          // Кремовий обідок шапочки
+          rect(ctx, x + 7, by + 6, 18, 2, '#FFF5E4');
+          // Коралово-червона шапка грибочка
+          rect(ctx, x + 6, by + 3, 20, 3, '#E05A5A');
+          rect(ctx, x + 8, by + 1, 16, 2, '#EB6B6B');
+          rect(ctx, x + 11, by + 0, 10, 1, '#F28282');
+          // Білі цятки мухоморчика
+          rect(ctx, x + 9, by + 4, 2, 2, '#FFFDF9');
+          rect(ctx, x + 15, by + 2, 2, 2, '#FFFDF9');
+          rect(ctx, x + 21, by + 4, 2, 2, '#FFFDF9');
         }
       }
 
@@ -1959,34 +2328,47 @@
         const W = 240;
         const H = 160;
 
+        const wp = wallpaperPalette(state.equipped.wallpaper);
+        const fl = floorPalette(state.equipped.floor);
+        const cu = curtainPalette(state.equipped.curtain);
+
         // Стіна та шпалери
-        rect(ctx, 0, 0, W, 108, '#F7EAEB');
+        rect(ctx, 0, 0, W, 108, wp.wall);
         for (let wy = 16; wy < 76; wy += 16) {
           for (let wx = 12; wx < W; wx += 20) {
-            rect(ctx, wx, wy, 2, 2, '#EDD8DA');
+            rect(ctx, wx, wy, 2, 2, wp.dot);
           }
         }
-        rect(ctx, 0, 0, W, 5, '#7A5038');
-        rect(ctx, 0, 80, W, 28, '#DFC1A3');
-        rect(ctx, 0, 79, W, 2, '#8C6249');
-        rect(ctx, 0, 106, W, 3, '#9E6F52');
-
-        // Гірлянда під стелею
-        rect(ctx, 10, 8, W - 20, 1, '#5C4742');
-        const bulbCols = ['#FFE07D', '#F4B8C4', '#A8D5BA', '#C7B8EA'];
-        for (let bx = 18; bx < W - 18; bx += 22) {
-          const drop = (bx % 44 === 18) ? 1 : 2;
-          rect(ctx, bx, 8 + drop, 2, 3, bulbCols[(bx / 22 | 0) % bulbCols.length]);
+        if (wp.stars) {
+          rect(ctx, 24, 18, 2, 2, '#FFE07D');
+          rect(ctx, 68, 26, 2, 2, '#FFFDF9');
+          rect(ctx, 178, 20, 2, 2, '#FFE07D');
+          rect(ctx, 212, 34, 2, 2, '#C7B8EA');
         }
 
-        // Підлога
-        rect(ctx, 0, 109, W, 51, '#BC8B67');
+        rect(ctx, 0, 0, W, 5, '#7A5038');
+        rect(ctx, 0, 80, W, 28, wp.wainscot);
+        rect(ctx, 0, 79, W, 2, wp.trim);
+        rect(ctx, 0, 106, W, 3, '#9E6F52');
+
+        // Світлодіодна гірлянда під стелею
+        if (state.activeDecor.includes('decor_garland')) {
+          rect(ctx, 10, 8, W - 20, 1, '#5C4742');
+          const bulbCols = ['#FFE07D', '#F4B8C4', '#A8D5BA', '#C7B8EA'];
+          for (let bx = 18; bx < W - 18; bx += 22) {
+            const drop = (bx % 44 === 18) ? 1 : 2;
+            rect(ctx, bx, 8 + drop, 2, 3, bulbCols[(bx / 22 | 0) % bulbCols.length]);
+          }
+        }
+
+        // Паркет / підлога
+        rect(ctx, 0, 109, W, 51, fl.base);
         [109, 121, 133, 145].forEach((py, idx) => {
-          rect(ctx, 0, py, W, 1, '#8F6344');
-          rect(ctx, 0, py + 1, W, 1, '#CFA07C');
+          rect(ctx, 0, py, W, 1, fl.line);
+          rect(ctx, 0, py + 1, W, 1, fl.shine);
           const off = (idx % 2) * 24;
           for (let fx = 16 + off; fx < W; fx += 48) {
-            rect(ctx, fx, py, 1, 12, '#8F6344');
+            rect(ctx, fx, py, 1, 12, fl.line);
           }
         });
 
@@ -2012,16 +2394,25 @@
           rect(ctx, wx, wy + 36, ww, 14, '#364A54');
         }
 
-        // Рама та штори
+        // Рама та обрані штори
         rect(ctx, wx + 27, wy, 2, wh, '#8C6249');
         rect(ctx, wx, wy + 24, ww, 2, '#8C6249');
         rect(ctx, wx - 4, wy + wh + 1, ww + 8, 4, '#A67758');
-        rect(ctx, wx - 8, wy - 3, 9, wh + 9, '#C7B8EA');
-        rect(ctx, wx + ww - 1, wy - 3, 9, wh + 9, '#C7B8EA');
-        rect(ctx, wx - 9, wy + 28, 10, 2, '#F7D488');
-        rect(ctx, wx + ww - 1, wy + 28, 10, 2, '#F7D488');
 
-        // Меблі та декор
+        rect(ctx, wx - 8, wy - 3, 9, wh + 9, cu.main);
+        rect(ctx, wx - 2, wy - 3, 2, wh + 9, cu.shade);
+        rect(ctx, wx + ww - 1, wy - 3, 9, wh + 9, cu.main);
+        rect(ctx, wx + ww - 1, wy - 3, 2, wh + 9, cu.shade);
+        if (cu.lace) {
+          for (let ly = wy; ly < wy + wh + 4; ly += 4) {
+            rect(ctx, wx - 1, ly, 1, 2, '#D9C2AD');
+            rect(ctx, wx + ww, ly, 1, 2, '#D9C2AD');
+          }
+        }
+        rect(ctx, wx - 9, wy + 28, 10, 2, cu.tie);
+        rect(ctx, wx + ww - 1, wy + 28, 10, 2, cu.tie);
+
+        // Книжкова шафа
         if (state.activeDecor.includes('decor_bookshelf')) {
           const bx = 14, by = 38;
           rect(ctx, bx - 1, by - 1, 38, 70, '#5C4742');
@@ -2032,10 +2423,11 @@
           for (let i = 0; i < 6; i++) rect(ctx, bx + 4 + i * 5, by + 8, 4, 14, cols[i % cols.length]);
           for (let i = 0; i < 4; i++) rect(ctx, bx + 4 + i * 5, by + 30, 4, 14, cols[(i + 2) % cols.length]);
           rect(ctx, bx + 27, by + 36, 3, 8, '#FFFDF9');
-          const fl = Math.floor(tick / 10) % 2;
-          rect(ctx, bx + 28, by + 32 - fl, 2, 4, '#FFAE42');
+          const flicker = Math.floor(tick / 10) % 2;
+          rect(ctx, bx + 28, by + 32 - flicker, 2, 4, '#FFAE42');
         }
 
+        // Письмовий стіл творця
         if (state.activeDecor.includes('decor_desk')) {
           const dx = 172, dy = 82;
           rect(ctx, dx, dy + 10, 52, 4, '#8C6249');
@@ -2047,15 +2439,23 @@
           rect(ctx, dx + 12, dy + 7, 14, 3, '#FFFDF9');
         }
 
-        if (state.activeDecor.includes('decor_rug')) {
-          const rx = 74, ry = 120, rw = 94, rh = 26;
-          rect(ctx, rx + 6, ry, rw - 12, rh, '#EFE0D1');
-          rect(ctx, rx, ry + 4, rw, rh - 8, '#EFE0D1');
-          rect(ctx, rx + 8, ry + 2, rw - 16, rh - 4, '#D9C2AD');
-          rect(ctx, rx + 10, ry + 4, rw - 20, rh - 8, '#FFF8F0');
-          rect(ctx, rx + 40, ry + 11, 14, 4, '#C7B8EA');
+        // Чарівний кристал
+        if (state.activeDecor.includes('decor_crystal')) {
+          const crx = 186, cry = 114;
+          const glow = Math.floor(tick / 16) % 2;
+          rect(ctx, crx, cry + 12, 12, 4, '#6E4A36');
+          rect(ctx, crx + 3, cry + 3 - glow, 6, 9, '#A78BFA');
+          rect(ctx, crx + 4, cry + 1 - glow, 4, 2, '#DDD6FE');
+          rect(ctx, crx + 4, cry + 4 - glow, 2, 4, '#FFFFFF');
         }
 
+        // Базовий затишний килимок під героєм
+        rect(ctx, 74, 120, 94, 26, '#EFE0D1');
+        rect(ctx, 82, 122, 78, 22, '#D9C2AD');
+        rect(ctx, 84, 124, 74, 18, '#FFF8F0');
+        rect(ctx, 114, 131, 14, 4, '#C7B8EA');
+
+        // Вазончик монстери
         if (state.activeDecor.includes('decor_plant')) {
           const px0 = 60, py0 = 88;
           const sway = Math.floor(tick / 26) % 2 === 0 ? 0 : 1;
@@ -2072,10 +2472,10 @@
         const breath = (phase === 1 || phase === 2) ? 1 : (phase === 3 ? 2 : 0);
         drawCharacter(ctx, 104, 74, tick, breath);
 
-        // Котик
+        // Улюбленець 1: Рудий Котик (праворуч на килимку)
         if (state.activeDecor.includes('decor_cat')) {
           const cx = 148, cy = 122;
-          const wag = Math.floor(tick / 18) % 2;
+          const wag = Math.floor(tick / 16) % 2;
           rect(ctx, cx - 2, cy + 9, 18, 2, 'rgba(61, 49, 46, 0.22)');
           rect(ctx, cx, cy + 2, 12, 7, '#E8984E');
           rect(ctx, cx - 5, cy, 8, 8, '#F2AA63');
@@ -2087,6 +2487,70 @@
           rect(ctx, cx + 12, cy + 5, 5, 2, '#E8984E');
           rect(ctx, cx + 16, cy + 4 - wag, 2, 2, '#FFF2E2');
         }
+
+        // Улюбленець 2: Милий Цуцик (ліворуч біля килимка)
+        if (state.activeDecor.includes('decor_puppy')) {
+          const dx = 76, dy = 118;
+          const tailWag = Math.floor(tick / 9) % 2;
+          const hop = petAnimTimer > 0 ? (Math.floor(tick / 4) % 2) * -2 : 0;
+          if (petAnimTimer > 0) petAnimTimer--;
+
+          // Тінь
+          rect(ctx, dx - 2, dy + 13, 18, 2, 'rgba(61, 49, 46, 0.24)');
+          // Хвостик, що швидко виляє
+          rect(ctx, dx - 4, dy + 6 + hop, 4, 2, '#C78A56');
+          rect(ctx, dx - 5, dy + 4 - tailWag + hop, 2, 3, '#FFF8EE');
+          // Тіло та лапки
+          rect(ctx, dx, dy + 5 + hop, 11, 7, '#D99E6A');
+          rect(ctx, dx + 2, dy + 11 + hop, 2, 3, '#FFF8EE');
+          rect(ctx, dx + 8, dy + 11 + hop, 2, 3, '#FFF8EE');
+          // Нашийник
+          rect(ctx, dx + 8, dy + 5 + hop, 3, 2, '#F49AA8');
+          // Голова та висячі вушка
+          rect(ctx, dx + 7, dy - 1 + hop, 9, 8, '#E6AE7C');
+          rect(ctx, dx + 6, dy + 1 + hop, 2, 5, '#8C5832');
+          rect(ctx, dx + 15, dy + 1 + hop, 2, 5, '#8C5832');
+          // Мордочка, очі й носик
+          rect(ctx, dx + 11, dy + 4 + hop, 5, 3, '#FFF8EE');
+          rect(ctx, dx + 10, dy + 2 + hop, 2, 2, '#3D312E');
+          rect(ctx, dx + 14, dy + 2 + hop, 2, 2, '#3D312E');
+          rect(ctx, dx + 13, dy + 4 + hop, 2, 1, '#3D312E');
+        }
+
+        // Улюбленець 3: Крихітний Дракон (праворуч на підлозі/килимку з крильцями й іскорками)
+        if (state.activeDecor.includes('decor_dragon')) {
+          const drx = 188, dry = 123;
+          const flap = Math.floor(tick / 10) % 2;
+          const floatY = dragonAnimTimer > 0 ? -3 : (Math.floor(tick / 18) % 2);
+          if (dragonAnimTimer > 0) dragonAnimTimer--;
+
+          // Тінь на підлозі
+          rect(ctx, drx + 2, dry + 18, 18, 2, 'rgba(61, 49, 46, 0.25)');
+          // Смарагдовий хвостик із золотим кінчиком
+          rect(ctx, drx + 17, dry + 12 + floatY, 6, 3, '#4E9A74');
+          rect(ctx, drx + 22, dry + 10 + floatY, 3, 3, '#F7D488');
+          // Крильця з помахом
+          rect(ctx, drx + 11, dry + 2 - flap + floatY, 6, 5, '#A8D5BA');
+          rect(ctx, drx + 12, dry + 1 - flap + floatY, 4, 2, '#FFE07D');
+          // Тіло та золоте черевце
+          rect(ctx, drx + 6, dry + 8 + floatY, 12, 8, '#5BB386');
+          rect(ctx, drx + 6, dry + 10 + floatY, 5, 5, '#FFE8A3');
+          // Лапки
+          rect(ctx, drx + 7, dry + 16 + floatY, 3, 2, '#4E9A74');
+          rect(ctx, drx + 14, dry + 16 + floatY, 3, 2, '#4E9A74');
+          // Голова, ріжки й очі
+          rect(ctx, drx + 3, dry + 1 + floatY, 10, 8, '#66C293');
+          rect(ctx, drx + 8, dry - 2 + floatY, 2, 3, '#F7D488');
+          rect(ctx, drx + 11, dry - 1 + floatY, 2, 2, '#F7D488');
+          rect(ctx, drx + 5, dry + 4 + floatY, 2, 2, '#3D312E');
+          rect(ctx, drx + 5, dry + 4 + floatY, 1, 1, '#FFFFFF');
+          // Теплий вогник / іскорки перед носиком
+          if (dragonAnimTimer > 0 || (tick % 60) < 16) {
+            const sparkShift = Math.floor(tick / 4) % 2;
+            rect(ctx, drx - 2 - sparkShift, dry + 5 + floatY, 3, 2, '#FF9E5E');
+            rect(ctx, drx - 5, dry + 4 - sparkShift + floatY, 2, 2, '#FFE07D');
+          }
+        }
       }
 
       function renderPortrait() {
@@ -2094,13 +2558,13 @@
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
         ctx.imageSmoothingEnabled = false;
-        ctx.clearRect(0, 0, 48, 48);
+        ctx.clearRect(0, 0, 56, 56);
 
         if (userSpriteImg) {
-          ctx.drawImage(userSpriteImg, 8, 1, 32, 46);
+          ctx.drawImage(userSpriteImg, 12, 3, 32, 48);
           return;
         }
-        drawCharacter(ctx, 8, 1, 0, 0);
+        drawCharacter(ctx, 12, 3, 0, 0);
       }
 
       function drawItemThumbnails() {
@@ -2114,10 +2578,9 @@
             const hc = hairColors(id);
             rect(ctx, 7, 8, 18, 15, hc.base);
             rect(ctx, 9, 10, 14, 2, hc.shine);
-          } else if (id === 'hat_pin') {
-            rect(ctx, 10, 14, 12, 4, '#F7D488');
-            rect(ctx, 14, 12, 4, 8, '#F7D488');
-          } else if (id === 'hat_headphones') {
+          } else if (id === 'hat_none') {
+            rect(ctx, 10, 14, 12, 4, '#C49A84');
+          } else if (id === 'hat_headphones_white') {
             rect(ctx, 8, 8, 16, 3, '#F4F7FA');
             rect(ctx, 6, 11, 3, 12, '#DCE3EC');
             rect(ctx, 23, 11, 3, 12, '#DCE3EC');
@@ -2128,65 +2591,129 @@
             rect(ctx, 8, 12, 3, 5, '#F49AA8');
             rect(ctx, 19, 10, 7, 9, '#5C4438');
             rect(ctx, 21, 12, 3, 5, '#F49AA8');
-          } else if (id === 'hat_mushroom') {
-            rect(ctx, 4, 14, 24, 6, '#D96B6B');
-            rect(ctx, 8, 8, 16, 6, '#D96B6B');
-            rect(ctx, 6, 20, 20, 2, '#FFF8EE');
-            rect(ctx, 10, 12, 3, 3, '#FFFDF9');
-            rect(ctx, 18, 13, 3, 3, '#FFFDF9');
-          } else if (id === 'hat_flowers') {
+          } else if (id === 'hat_wizard_lavender') {
+            rect(ctx, 4, 20, 24, 3, '#7E65B0');
+            rect(ctx, 9, 13, 14, 7, '#8E74B8');
+            rect(ctx, 13, 6, 6, 7, '#8E74B8');
+            rect(ctx, 14, 18, 4, 2, '#F7D488');
+          } else if (id === 'hat_flower_crown') {
             rect(ctx, 6, 14, 20, 4, '#6BA36E');
             rect(ctx, 8, 11, 4, 4, '#FFFFFF');
             rect(ctx, 14, 11, 4, 4, '#F49AA8');
             rect(ctx, 20, 11, 4, 4, '#FFE07D');
-          } else if (id === 'outfit_sage') {
+          } else if (id === 'hat_artist_beret') {
+            rect(ctx, 6, 12, 20, 7, '#B84A5E');
+            rect(ctx, 9, 9, 14, 3, '#CC5A6F');
+          } else if (id === 'hat_ribbon_bow') {
+            rect(ctx, 6, 11, 8, 8, '#F49AA8');
+            rect(ctx, 18, 11, 8, 8, '#F49AA8');
+            rect(ctx, 14, 13, 4, 4, '#FFFDF9');
+          } else if (id === 'hat_mushroom_cap') {
+            rect(ctx, 5, 19, 22, 3, '#FFF5E4');
+            rect(ctx, 4, 13, 24, 6, '#E05A5A');
+            rect(ctx, 7, 9, 18, 4, '#EB6B6B');
+            rect(ctx, 11, 7, 10, 2, '#F28282');
+            rect(ctx, 8, 15, 3, 3, '#FFFDF9');
+            rect(ctx, 15, 11, 3, 3, '#FFFDF9');
+            rect(ctx, 21, 15, 3, 3, '#FFFDF9');
+          } else if (id === 'outfit_henley_flare') {
+            rect(ctx, 8, 6, 16, 10, '#5A3327');
+            rect(ctx, 9, 16, 14, 10, '#6F94B8');
+          } else if (id === 'outfit_denim_overalls') {
+            rect(ctx, 8, 6, 16, 8, '#FFF8EE');
+            rect(ctx, 9, 10, 14, 16, '#587EA8');
+            rect(ctx, 10, 11, 2, 2, '#F7D488');
+            rect(ctx, 20, 11, 2, 2, '#F7D488');
+          } else if (id === 'outfit_sage_sweater') {
             rect(ctx, 8, 7, 16, 13, '#7EA87E');
             rect(ctx, 11, 7, 10, 3, '#FFFDF9');
             rect(ctx, 8, 20, 16, 6, '#7A5644');
-          } else if (id === 'outfit_rose') {
+          } else if (id === 'outfit_rose_dress') {
             rect(ctx, 7, 6, 18, 20, '#D98695');
             rect(ctx, 11, 9, 10, 16, '#FFFDF9');
-            rect(ctx, 13, 12, 6, 3, '#BD5F73');
-          } else if (id === 'outfit_overalls') {
-            rect(ctx, 8, 6, 16, 8, '#FFF8EE');
-            rect(ctx, 9, 10, 14, 16, '#6E8EB8');
-            rect(ctx, 10, 11, 2, 2, '#F7D488');
-            rect(ctx, 20, 11, 2, 2, '#F7D488');
-          } else if (id === 'outfit_star_cloak') {
+          } else if (id === 'outfit_star_mage') {
             rect(ctx, 6, 6, 20, 21, '#4B4478');
             rect(ctx, 6, 25, 20, 2, '#F7D488');
             rect(ctx, 14, 12, 4, 4, '#FFE07D');
-          } else if (id === 'decor_rug') {
-            rect(ctx, 4, 10, 24, 12, '#EFE0D1');
-            rect(ctx, 7, 12, 18, 8, '#FFF8F0');
-            rect(ctx, 13, 14, 6, 4, '#C7B8EA');
-          } else if (id === 'decor_plant') {
-            rect(ctx, 10, 18, 12, 10, '#C97254');
-            rect(ctx, 8, 8, 8, 10, '#5F9663');
-            rect(ctx, 16, 6, 9, 11, '#73AD77');
+          } else if (id === 'outfit_peach_hoodie') {
+            rect(ctx, 7, 7, 18, 13, '#F2A98A');
+            rect(ctx, 9, 20, 14, 6, '#6E675F');
+          } else if (id === 'outfit_lace_collar') {
+            rect(ctx, 7, 7, 18, 19, '#4A5982');
+            rect(ctx, 9, 7, 14, 4, '#FFFDF9');
+          } else if (id === 'outfit_berry_cardigan') {
+            rect(ctx, 7, 7, 18, 14, '#F7EFE1');
+            rect(ctx, 12, 7, 8, 14, '#F4B8C4');
+            rect(ctx, 8, 21, 16, 5, '#9E5868');
+          } else if (id.startsWith('wall_')) {
+            const wp = wallpaperPalette(id);
+            rect(ctx, 5, 5, 22, 15, wp.wall);
+            rect(ctx, 5, 20, 22, 7, wp.wainscot);
+            rect(ctx, 10, 10, 3, 3, wp.dot);
+            rect(ctx, 19, 13, 3, 3, wp.dot);
+          } else if (id.startsWith('floor_')) {
+            const fl = floorPalette(id);
+            rect(ctx, 5, 7, 22, 18, fl.base);
+            rect(ctx, 5, 13, 22, 1, fl.line);
+            rect(ctx, 5, 19, 22, 1, fl.line);
+          } else if (id.startsWith('curtain_')) {
+            const cu = curtainPalette(id);
+            rect(ctx, 6, 5, 8, 22, cu.main);
+            rect(ctx, 18, 5, 8, 22, cu.main);
+            rect(ctx, 6, 16, 8, 2, cu.tie);
+            rect(ctx, 18, 16, 8, 2, cu.tie);
           } else if (id === 'decor_cat') {
             rect(ctx, 8, 12, 16, 12, '#F2AA63');
             rect(ctx, 8, 8, 4, 4, '#E8984E');
             rect(ctx, 20, 8, 4, 4, '#E8984E');
             rect(ctx, 11, 16, 2, 2, '#3D312E');
             rect(ctx, 19, 16, 2, 2, '#3D312E');
-            rect(ctx, 15, 18, 2, 2, '#F49AA8');
+          } else if (id === 'decor_puppy') {
+            rect(ctx, 9, 10, 14, 13, '#E6AE7C');
+            rect(ctx, 6, 12, 3, 8, '#8C5832');
+            rect(ctx, 23, 12, 3, 8, '#8C5832');
+            rect(ctx, 12, 17, 8, 5, '#FFF8EE');
+            rect(ctx, 12, 14, 2, 2, '#3D312E');
+            rect(ctx, 18, 14, 2, 2, '#3D312E');
+            rect(ctx, 15, 18, 2, 2, '#3D312E');
+          } else if (id === 'decor_dragon') {
+            rect(ctx, 16, 8, 7, 6, '#A8D5BA');
+            rect(ctx, 17, 7, 5, 2, '#FFE07D');
+            rect(ctx, 8, 10, 13, 13, '#66C293');
+            rect(ctx, 9, 16, 6, 6, '#FFE8A3');
+            rect(ctx, 11, 6, 2, 4, '#F7D488');
+            rect(ctx, 16, 6, 2, 4, '#F7D488');
+            rect(ctx, 10, 12, 2, 2, '#3D312E');
+            rect(ctx, 4, 13, 3, 3, '#FF9E5E');
           } else if (id === 'decor_bookshelf') {
             rect(ctx, 7, 4, 18, 24, '#8C6249');
             rect(ctx, 9, 6, 14, 20, '#5E3D2B');
             rect(ctx, 9, 14, 14, 2, '#9E6F52');
             rect(ctx, 10, 8, 4, 6, '#F4B8C4');
             rect(ctx, 16, 8, 4, 6, '#A8D5BA');
+          } else if (id === 'decor_plant') {
+            rect(ctx, 10, 18, 12, 10, '#C97254');
+            rect(ctx, 8, 8, 8, 10, '#5F9663');
+            rect(ctx, 16, 6, 9, 11, '#73AD77');
           } else if (id === 'decor_desk') {
             rect(ctx, 4, 16, 24, 4, '#8C6249');
             rect(ctx, 6, 20, 3, 8, '#6E4A36');
             rect(ctx, 23, 20, 3, 8, '#6E4A36');
             rect(ctx, 19, 9, 6, 4, '#F4B8C4');
+          } else if (id === 'decor_garland') {
+            rect(ctx, 4, 12, 24, 2, '#5C4742');
+            rect(ctx, 8, 14, 3, 4, '#FFE07D');
+            rect(ctx, 15, 14, 3, 4, '#F4B8C4');
+            rect(ctx, 22, 14, 3, 4, '#A8D5BA');
+          } else if (id === 'decor_crystal') {
+            rect(ctx, 10, 22, 12, 4, '#6E4A36');
+            rect(ctx, 12, 9, 8, 13, '#A78BFA');
+            rect(ctx, 14, 7, 4, 3, '#DDD6FE');
           }
         });
       }
 
-      // 7. ОБРОБНИКИ ПОДІЙ
+      // 8. ОБРОБНИКИ ПОДІЙ
       function wireEvents() {
         document.getElementById('btn-edit-name').addEventListener('click', () => {
           const inp = document.getElementById('input-name');
@@ -2201,6 +2728,7 @@
             state.name = val.slice(0, 24);
             persist();
             renderHud();
+            renderDialogue();
             notify(`✨ Ім'я змінено на «${state.name}»`);
           }
           closeModal('modal-name');
@@ -2214,17 +2742,53 @@
           state.sky = state.sky === 'day' ? 'night' : 'day';
           persist();
           renderHud();
+          renderDialogue();
         });
 
+        // RPG-діалог: перемикання мовця та наступна фраза
+        document.getElementById('speaker-pills').addEventListener('click', (e) => {
+          const pill = e.target.closest('.speaker-pill');
+          if (!pill) return;
+          state.speaker = pill.dataset.speaker;
+          state.quoteIdx = 0;
+          persist();
+          renderDialogue();
+        });
+
+        document.getElementById('btn-next-quote').addEventListener('click', () => {
+          state.quoteIdx = (state.quoteIdx || 0) + 1;
+          persist();
+          renderDialogue();
+        });
+
+        // Інтерактивні кліки по кімнаті
         document.getElementById('room-canvas').addEventListener('click', (e) => {
           const r = e.currentTarget.getBoundingClientRect();
           const x = ((e.clientX - r.left) / r.width) * 240;
           const y = ((e.clientY - r.top) / r.height) * 160;
 
           if (state.activeDecor.includes('decor_cat') && x >= 140 && x <= 170 && y >= 114 && y <= 138) {
+            state.speaker = 'cat';
+            state.quoteIdx = (state.quoteIdx || 0) + 1;
+            renderDialogue();
             sayInRoom('🐱 Мур-мяу! Котик задоволено муркотить.');
+          } else if (state.activeDecor.includes('decor_puppy') && x >= 68 && x <= 98 && y >= 112 && y <= 138) {
+            petAnimTimer = 45;
+            state.speaker = 'dog';
+            state.quoteIdx = (state.quoteIdx || 0) + 1;
+            renderDialogue();
+            sayInRoom('🐶 Гав-гав! Цуцик радісно виляє хвостиком!');
+          } else if (state.activeDecor.includes('decor_dragon') && x >= 180 && x <= 218 && y >= 116 && y <= 146) {
+            dragonAnimTimer = 55;
+            state.speaker = 'dragon';
+            state.quoteIdx = (state.quoteIdx || 0) + 1;
+            renderDialogue();
+            sayInRoom('🐉 Фр-р ✨ Крихітний дракон пустив теплу золоту іскорку!');
           } else if (x >= 100 && x <= 140 && y >= 72 && y <= 125) {
             const m = MOODS[state.mood] || MOODS.joyful;
+            state.speaker = 'hero';
+            state.quoteIdx = (state.quoteIdx || 0) + 1;
+            renderDialogue();
             sayInRoom(`${m.emoji} ${state.name}: «Настрій: ${m.label.toLowerCase()}!»`);
           } else if (x >= 88 && x <= 152 && y >= 14 && y <= 68) {
             sayInRoom(state.sky === 'day' ? '☀️ Сонячний день за вікном!' : '🌙 Місячна ніч із зірочками.');
@@ -2287,6 +2851,7 @@
           });
           persist();
           renderQuests();
+          renderDialogue();
           closeModal('modal-quest');
           notify('📜 Квест додано!');
         });
@@ -2301,6 +2866,7 @@
           });
           persist();
           renderQuests();
+          renderDialogue();
           notify(cnt > 0 ? `🌅 Оновлено квестів: ${cnt}` : '🌅 Повторювані квести готові!');
         });
 
@@ -2326,6 +2892,7 @@
           state.mood = opt.dataset.mood;
           persist();
           renderJournal();
+          renderDialogue();
           const m = MOODS[state.mood] || MOODS.joyful;
           notify(`${m.emoji} Настрій: ${m.label}`);
         });
@@ -2350,6 +2917,7 @@
           area.value = '';
           persist();
           renderJournal();
+          renderDialogue();
           grantRewards(15, 10, '📖 Запис збережено!');
         });
 
@@ -2375,6 +2943,7 @@
             q.completed = !q.completed;
             persist();
             renderQuests();
+            renderDialogue();
             if (q.completed) {
               const rw = DIFF_REWARDS[q.diff] || DIFF_REWARDS.medium;
               grantRewards(rw.exp, rw.coins, '✨ Квест виконано!');
@@ -2383,6 +2952,7 @@
             state.quests = state.quests.filter(x => x.id !== id);
             persist();
             renderQuests();
+            renderDialogue();
           } else if (act === 'buy') {
             const item = CATALOG.find(x => x.id === id);
             if (!item || state.owned.includes(id) || state.coins < item.price) return;
@@ -2421,7 +2991,7 @@
         window.addEventListener('resize', syncResponsiveLayout);
       }
 
-      // 8. ЗАПУСК ЗАСТОСУНКУ ТА ПРИХОВУВАННЯ SVG-РЕЗЕРВУ ПІСЛЯ ІНІЦІАЛІЗАЦІЇ CANVAS
+      // 9. ЗАПУСК ЗАСТОСУНКУ
       let frameTick = 0;
       function loop() {
         frameTick++;
@@ -2433,13 +3003,13 @@
         restoreCustomSprite();
         wireEvents();
         renderHud();
+        renderDialogue();
         renderQuests();
         renderShop();
         renderJournal();
         syncResponsiveLayout();
         renderRoomFrame(0);
 
-        // Ховаємо статичний SVG-резерв, оскільки Canvas успішно запустився
         const roomSvg = document.getElementById('room-svg');
         const portSvg = document.getElementById('portrait-svg');
         if (roomSvg) roomSvg.classList.add('hidden');
