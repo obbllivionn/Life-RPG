@@ -428,6 +428,7 @@
       border-radius: 12px;
       overflow: hidden;
       background: #E8D9CA;
+      cursor: pointer;
     }
 
     .room-viewport svg,
@@ -1269,6 +1270,92 @@
       82% { opacity: 1; transform: translateY(-2px); }
       100% { opacity: 0; transform: translateY(-10px); }
     }
+
+    /* =========================================================================
+       8. СТИЛІ ДЛЯ МІНІ-ІГОР (ЗАТИШНА АЛХІМІЯ 2048 ТА ПАСТЕЛЬНИЙ СИНТЕЗАТОР)
+       ========================================================================= */
+    .alchemy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 8px;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .alchemy-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      font-weight: 800;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .alchemy-cell.empty {
+      background: rgba(120, 102, 96, 0.1);
+      border-style: dashed;
+      border-color: rgba(92, 71, 66, 0.25);
+    }
+
+    .alchemy-emoji {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .alchemy-val {
+      font-size: 10px;
+      font-weight: 900;
+      opacity: 0.85;
+    }
+
+    .dpad-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .piano-keys {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 3px;
+      height: 118px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      user-select: none;
+    }
+
+    .piano-key {
+      border: 1.5px solid var(--border);
+      border-radius: 6px 6px 9px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #3D312E;
+      box-shadow: 0 3px 0 var(--border);
+      transition: transform 0.06s ease, filter 0.1s ease;
+    }
+
+    .piano-key:active,
+    .piano-key.lit {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border);
+      filter: brightness(0.92);
+    }
   </style>
 </head>
 <body>
@@ -1688,6 +1775,55 @@
     </div>
   </div>
 
+  <!-- МОДАЛЬНЕ ВІКНО МІНІ-ГРИ 1: ЧАРІВНИЙ КАЗАНОК АЛХІМІЇ (2048) -->
+  <div id="modal-alchemy" class="modal-backdrop hidden">
+    <div class="modal-dialog" style="max-width:380px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <h3 class="modal-heading" id="malch-title">🧪 Чарівна Алхімія</h3>
+        <div style="display:flex; gap:5px;">
+          <span class="badge badge-gold"><span id="malch-score-lbl">Очки:</span> <span id="alch-score">0</span></span>
+          <span class="badge"><span id="malch-best-lbl">Рекорд:</span> <span id="alch-best">0</span></span>
+        </div>
+      </div>
+      <p id="malch-desc" style="margin:0; font-size:11.5px; font-weight:700; color:var(--ink-muted);">
+        Об'єднуй однакові інгредієнти свайпами або кнопками! За 128+ дається +5 🪙 раз на день.
+      </p>
+      <div id="alch-grid" class="alchemy-grid"></div>
+      <div class="dpad-row">
+        <button type="button" class="btn btn-sm btn-soft" data-alch-dir="left">◀</button>
+        <button type="button" class="btn btn-sm btn-soft" data-alch-dir="up">▲</button>
+        <button type="button" class="btn btn-sm btn-soft" data-alch-dir="down">▼</button>
+        <button type="button" class="btn btn-sm btn-soft" data-alch-dir="right">▶</button>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" id="btn-alch-restart" class="btn btn-sm btn-lavender">🔄 Нове зілля</button>
+        <button type="button" class="btn btn-sm btn-soft" data-close="modal-alchemy" id="malch-close">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНЕ ВІКНО МІНІ-ГРИ 2: ПАСТЕЛЬНИЙ СИНТЕЗАТОР -->
+  <div id="modal-synth" class="modal-backdrop hidden">
+    <div class="modal-dialog" style="max-width:400px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <h3 class="modal-heading" id="msynth-title">🎹 Пастельний Синтезатор</h3>
+        <select id="synth-wave" class="form-control" style="width:auto; min-height:30px; padding:2px 8px; font-size:12px;">
+          <option value="triangle" id="opt-wave-soft">🌸 Ніжний</option>
+          <option value="sine" id="opt-wave-bell">🔔 Дзвіночок</option>
+          <option value="square" id="opt-wave-8bit">👾 8-біт</option>
+        </select>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--bg-soft); padding:7px 9px; border-radius:10px; border:1.5px solid var(--border);">
+        <span id="synth-status" style="font-size:12px; font-weight:800;">Грай вільно або спробуй повторити мелодію ✨</span>
+        <button type="button" id="btn-synth-challenge" class="btn btn-xs btn-gold">🎵 Мелодія</button>
+      </div>
+      <div id="piano-keys" class="piano-keys"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm btn-soft" data-close="modal-synth" id="msynth-close">Закрити</button>
+      </div>
+    </div>
+  </div>
+
   <!-- =======================================================================
        ЛОГІКА ЗАСТОСУНКУ, 8-БІТНІ ЗВУКИ, ВОГНИК, ЗАПИСКА ТА МИЛИЙ ЧІБІ-РЕНДЕРЕР
        ======================================================================= -->
@@ -1758,8 +1894,8 @@
         }
       }
 
-      function playTone(freq, duration, type, volume, delay) {
-        if (!state || state.sound === false) return;
+      function playTone(freq, duration, type, volume, delay, force) {
+        if (!force && (!state || state.sound === false)) return;
         const ctx = ensureAudio();
         if (!ctx) return;
         try {
@@ -1825,7 +1961,7 @@
           tabCol: 'Колекція',
           skyDay: 'День',
           skyNight: 'Ніч',
-          roomCaption: '👆 Натисни на героя, ліхтарик, записку або улюбленців',
+          roomCaption: '👆 Натисни на героя, казанок, синтезатор чи улюбленців',
           hearthTitle: (days) => `Затишний вогник: ${days} дн.`,
           hearthSubBright: 'Палає яскраво! Сьогоднішня іскорка вже зібрана ✨',
           hearthSubWarm: 'Тліє тепло! Виконай 1 дію сьогодні, щоб розпалити яскравіше 🕯️',
@@ -1916,6 +2052,23 @@
           msecretRewardNew: 'Сьогоднішній подарунок: +15 🪙 • +10 EXP',
           msecretRewardSaved: 'Сьогоднішній подарунок уже отримано ✨',
           msecretOk: 'Дякую, обіймаю!',
+          malchTitle: '🧪 Чарівна Алхімія',
+          malchScore: 'Очки:',
+          malchBest: 'Рекорд:',
+          malchDesc: "Об'єднуй однакові інгредієнти свайпами або кнопками! За 128+ дається +5 🪙 раз на день.",
+          malchRestart: '🔄 Нове зілля',
+          malchClose: 'Закрити',
+          msynthTitle: '🎹 Пастельний Синтезатор',
+          waveSoft: '🌸 Ніжний',
+          waveBell: '🔔 Дзвіночок',
+          wave8bit: '👾 8-біт',
+          synthFree: 'Грай вільно або спробуй повторити мелодію ✨',
+          synthBtnChallenge: '🎵 Мелодія',
+          synthListen: 'Слухай ноти...',
+          synthYourTurn: (step, total) => `Повтори ноту (${step}/${total}) 🎶`,
+          synthOops: 'Ой, інша нотка! Спробуй ще раз або грай вільно ✨',
+          synthWin: '🎉 Чудова мелодія! +5 🪙',
+          synthClose: 'Закрити',
           freq: { daily: 'Щоденний', weekly: 'Щотижневий', monthly: 'Місячний', once: 'Разовий' },
           diff: { easy: 'Легкий', medium: 'Середній', hard: 'Складний' },
           moods: { joyful: 'Чудово', calm: 'Спокійно', thoughtful: 'Задумливо', tired: 'Втомлено', sad: 'Сумно' },
@@ -1941,7 +2094,9 @@
             langChanged: '🌍 Мову змінено на українську',
             soundChanged: (s) => `🎵 Звуки: ${s}`,
             hearthLit: '🔥 Затишний вогник розгорівся яскравіше!',
-            secretOpened: '💌 Секретна записка дня!'
+            secretOpened: '💌 Секретна записка дня!',
+            alchBonus: '🧪 Зілля мудрості зварено!',
+            synthBonus: '🎹 Мелодію зіграно бездоганно!'
           }
         },
         en: {
@@ -1955,7 +2110,7 @@
           tabCol: 'Collection',
           skyDay: 'Day',
           skyNight: 'Night',
-          roomCaption: '👆 Tap hero, lantern, note, or pets',
+          roomCaption: '👆 Tap hero, cauldron, synth, or pets',
           hearthTitle: (days) => `Cozy Hearth Flame: ${days}d`,
           hearthSubBright: 'Glowing brightly! Today’s spark is collected ✨',
           hearthSubWarm: 'Glowing softly! Complete 1 small action today to brighten it 🕯️',
@@ -2046,6 +2201,23 @@
           msecretRewardNew: 'Today’s gift: +15 🪙 • +10 EXP',
           msecretRewardSaved: 'Today’s gift already claimed ✨',
           msecretOk: 'Keep close to heart',
+          malchTitle: '🧪 Cozy Alchemy',
+          malchScore: 'Score:',
+          malchBest: 'Best:',
+          malchDesc: 'Merge matching ingredients via swipe or buttons! Reaching 128+ grants +5 🪙 once a day.',
+          malchRestart: '🔄 New Brew',
+          malchClose: 'Close',
+          msynthTitle: '🎹 Pastel Synthesizer',
+          waveSoft: '🌸 Soft',
+          waveBell: '🔔 Bell',
+          wave8bit: '👾 8-bit',
+          synthFree: 'Play freely or repeat a cozy melody ✨',
+          synthBtnChallenge: '🎵 Melody',
+          synthListen: 'Listen carefully...',
+          synthYourTurn: (step, total) => `Repeat note (${step}/${total}) 🎶`,
+          synthOops: 'Oops, different note! Try again or play freely ✨',
+          synthWin: '🎉 Lovely melody! +5 🪙',
+          synthClose: 'Close',
           freq: { daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly', once: 'One-time' },
           diff: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
           moods: { joyful: 'Great', calm: 'Calm', thoughtful: 'Pensive', tired: 'Tired', sad: 'Sad' },
@@ -2071,7 +2243,9 @@
             langChanged: '🌍 Language switched to English',
             soundChanged: (s) => `🎵 Sounds: ${s}`,
             hearthLit: '🔥 The cozy hearth flame shines brighter!',
-            secretOpened: '💌 Daily secret note opened!'
+            secretOpened: '💌 Daily secret note opened!',
+            alchBonus: '🧪 Wisdom potion brewed!',
+            synthBonus: '🎹 Melody played cleanly!'
           }
         }
       };
@@ -2098,10 +2272,15 @@
         return I18N[state.lang === 'en' ? 'en' : 'uk'];
       }
 
-      // 4. ПОВНИЙ КАТАЛОГ ПРЕДМЕТІВ (ЗБЕРЕЖЕНО ВСІ ПОПЕРЕДНІ ПРЕДМЕТИ, ШАПОЧКУ-ГРИБОЧОК, УЛЮБЛЕНЦІВ, КИЛИМИ Й КАРТИНИ)
+      // 4. ПОВНИЙ КАТАЛОГ ПРЕДМЕТІВ + КОРОТКІ СТРИЖКИ + 2 ІНТЕРАКТИВНІ ПРЕДМЕТИ-МІНІ-ІГРИ
       const CATALOG = [
         // --- ЗАЧІСКИ ---
         { id: 'hair_chestnut_part', category: 'hair', name: 'Каштановий Проділ', nameEn: 'Chestnut Parted Hair', desc: 'Густе темне волосся з прямим проділом до плечей.', descEn: 'Thick dark chestnut hair parted neatly to the shoulders.', price: 0, starter: true },
+        { id: 'hair_short_dark', category: 'hair', name: 'Коротка Темна Стрижка', nameEn: 'Short Dark Crop', desc: 'Охайна коротка стрижка глибокого кавового відтінку.', descEn: 'Neat short crop in a deep espresso-brown shade.', price: 75, starter: false },
+        { id: 'hair_short_wheat', category: 'hair', name: 'Коротка Пшенична Стрижка', nameEn: 'Short Wheat Crop', desc: 'Світла коротка стрижка теплого пшеничного відтінку.', descEn: 'Bright short crop in a warm sunlit wheat shade.', price: 85, starter: false },
+        { id: 'hair_short_copper', category: 'hair', name: 'Коротка Мідно-Руда Стрижка', nameEn: 'Short Copper Crop', desc: 'Виразна коротка стрижка осіннього мідно-рудого кольору.', descEn: 'Vibrant short crop in an autumn copper-ginger tone.', price: 90, starter: false },
+        { id: 'hair_short_silver', category: 'hair', name: 'Коротка Срібляста Стрижка', nameEn: 'Short Silver Crop', desc: 'Стильна коротка стрижка прохолодного попелясто-сріблястого відтінку.', descEn: 'Stylish short crop in a cool ash-silver hue.', price: 95, starter: false },
+        { id: 'hair_short_mint', category: 'hair', name: 'Коротка М’ятна Стрижка', nameEn: 'Short Mint Crop', desc: 'Свіжа коротка стрижка пастельного лісового м’ятного кольору.', descEn: 'Fresh short crop in a soft woodland mint shade.', price: 100, starter: false },
         { id: 'hair_golden_bob', category: 'hair', name: 'Золотисте Каре', nameEn: 'Golden Sunlit Bob', desc: 'Світло-золотисте рване каре зі сонячними відблисками.', descEn: 'Layered sunlit blonde bob with warm highlights.', price: 95, starter: false },
         { id: 'hair_rose_waves', category: 'hair', name: 'Довгі Трояндові Хвилі', nameEn: 'Long Rose Waves', desc: 'Ніжні пастельно-рожеві локони нижче плечей.', descEn: 'Soft pastel rose curls flowing past the shoulders.', price: 130, starter: false },
         { id: 'hair_chestnut_buns', category: 'hair', name: 'Каштанові Пучки', nameEn: 'Chestnut Space Buns', desc: 'Два милі пучки з боків та м’який чубчик.', descEn: 'Two cute side buns with soft wispy bangs.', price: 110, starter: false },
@@ -2162,10 +2341,12 @@
         { id: 'curtain_emerald', category: 'curtain', name: 'Смарагдові Оксамитові', nameEn: 'Emerald Velvet Drapes', desc: 'Щільні лісові штори з вишивкою.', descEn: 'Plush woodland emerald velvet curtains.', price: 120, starter: false },
         { id: 'curtain_sunny', category: 'curtain', name: 'Сонячно-Жовті', nameEn: 'Sunny Honey Curtains', desc: 'Теплі медово-жовті штори, що дарують настрій.', descEn: 'Warm honey-yellow curtains that brighten the room.', price: 100, starter: false },
 
-        // --- МЕБЛІ, ДЕКОР ТА УЛЮБЛЕНЦІ ---
+        // --- МЕБЛІ, ДЕКОР, МІНІ-ІГРИ ТА УЛЮБЛЕНЦІ ---
         { id: 'decor_cat', category: 'decor', name: 'Рудий Котик', nameEn: 'Ginger Kitty', desc: 'Пухнастий муркотик, що ворушить хвостом на килимку.', descEn: 'Fluffy ginger kitty swishing its tail on the rug.', price: 0, starter: true },
         { id: 'decor_puppy', category: 'decor', name: 'Милий Цуцик', nameEn: 'Playful Puppy', desc: 'Веселе цуценя, що виляє хвостиком і гавкає!', descEn: 'Cheerful little puppy that wags its tail and barks!', price: 160, starter: false },
         { id: 'decor_dragon', category: 'decor', name: 'Крихітний Дракон', nameEn: 'Tiny Emerald Dragon', desc: 'Легендарний смарагдово-золотий дракончик із крильцями та теплими іскорками.', descEn: 'Legendary emerald-and-gold dragon with fluttering wings and warm sparks.', price: 750, starter: false },
+        { id: 'decor_alchemy_cauldron', category: 'decor', name: 'Чарівний казанок Алхімії (2048)', nameEn: 'Magic Alchemy Cauldron (2048)', desc: 'Інтерактивний казанок: натисни на нього в кімнаті, щоб варити зілля (2048)!', descEn: 'Interactive cauldron: tap it in your room to brew potions (2048 mini-game)!', price: 320, starter: false },
+        { id: 'decor_pastel_synth', category: 'decor', name: 'Пастельний синтезатор', nameEn: 'Pastel Synthesizer', desc: 'Інтерактивне піаніно: натисни в кімнаті, щоб грати мелодії!', descEn: 'Interactive mini-piano: tap it in your room to play cozy melodies!', price: 450, starter: false },
         { id: 'decor_bookshelf', category: 'decor', name: 'Книжкова Шафа', nameEn: 'Storybook Bookshelf', desc: 'Полиці з кольоровими книгами та живою свічкою.', descEn: 'Wooden shelves filled with colorful books and a glowing candle.', price: 0, starter: true },
         { id: 'decor_plant', category: 'decor', name: 'Вазончик Монстери', nameEn: 'Potted Monstera', desc: 'Пишна зелена рослина в теракотовому горщику.', descEn: 'Lush leafy green plant in a terracotta pot.', price: 0, starter: true },
         { id: 'decor_desk', category: 'decor', name: 'Письмовий Стіл Творця', nameEn: 'Creator Wooden Desk', desc: 'Дерев’яний стіл із лампою та скетчбуком.', descEn: 'Wooden writing desk with a cozy lamp and sketchbook.', price: 165, starter: false },
@@ -2204,6 +2385,9 @@
           hearthDays: 1,
           hearthLastDate: today,
           secretOpenedDate: '',
+          alchBest: 0,
+          alchBonusDate: '',
+          synthBonusDate: '',
           owned: CATALOG.filter(i => i.starter).map(i => i.id),
           equipped: {
             hair: 'hair_chestnut_part',
@@ -2265,6 +2449,9 @@
             hearthDays: Math.max(1, Number(parsed.hearthDays) || 1),
             hearthLastDate: typeof parsed.hearthLastDate === 'string' ? parsed.hearthLastDate : '',
             secretOpenedDate: typeof parsed.secretOpenedDate === 'string' ? parsed.secretOpenedDate : '',
+            alchBest: Number(parsed.alchBest) || 0,
+            alchBonusDate: typeof parsed.alchBonusDate === 'string' ? parsed.alchBonusDate : '',
+            synthBonusDate: typeof parsed.synthBonusDate === 'string' ? parsed.synthBonusDate : '',
             equipped: { ...base.equipped, ...(parsed.equipped || {}) },
             owned: mergedOwned,
             activeDecor: Array.isArray(parsed.activeDecor) ? parsed.activeDecor : base.activeDecor,
@@ -2545,6 +2732,21 @@
         setTxt('msecret-title', t.msecretTitle);
         setTxt('msecret-ok', t.msecretOk);
 
+        setTxt('malch-title', t.malchTitle);
+        setTxt('malch-score-lbl', t.malchScore);
+        setTxt('malch-best-lbl', t.malchBest);
+        setTxt('malch-desc', t.malchDesc);
+        setTxt('btn-alch-restart', t.malchRestart);
+        setTxt('malch-close', t.malchClose);
+
+        setTxt('msynth-title', t.msynthTitle);
+        setTxt('opt-wave-soft', t.waveSoft);
+        setTxt('opt-wave-bell', t.waveBell);
+        setTxt('opt-wave-8bit', t.wave8bit);
+        setTxt('synth-status', t.synthFree);
+        setTxt('btn-synth-challenge', t.synthBtnChallenge);
+        setTxt('msynth-close', t.synthClose);
+
         const btnUk = document.getElementById('btn-lang-uk');
         const btnEn = document.getElementById('btn-lang-en');
         if (btnUk) btnUk.classList.toggle('active', state.lang !== 'en');
@@ -2785,6 +2987,7 @@
       function closeModal(id) {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
+        if (id === 'modal-synth') synthPlaybackLock = false;
       }
 
       function syncResponsiveLayout() {
@@ -2989,9 +3192,18 @@
         ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
       }
 
+      function isShortHair(id) {
+        return typeof id === 'string' && id.startsWith('hair_short_');
+      }
+
       function hairColors(id) {
         const map = {
           hair_chestnut_part: { base: '#4E251A', shadow: '#33160F', shine: '#7A4232' },
+          hair_short_dark: { base: '#38221A', shadow: '#24140F', shine: '#5E3D31' },
+          hair_short_wheat: { base: '#E2B659', shadow: '#BA8B32', shine: '#FFE299' },
+          hair_short_copper: { base: '#C45633', shadow: '#943A1E', shine: '#EB7D59' },
+          hair_short_silver: { base: '#8F96A3', shadow: '#676E7A', shine: '#C2C9D6' },
+          hair_short_mint: { base: '#5FA17F', shadow: '#3F7358', shine: '#92D4B2' },
           hair_golden_bob: { base: '#E8B858', shadow: '#C28E32', shine: '#FFE59E' },
           hair_rose_waves: { base: '#E394A7', shadow: '#B8697C', shine: '#FFC7D5' },
           hair_chestnut_buns: { base: '#6E473B', shadow: '#4B2E26', shine: '#9A6B5C' },
@@ -3083,7 +3295,8 @@
       }
 
       function drawChibiCharacter(ctx, ox, oy, bob, blink) {
-        const hc = hairColors(state.equipped.hair);
+        const hairId = state.equipped.hair;
+        const hc = hairColors(hairId);
         const hat = state.equipped.hat;
         const outfit = state.equipped.outfit;
         const y = oy + bob;
@@ -3096,14 +3309,19 @@
         // Тінь під ногами
         rect(ctx, ox + 6, y + 32, 12, 2, 'rgba(61,49,46,0.22)');
 
-        // Довге волосся позаду голови та з боків
-        const isLongHair = state.equipped.hair === 'hair_rose_waves' || state.equipped.hair === 'hair_lavender_braid';
-        rect(ctx, ox + 4, y + 3, 16, isLongHair ? 19 : 15, hc.base);
-        rect(ctx, ox + 5, y + 14, 2, isLongHair ? 8 : 4, hc.shadow);
-        rect(ctx, ox + 17, y + 14, 2, isLongHair ? 8 : 4, hc.shadow);
+        // Волосся позаду голови та з боків (для коротких стрижок — без довгих пасом до плечей)
+        const shortHair = isShortHair(hairId);
+        const isLongHair = hairId === 'hair_rose_waves' || hairId === 'hair_lavender_braid';
+        if (shortHair) {
+          rect(ctx, ox + 4, y + 3, 16, 9, hc.base);
+        } else {
+          rect(ctx, ox + 4, y + 3, 16, isLongHair ? 19 : 15, hc.base);
+          rect(ctx, ox + 5, y + 14, 2, isLongHair ? 8 : 4, hc.shadow);
+          rect(ctx, ox + 17, y + 14, 2, isLongHair ? 8 : 4, hc.shadow);
+        }
 
         // Пучки з боків
-        if (state.equipped.hair === 'hair_chestnut_buns') {
+        if (hairId === 'hair_chestnut_buns') {
           rect(ctx, ox + 2, y + 2, 4, 4, hc.base);
           rect(ctx, ox + 18, y + 2, 4, 4, hc.base);
           rect(ctx, ox + 3, y + 3, 2, 1, hc.shine);
@@ -3116,15 +3334,26 @@
 
         // Верхня зачіска, чубчик та проділ
         rect(ctx, ox + 5, y + 2, 14, 4, hc.base);
-        rect(ctx, ox + 6, y + 5, 3, 2, hc.base);
-        rect(ctx, ox + 15, y + 5, 3, 2, hc.base);
-        rect(ctx, ox + 11, y + 3, 2, 2, hc.shine);
-        rect(ctx, ox + 7, y + 3, 3, 1, hc.shine);
-        rect(ctx, ox + 14, y + 3, 3, 1, hc.shine);
+        if (shortHair) {
+          rect(ctx, ox + 6, y + 5, 4, 2, hc.base);
+          rect(ctx, ox + 11, y + 5, 2, 2, hc.base);
+          rect(ctx, ox + 15, y + 5, 3, 2, hc.base);
+          rect(ctx, ox + 7, y + 3, 4, 1, hc.shine);
+          rect(ctx, ox + 13, y + 3, 4, 1, hc.shine);
+          // Короткі скроні без довгих локонів уздовж щік
+          rect(ctx, ox + 5, y + 6, 1, 5, hc.base);
+          rect(ctx, ox + 18, y + 6, 1, 5, hc.base);
+        } else {
+          rect(ctx, ox + 6, y + 5, 3, 2, hc.base);
+          rect(ctx, ox + 15, y + 5, 3, 2, hc.base);
+          rect(ctx, ox + 11, y + 3, 2, 2, hc.shine);
+          rect(ctx, ox + 7, y + 3, 3, 1, hc.shine);
+          rect(ctx, ox + 14, y + 3, 3, 1, hc.shine);
 
-        // Бокові пасма вздовж щічок
-        rect(ctx, ox + 5, y + 6, 2, 9, hc.base);
-        rect(ctx, ox + 17, y + 6, 2, 9, hc.base);
+          // Бокові пасма вздовж щічок
+          rect(ctx, ox + 5, y + 6, 2, 9, hc.base);
+          rect(ctx, ox + 17, y + 6, 2, 9, hc.base);
+        }
 
         // Великі милі очі з білими відблисками або кліпанням
         if (blink) {
@@ -3385,6 +3614,23 @@
           rect(ctx, 38, 38 - flk, 2, 3, '#FFB84D');
         }
 
+        // 7.5 Пастельний синтезатор (x: 47..67, y: 69..86)
+        if (state.activeDecor.includes('decor_pastel_synth')) {
+          rect(ctx, 49, 77, 2, 9, '#5C4742');
+          rect(ctx, 63, 77, 2, 9, '#5C4742');
+          rect(ctx, 51, 81, 12, 2, '#8C6249');
+          rect(ctx, 47, 69, 20, 8, '#5C4742');
+          rect(ctx, 48, 70, 18, 3, '#F4B8C4');
+          rect(ctx, 49, 73, 16, 3, '#FFFDF9');
+          rect(ctx, 51, 73, 1, 2, '#3D312E');
+          rect(ctx, 53, 73, 1, 2, '#3D312E');
+          rect(ctx, 57, 73, 1, 2, '#3D312E');
+          rect(ctx, 59, 73, 1, 2, '#3D312E');
+          rect(ctx, 61, 73, 1, 2, '#3D312E');
+          const led = Math.floor(t / 420) % 2 === 0 ? '#A8D5BA' : '#F7D488';
+          rect(ctx, 50, 71, 2, 1, led);
+        }
+
         // 8. Килим
         rect(ctx, 50, 94, 92, 24, rg.outer);
         rect(ctx, 52, 96, 88, 20, rg.border);
@@ -3407,10 +3653,25 @@
           rect(ctx, 140, 57, 11, 3, '#FFFDF9');
         }
 
-        // 9.5 ЗАТИШНИЙ ЛІХТАРИК ВОГНИКА
+        // 9.4 Чарівний казанок Алхімії (2048) (x: 137..155)
+        if (state.activeDecor.includes('decor_alchemy_cauldron')) {
+          const cx = 139;
+          const cy = state.activeDecor.includes('decor_desk') ? 49 : 73;
+          const bub = Math.floor(t / 300) % 2;
+          rect(ctx, cx + 2, cy - 3 - bub, 2, 2, '#A8D5BA');
+          rect(ctx, cx + 8, cy - 4 + bub, 2, 2, '#F4B8C4');
+          rect(ctx, cx + 2, cy + 1, 10, 2, '#7E69B5');
+          rect(ctx, cx + 3, cy + 0, 8, 2, '#8FD4B2');
+          rect(ctx, cx + 1, cy + 3, 12, 8, '#3D312E');
+          rect(ctx, cx + 3, cy + 5, 3, 4, '#685499');
+          rect(ctx, cx + 2, cy + 11, 2, 2, '#3D312E');
+          rect(ctx, cx + 10, cy + 11, 2, 2, '#3D312E');
+        }
+
+        // 9.5 ЗАТИШНИЙ ЛІХТАРИК ВОГНИКА (на лівому краї підвіконня, біля лівої штори)
         const hearthState = getHearthStatus();
-        const lx = state.activeDecor.includes('decor_desk') ? 152 : 49;
-        const ly = state.activeDecor.includes('decor_desk') ? 51 : 77;
+        const lx = 76;
+        const ly = 44;
         rect(ctx, lx, ly + 7, 7, 2, '#5C4742');
         rect(ctx, lx + 1, ly + 2, 5, 5, '#766BA8');
         rect(ctx, lx + 2, ly + 3, 3, 4, hearthState === 'bright' ? '#FFE07D' : hearthState === 'warm' ? '#F7B267' : '#8C7A6B');
@@ -3426,7 +3687,7 @@
 
         // 9.6 ЩОДЕННА СЕКРЕТНА ЗАПИСКА В КІМНАТІ
         if (hasDailySecretNote()) {
-          const nx = state.activeDecor.includes('decor_desk') ? 141 : 124;
+          const nx = state.activeDecor.includes('decor_desk') ? 152 : 124;
           const ny = state.activeDecor.includes('decor_desk') ? 53 : 89;
           const floatY = Math.floor(t / 450) % 2;
           rect(ctx, nx, ny - floatY, 8, 6, '#5C4742');
@@ -3536,10 +3797,19 @@
 
           if (id.startsWith('hair_')) {
             const hc = hairColors(id);
-            rect(ctx, 8, 6, 16, 18, hc.base);
-            rect(ctx, 10, 9, 12, 12, '#FAD7C3');
-            rect(ctx, 9, 6, 14, 5, hc.base);
-            rect(ctx, 11, 7, 4, 1, hc.shine);
+            if (isShortHair(id)) {
+              rect(ctx, 9, 7, 14, 11, hc.base);
+              rect(ctx, 10, 10, 12, 12, '#FAD7C3');
+              rect(ctx, 9, 6, 14, 5, hc.base);
+              rect(ctx, 11, 10, 3, 2, hc.base);
+              rect(ctx, 16, 10, 2, 2, hc.base);
+              rect(ctx, 11, 7, 4, 1, hc.shine);
+            } else {
+              rect(ctx, 8, 6, 16, 18, hc.base);
+              rect(ctx, 10, 9, 12, 12, '#FAD7C3');
+              rect(ctx, 9, 6, 14, 5, hc.base);
+              rect(ctx, 11, 7, 4, 1, hc.shine);
+            }
           } else if (id.startsWith('hat_')) {
             if (id === 'hat_headphones_white') {
               rect(ctx, 9, 7, 14, 3, '#FFFFFF');
@@ -3642,6 +3912,24 @@
             rect(ctx, 9, 4, 2, 3, '#FFE07D');
             rect(ctx, 14, 4, 2, 3, '#FFE07D');
             rect(ctx, 4, 11, 3, 3, '#FFB84D');
+          } else if (id === 'decor_alchemy_cauldron') {
+            rect(ctx, 10, 5, 3, 3, '#A8D5BA');
+            rect(ctx, 18, 4, 3, 3, '#F4B8C4');
+            rect(ctx, 8, 10, 16, 3, '#7E69B5');
+            rect(ctx, 10, 9, 12, 2, '#8FD4B2');
+            rect(ctx, 6, 13, 20, 12, '#3D312E');
+            rect(ctx, 9, 16, 4, 6, '#685499');
+            rect(ctx, 8, 25, 3, 3, '#3D312E');
+            rect(ctx, 21, 25, 3, 3, '#3D312E');
+          } else if (id === 'decor_pastel_synth') {
+            rect(ctx, 4, 9, 24, 13, '#5C4742');
+            rect(ctx, 5, 10, 22, 5, '#F4B8C4');
+            rect(ctx, 6, 15, 20, 6, '#FFFDF9');
+            rect(ctx, 9, 15, 2, 4, '#3D312E');
+            rect(ctx, 13, 15, 2, 4, '#3D312E');
+            rect(ctx, 19, 15, 2, 4, '#3D312E');
+            rect(ctx, 23, 15, 2, 4, '#3D312E');
+            rect(ctx, 7, 11, 3, 2, '#A8D5BA');
           } else if (id === 'decor_bookshelf') {
             rect(ctx, 7, 4, 18, 24, '#8C6249');
             rect(ctx, 9, 6, 14, 20, '#B08063');
@@ -3669,6 +3957,210 @@
             rect(ctx, 15, 10, 2, 8, '#FFFDF9');
           }
         });
+      }
+
+      // 11.5 ЛОГІКА МІНІ-ГРИ 1: ЧАРІВНА АЛХІМІЯ (2048)
+      const ALCH_TIERS = {
+        2: { emoji: '💧', bg: '#E3F4FC' },
+        4: { emoji: '🌿', bg: '#E4F6EA' },
+        8: { emoji: '🍄', bg: '#FCEAE6' },
+        16: { emoji: '🌸', bg: '#FCE6F0' },
+        32: { emoji: '🔮', bg: '#EFE7FC' },
+        64: { emoji: '🌙', bg: '#FFF5D6' },
+        128: { emoji: '✨', bg: '#F7D488' },
+        256: { emoji: '🧪', bg: '#C7B8EA' },
+        512: { emoji: '👑', bg: '#F4B8C4' }
+      };
+
+      let alchBoard = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      let alchScore = 0;
+
+      function spawnAlchTile() {
+        const empty = [];
+        for (let i = 0; i < 16; i++) {
+          if (alchBoard[i] === 0) empty.push(i);
+        }
+        if (!empty.length) return;
+        const idx = empty[Math.floor(Math.random() * empty.length)];
+        alchBoard[idx] = Math.random() < 0.85 ? 2 : 4;
+      }
+
+      function renderAlchBoard() {
+        document.getElementById('alch-score').textContent = alchScore;
+        document.getElementById('alch-best').textContent = state.alchBest || 0;
+        const grid = document.getElementById('alch-grid');
+        grid.innerHTML = alchBoard.map(v => {
+          if (!v) return '<div class="alchemy-cell empty"></div>';
+          const info = ALCH_TIERS[v] || { emoji: '🌟', bg: '#F7D488' };
+          return `<div class="alchemy-cell" style="background:${info.bg};"><span class="alchemy-emoji">${info.emoji}</span><span class="alchemy-val">${v}</span></div>`;
+        }).join('');
+      }
+
+      function slideLine(line) {
+        const arr = line.filter(v => v !== 0);
+        let gained = 0;
+        for (let i = 0; i < arr.length - 1; i++) {
+          if (arr[i] === arr[i + 1]) {
+            arr[i] *= 2;
+            gained += arr[i];
+            arr.splice(i + 1, 1);
+          }
+        }
+        while (arr.length < 4) arr.push(0);
+        return { arr, gained };
+      }
+
+      function moveAlchemy(dir) {
+        const prev = alchBoard.slice();
+        let totalGain = 0;
+        for (let i = 0; i < 4; i++) {
+          let line = [];
+          for (let j = 0; j < 4; j++) {
+            const idx = (dir === 'left' || dir === 'right') ? (i * 4 + j) : (j * 4 + i);
+            line.push(alchBoard[idx]);
+          }
+          if (dir === 'right' || dir === 'down') line.reverse();
+          const res = slideLine(line);
+          totalGain += res.gained;
+          if (dir === 'right' || dir === 'down') res.arr.reverse();
+          for (let j = 0; j < 4; j++) {
+            const idx = (dir === 'left' || dir === 'right') ? (i * 4 + j) : (j * 4 + i);
+            alchBoard[idx] = res.arr[j];
+          }
+        }
+        const changed = alchBoard.some((v, idx) => v !== prev[idx]);
+        if (!changed) return;
+
+        alchScore += totalGain;
+        if (alchScore > (state.alchBest || 0)) {
+          state.alchBest = alchScore;
+        }
+        spawnAlchTile();
+        playSfx('click');
+
+        const maxTile = Math.max.apply(null, alchBoard);
+        if (maxTile >= 128 && state.alchBonusDate !== getTodayKey()) {
+          state.alchBonusDate = getTodayKey();
+          grantRewards(10, 5, tr().toasts.alchBonus);
+        } else {
+          persist();
+        }
+        renderAlchBoard();
+      }
+
+      function resetAlchemyGame() {
+        alchBoard = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        alchScore = 0;
+        spawnAlchTile();
+        spawnAlchTile();
+        renderAlchBoard();
+      }
+
+      function openAlchemyModal() {
+        playSfx('click');
+        if (alchBoard.every(v => v === 0)) resetAlchemyGame();
+        else renderAlchBoard();
+        openModal('modal-alchemy');
+      }
+
+      // 11.6 ЛОГІКА МІНІ-ГРИ 2: ПАСТЕЛЬНИЙ СИНТЕЗАТОР
+      const PIANO_NOTES = [
+        { label: 'До', freq: 261.63, color: '#FCE7EC' },
+        { label: 'Ре', freq: 293.66, color: '#FDEEE2' },
+        { label: 'Мі', freq: 329.63, color: '#FFF7DF' },
+        { label: 'Фа', freq: 349.23, color: '#E8F7EC' },
+        { label: 'Соль', freq: 392.00, color: '#E5F4FA' },
+        { label: 'Ля', freq: 440.00, color: '#EDE9FA' },
+        { label: 'Сі', freq: 493.88, color: '#F9E8F7' },
+        { label: 'До²', freq: 523.25, color: '#FCE7EC' },
+        { label: 'Ре²', freq: 587.33, color: '#FDEEE2' },
+        { label: 'Мі²', freq: 659.25, color: '#FFF7DF' }
+      ];
+
+      const COZY_MELODIES = [
+        [0, 2, 4, 7, 4],
+        [4, 2, 0, 2, 4],
+        [7, 5, 4, 2, 0],
+        [0, 4, 5, 4, 2]
+      ];
+
+      let synthTargetSeq = [];
+      let synthStep = 0;
+      let synthPlaybackLock = false;
+
+      function buildPianoKeys() {
+        const wrap = document.getElementById('piano-keys');
+        if (!wrap || wrap.children.length) return;
+        wrap.innerHTML = PIANO_NOTES.map((n, idx) =>
+          `<button type="button" class="piano-key" data-note-idx="${idx}" style="background:${n.color};">${n.label}</button>`
+        ).join('');
+      }
+
+      function triggerPianoNote(idx, isDemo) {
+        const note = PIANO_NOTES[idx];
+        if (!note) return;
+        const waveEl = document.getElementById('synth-wave');
+        const wave = waveEl ? waveEl.value : 'triangle';
+        playTone(note.freq, 0.32, wave, 0.09, 0, true);
+
+        const keyEl = document.querySelector(`.piano-key[data-note-idx="${idx}"]`);
+        if (keyEl) {
+          keyEl.classList.add('lit');
+          setTimeout(() => keyEl.classList.remove('lit'), 180);
+        }
+
+        if (isDemo || !synthTargetSeq.length) return;
+        const t = tr();
+        if (idx === synthTargetSeq[synthStep]) {
+          synthStep++;
+          if (synthStep >= synthTargetSeq.length) {
+            synthTargetSeq = [];
+            synthStep = 0;
+            document.getElementById('synth-status').textContent = t.synthWin;
+            if (state.synthBonusDate !== getTodayKey()) {
+              state.synthBonusDate = getTodayKey();
+              grantRewards(10, 5, t.toasts.synthBonus);
+            }
+          } else {
+            document.getElementById('synth-status').textContent = t.synthYourTurn(synthStep + 1, synthTargetSeq.length);
+          }
+        } else {
+          synthTargetSeq = [];
+          synthStep = 0;
+          document.getElementById('synth-status').textContent = t.synthOops;
+        }
+      }
+
+      function startSynthChallenge() {
+        if (synthPlaybackLock) return;
+        const t = tr();
+        const seq = COZY_MELODIES[Math.floor(Math.random() * COZY_MELODIES.length)];
+        synthTargetSeq = seq.slice();
+        synthStep = 0;
+        synthPlaybackLock = true;
+        document.getElementById('synth-status').textContent = t.synthListen;
+
+        seq.forEach((noteIdx, i) => {
+          setTimeout(() => {
+            if (document.getElementById('modal-synth').classList.contains('hidden')) return;
+            triggerPianoNote(noteIdx, true);
+            if (i === seq.length - 1) {
+              setTimeout(() => {
+                synthPlaybackLock = false;
+                document.getElementById('synth-status').textContent = t.synthYourTurn(1, seq.length);
+              }, 350);
+            }
+          }, i * 420);
+        });
+      }
+
+      function openSynthModal() {
+        playSfx('click');
+        buildPianoKeys();
+        synthTargetSeq = [];
+        synthStep = 0;
+        document.getElementById('synth-status').textContent = tr().synthFree;
+        openModal('modal-synth');
       }
 
       // 12. ОБРОБНИКИ ПОДІЙ
@@ -3747,8 +4239,19 @@
           const ry = ((e.clientY - rectBox.top) / rectBox.height) * 128;
           const isEn = state.lang === 'en';
 
-          if (hasDailySecretNote() && rx >= 120 && rx <= 156 && ry >= 48 && ry <= 102) {
+          if (hasDailySecretNote() && rx >= 120 && rx <= 162 && ry >= 48 && ry <= 102) {
             openSecretNoteModal();
+            return;
+          }
+
+          if (state.activeDecor.includes('decor_pastel_synth') && rx >= 45 && rx <= 69 && ry >= 66 && ry <= 88) {
+            openSynthModal();
+            return;
+          }
+
+          const cauldronY = state.activeDecor.includes('decor_desk') ? 44 : 68;
+          if (state.activeDecor.includes('decor_alchemy_cauldron') && rx >= 136 && rx <= 156 && ry >= cauldronY && ry <= cauldronY + 20) {
+            openAlchemyModal();
             return;
           }
 
@@ -4022,6 +4525,49 @@
           bd.addEventListener('click', (e) => {
             if (e.target === bd) closeModal(bd.id);
           });
+        });
+
+        // Події міні-гри Алхімія (2048)
+        document.querySelectorAll('[data-alch-dir]').forEach(btn => {
+          btn.addEventListener('click', () => moveAlchemy(btn.dataset.alchDir));
+        });
+        document.getElementById('btn-alch-restart').addEventListener('click', () => {
+          playSfx('click');
+          resetAlchemyGame();
+        });
+        let touchStartX = 0;
+        let touchStartY = 0;
+        const alchGrid = document.getElementById('alch-grid');
+        alchGrid.addEventListener('touchstart', (e) => {
+          if (e.touches[0]) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        alchGrid.addEventListener('touchend', (e) => {
+          if (!e.changedTouches[0]) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+          if (Math.abs(dx) > Math.abs(dy)) moveAlchemy(dx > 0 ? 'right' : 'left');
+          else moveAlchemy(dy > 0 ? 'down' : 'up');
+        }, { passive: true });
+
+        // Події міні-гри Синтезатор
+        document.getElementById('piano-keys').addEventListener('pointerdown', (e) => {
+          const key = e.target.closest('.piano-key');
+          if (!key) return;
+          triggerPianoNote(Number(key.dataset.noteIdx), false);
+        });
+        document.getElementById('btn-synth-challenge').addEventListener('click', startSynthChallenge);
+
+        window.addEventListener('keydown', (e) => {
+          if (!document.getElementById('modal-alchemy').classList.contains('hidden')) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); moveAlchemy('left'); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); moveAlchemy('right'); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); moveAlchemy('up'); }
+            else if (e.key === 'ArrowDown') { e.preventDefault(); moveAlchemy('down'); }
+          }
         });
 
         window.addEventListener('resize', syncResponsiveLayout);
